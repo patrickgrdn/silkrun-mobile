@@ -44,8 +44,8 @@ textarea::placeholder{color:#A1A1AA}
 @keyframes sk-icoIn{from{opacity:0;transform:rotate(-90deg) scale(.5)}to{opacity:1;transform:none}}
 @keyframes sk-icoOut{from{opacity:1;transform:none}to{opacity:0;transform:rotate(90deg) scale(.5)}}
 .sk-sh>*:not(:first-child){animation:sk-open .42s cubic-bezier(.2,.8,.2,1) both}
-@keyframes sk-grow{from{transform:translate3d(var(--mx,16px),var(--my,78px),0) scale(var(--msx,.92),var(--msy,.47));opacity:.2;border-radius:26px 26px 26px 26px / 50px 50px 50px 50px}to{transform:none;opacity:1;border-radius:0}}
-@keyframes sk-fadeout{from{opacity:.9}to{opacity:0}}
+@keyframes sk-grow{from{transform:translate3d(var(--mx,16px),var(--my,78px),0) scale(var(--msx,.92),var(--msy,.47));opacity:.5;border-radius:26px 26px 26px 26px / 50px 50px 50px 50px}to{transform:none;opacity:1;border-radius:0}}
+@keyframes sk-fadeout{from{opacity:1}to{opacity:0}}
 [data-via="1"]>*:not([data-panel]){animation:sk-open .4s cubic-bezier(.2,.8,.2,1) .26s both}
 @keyframes sk-drawerOut{from{transform:none}to{transform:translate3d(-100%,0,0)}}
 @keyframes sk-dim{from{opacity:1}to{opacity:0}}
@@ -237,7 +237,7 @@ Ask your agent
 
 <sc-if value="{{ isAgent }}" hint-placeholder-val="{{ false }}">
 <div data-via="{{ agentVia }}" style="position: absolute; inset: 0; display: flex; flex-direction: column; isolation: isolate; transform-origin: {{ origin }}; --mx: {{ mx }}; --my: {{ my }}; --msx: {{ msx }}; --msy: {{ msy }}; animation: {{ agentAnim }} both">
-<div data-panel="1" aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; display: {{ panelShow }}; background: {{ agentBg }}; transform-origin: 0 0; will-change: transform; animation: sk-grow .55s cubic-bezier(.45,0,.15,1) both"><div style="position: absolute; inset: 0; border: 3px solid {{accent}}; animation: sk-fadeout .55s ease-in both"></div></div>
+<div data-panel="1" aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; display: {{ panelShow }}; background: {{ agentBg }}; transform-origin: 0 0; overflow: hidden; will-change: transform; animation: sk-grow .55s cubic-bezier(.45,0,.15,1) both"><div style="position: absolute; inset: 0; border-radius: 26px / 50px; background: linear-gradient(170deg, #2B2019 0%, #12100F 42%, #050505 100%); animation: sk-fadeout .5s ease-in both"></div></div>
 <div style="padding: calc(16px + env(safe-area-inset-top)) 16px 10px; display: flex; align-items: center; gap: 10px">
 <button aria-label="Back to home" onClick="{{ goHome }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; display: flex; align-items: center; justify-content: center">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
@@ -881,7 +881,7 @@ openAgent(focus) {
 let m = { x: '16px', y: '78px', sx: '0.92', sy: '0.47' };
 try { const b = document.querySelector('[aria-label="Open agent"]'); const r = b.closest('.ns').getBoundingClientRect(); const c = b.getBoundingClientRect(); m = { x: (c.left - r.left).toFixed(1) + 'px', y: Math.max(0, c.top - r.top).toFixed(1) + 'px', sx: (c.width / r.width).toFixed(4), sy: (Math.min(c.bottom, r.bottom) - Math.max(c.top, r.top)) > 40 ? ((Math.min(c.bottom, r.bottom) - Math.max(c.top, r.top)) / r.height).toFixed(4) : '0.3' }; } catch (e) {}
 this.blur();
-this.setState({ screen: 'agent', morph: m, compose: null, drawer: false, tabNav: false, agentFocus: !!focus, origin: '50% 30%', mailId: null, channel: null, sheet: null, query: '' });
+this.setState({ screen: 'agent', morph: focus ? null : m, compose: null, drawer: false, tabNav: false, agentFocus: !!focus, origin: '50% 30%', mailId: null, channel: null, sheet: null, query: '' });
 }
 go(screen, origin, focus, tab) { this.blur(); this.setState({ screen: screen, morph: null, compose: null, drawer: false, tabNav: !!tab, agentFocus: !!focus, origin: origin || '50% 50%', mailId: null, channel: null, sheet: null, query: '' }); }
 renderVals() {
