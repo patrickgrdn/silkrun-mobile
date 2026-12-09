@@ -30,20 +30,25 @@ a{color:#C8C8CE;text-decoration:none}a:hover{color:#FFFFFF}
 input::placeholder{color:#A1A1AA}
 input,input:focus,input:focus-visible,textarea,textarea:focus{outline:none;box-shadow:none}
 textarea::placeholder{color:#A1A1AA}
-@keyframes sk-open{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes sk-open{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
+@keyframes sk-turn{to{transform:rotate(360deg)}}
 .pg-btn{margin-left:10px;transition:width .34s cubic-bezier(.22,1,.36,1),margin .34s cubic-bezier(.22,1,.36,1),opacity .2s ease,transform .34s cubic-bezier(.22,1,.36,1);overflow:hidden}
 .pg-search{transition:height .34s cubic-bezier(.22,1,.36,1),border-color .25s ease,border-radius .34s ease}
 .pg-head{height:48px;flex:none}
 .pg-head:has(input:focus) .pg-btn{width:0!important;min-width:0;padding:0!important;margin-left:0;opacity:0!important;transform:scale(.6);border-width:0!important;pointer-events:none}
 .pg-head:has(input:focus) .pg-search{height:48px!important;border-radius:24px!important;border-color:rgba(245,147,59,0.55)!important}
+@keyframes sk-sl1{from{opacity:0;transform:translate3d(46px,0,0)}to{opacity:1;transform:none}}
+@keyframes sk-sl2{from{opacity:0;transform:translate3d(46px,0,0)}to{opacity:1;transform:none}}
+@keyframes sk-sr1{from{opacity:0;transform:translate3d(-46px,0,0)}to{opacity:1;transform:none}}
+@keyframes sk-sr2{from{opacity:0;transform:translate3d(-46px,0,0)}to{opacity:1;transform:none}}
 @keyframes sk-tab{from{opacity:0}to{opacity:1}}
 @keyframes sk-xin{from{opacity:0;transform:rotate(-90deg) scale(.6)}to{opacity:1;transform:none}}
 @keyframes sk-menu{from{opacity:0;transform:translateY(-36px) scale(.86)}to{opacity:1;transform:none}}
 @keyframes sk-morph{0%{clip-path:inset(var(--mt,9%) var(--mr,4%) var(--mb,44%) var(--ml,4%) round 24px);opacity:0}30%{opacity:1}100%{clip-path:inset(0% 0% 0% 0% round 0px);opacity:1}}
-@keyframes sk-out{from{opacity:1;transform:none}to{opacity:0;transform:scale(.985)}}
+@keyframes sk-out{from{opacity:1}to{opacity:0;visibility:hidden}}
 @keyframes sk-settle{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes sk-push{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
-@keyframes sk-sheet{from{opacity:0;transform:translateY(-14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes sk-sheet{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
 @keyframes sk-growL{from{margin-left:54px}to{margin-left:0}}
 @keyframes sk-growR{from{margin-right:250px}to{margin-right:0}}
 @keyframes sk-growN{from{margin-left:250px}to{margin-left:0}}
@@ -55,9 +60,6 @@ textarea::placeholder{color:#A1A1AA}
 @keyframes sk-drawer{from{transform:translateX(-100%)}to{transform:none}}
 @keyframes sk-pop{from{opacity:0;transform:translateY(12px) scale(.86)}to{opacity:1;transform:none}}
 @keyframes sk-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-[data-in="1"]>*{animation:sk-rise .65s cubic-bezier(.22,1,.36,1) both}
-[data-in="1"]>:nth-child(1){animation-delay:.02s}[data-in="1"]>:nth-child(3){animation-delay:.16s}[data-in="1"]>:nth-child(4){animation-delay:.23s}[data-in="1"]>:nth-child(n+5){animation-delay:.3s}
-@media (prefers-reduced-motion: reduce){[data-in="1"]>*{animation:none}}
 @keyframes sk-fade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -84,7 +86,9 @@ Search
 </button>
 </div>
 
-<div style="position: relative; border-radius: 24px; border: 1.5px solid transparent; background: linear-gradient(170deg, #2B2019 0%, #12100F 42%, #050505 100%) padding-box, conic-gradient(from var(--sk-a, 0deg), color-mix(in srgb, {{accent}} 32%, transparent) 0%, {{accent}} 14%, color-mix(in srgb, {{accent}} 32%, transparent) 34%, color-mix(in srgb, {{accent}} 32%, transparent) 100%) border-box; animation: sk-spin 9s linear infinite{{ cardIn }}; box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 0 34px rgba(245,147,59,0.16), 0 22px 44px rgba(0,0,0,0.6); padding: 24px 20px; display: flex; flex-direction: column; gap: 18px">
+<div style="position: relative; flex: none; border-radius: 24px; padding: 1.5px; overflow: hidden; background: color-mix(in srgb, {{accent}} 30%, #0A0A0A); box-shadow: 0 0 34px rgba(245,147,59,0.16), 0 22px 44px rgba(0,0,0,0.6); transform: translateZ(0)">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 150vmax; height: 150vmax; margin: -75vmax 0 0 -75vmax; background: conic-gradient(from 0deg, transparent 0%, {{accent}} 9%, transparent 26%, transparent 100%); animation: sk-turn 9s linear infinite; will-change: transform"></div>
+<div style="position: relative; border-radius: 22.5px; background: linear-gradient(170deg, #2B2019 0%, #12100F 42%, #050505 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14); padding: 24px 20px; display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; align-items: center; justify-content: space-between">
 <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: {{accent}}">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg>
@@ -121,6 +125,7 @@ Ask your agent
 </div>
 <button aria-label="Open agent" onClick="{{ goAgent }}" style="position: absolute; inset: 0; border: 0; background: none; border-radius: 24px"></button>
 <button aria-label="Ask your agent" onClick="{{ goAgentType }}" style="position: absolute; left: 20px; right: 20px; bottom: 24px; height: 52px; border: 0; background: none; border-radius: 26px"></button>
+</div>
 </div>
 
 <div style="position: relative; border-radius: 20px; background: linear-gradient(180deg, rgba(255,255,255,0.085), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.11), 0 12px 26px rgba(0,0,0,0.45); padding: 14px 16px; display: flex; align-items: center; gap: 14px">
@@ -424,17 +429,19 @@ Ask your agent
 <sc-if value="{{ isCalendar }}" hint-placeholder-val="{{ false }}">
 <div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; transform-origin: {{ origin }}; animation: {{ anim }} both">
 <div style="height: 44px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 4px">
-<div style="flex: 1; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">December <span style="color: #8A8A92; font-weight: 500">2026</span></div>
+<div style="flex: 1; font-size: 22px; font-weight: 700; letter-spacing: -0.01em"><span>{{ calMonthName }}</span><span style="margin-left: 7px; color: #8A8A92; font-weight: 500">{{ calYear }}</span></div>
 <button onClick="{{ soon }}" style="height: 44px; padding: 0 10px; border: 0; background: none; color: {{accent}}; font-size: 15px; font-weight: 600">Create</button>
 <button aria-label="{{ calToggleLabel }}" aria-expanded="{{ calOpenAria }}" onClick="{{ toggleCal }}" style="width: 44px; height: 44px; flex: none; border: 0; background: none; padding: 0; color: {{accent}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14" style="transform-origin: 12px 12px; transition: transform .3s cubic-bezier(.22,1,.36,1); transform: rotate({{ calRot }}) scaleY({{ calV }})"/><path d="M5 12h14"/></svg></button>
 </div>
+<div data-swipe="cal" style="flex: none; display: flex; flex-direction: column; gap: 14px; touch-action: pan-y">
 <div style="flex: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))">
 <sc-for list="{{ calHead }}" as="h" hint-placeholder-count="7">
 <div style="height: 24px; text-align: center; font-size: 12px; font-weight: 600; color: #8A8A92">{{ h.l }}</div>
 </sc-for>
 </div>
-<div style="flex: none; margin-top: -10px; height: {{ calH }}; overflow: hidden; transition: height .38s cubic-bezier(.22,1,.36,1)">
-<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px; transform: translateY({{ calShift }}); transition: transform .38s cubic-bezier(.22,1,.36,1)">
+<div style="flex: none; margin-top: -10px; height: {{ calH }}; overflow: hidden">
+<div style="animation: {{ calSlideAnim }}">
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px; transform: translate3d(0, {{ calShift }}, 0); transition: {{ calTrans }}; will-change: transform">
 <sc-for list="{{ monthDays }}" as="md" hint-placeholder-count="35">
 <button aria-label="{{ md.aria }}" onClick="{{ md.pick }}" style="height: 48px; border: 0; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 3px">
 <span style="width: 36px; height: 36px; box-sizing: border-box; border-radius: 50%; background: {{ md.bg }}; border: 1.5px solid {{ md.border }}; color: {{ md.color }}; font-size: 16px; font-weight: {{ md.weight }}; display: flex; align-items: center; justify-content: center">{{ md.num }}</span>
@@ -443,7 +450,9 @@ Ask your agent
 </sc-for>
 </div>
 </div>
-<div style="flex: none; border-top: 1px solid rgba(255,255,255,0.09); padding-top: 14px; display: flex; flex-direction: column">
+</div>
+</div>
+<div style="flex: none; position: relative; z-index: 1; min-height: 330px; background: #000000; border-top: 1px solid rgba(255,255,255,0.09); padding-top: 14px; display: flex; flex-direction: column; transform: translate3d(0, {{ listShift }}, 0); transition: transform .42s cubic-bezier(.2,.8,.2,1); will-change: transform">
 <div style="font-size: 13px; font-weight: 600; color: #A1A1AA; padding: 0 4px 6px">{{ dayTitle }}</div>
 <sc-for list="{{ dayList }}" as="ev" hint-placeholder-count="2">
 <button onClick="{{ soon }}" style="min-height: 58px; border: 0; border-bottom: 1px solid rgba(255,255,255,0.07); background: none; padding: 8px 4px; color: #F4F4F5; display: flex; align-items: center; gap: 12px; text-align: left">
@@ -544,16 +553,16 @@ Search apps
 </sc-if>
 
 <sc-if value="{{ isSearch }}" hint-placeholder-val="{{ false }}">
-<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; background: radial-gradient(120% 50% at 50% 16%, #1C1C1E 0%, #080808 55%, #000000 100%); animation: sk-fade .22s ease both">
+<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; background: radial-gradient(120% 50% at 50% 16%, #1C1C1E 0%, #080808 55%, #000000 100%); animation: sk-open .34s cubic-bezier(.2,.8,.2,1) both">
 <div style="display: flex; align-items: center; gap: 10px">
-<div style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; border-radius: 22px; border: 1px solid rgba(255,255,255,0.12); background: #2A2A2D; box-shadow: inset 0 1px 0 rgba(255,255,255,0.10); color: #F4F4F5; display: flex; align-items: center; gap: 10px; overflow: hidden; white-space: nowrap; padding: 0 16px; animation: sk-growL .32s cubic-bezier(.2,.9,.25,1) both">
+<div style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; border-radius: 22px; border: 1px solid rgba(255,255,255,0.12); background: #2A2A2D; box-shadow: inset 0 1px 0 rgba(255,255,255,0.10); color: #F4F4F5; display: flex; align-items: center; gap: 10px; overflow: hidden; white-space: nowrap; padding: 0 16px">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex: none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 <input aria-label="Search Silkrun" placeholder="Search apps, mail, channels" value="{{ query }}" onChange="{{ onQuery }}" autoFocus="{{ true }}" style="flex: 1; min-width: 0; height: 40px; background: none; border: 0; color: #F4F4F5; font-size: 16px">
 </div>
 <button aria-label="Close" onClick="{{ closeSheet }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12); background: #2A2A2D; color: #F4F4F5; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 <sc-if value="{{ showSuggest }}" hint-placeholder-val="{{ true }}">
-<div style="border-radius: 28px; background: linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.05)); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); animation: sk-sheet .32s cubic-bezier(.2,.9,.25,1) both; padding: 18px 10px 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<div style="border-radius: 28px; background: linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.05)); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); animation: sk-fade .3s ease both; padding: 18px 10px 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
 <sc-for list="{{ suggest }}" as="q" hint-placeholder-count="4">
 <button onClick="{{ q.open }}" style="background: none; border: 0; padding: 0; min-width: 0; color: #F4F4F5; display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 13px; font-weight: 500">
 <span style="width: 64px; height: 64px; border-radius: 20px; background: linear-gradient(155deg, #4A4A51 0%, #2C2C31 60%, #232327 100%); border: 1px solid rgba(255,255,255,0.10); box-shadow: inset 0 1px 0 rgba(255,255,255,0.2); color: #F4F4F5; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ q.d }}"/></svg></span>
@@ -563,7 +572,7 @@ Search apps
 </div>
 </sc-if>
 <sc-if value="{{ showResults }}" hint-placeholder-val="{{ false }}">
-<div style="border-radius: 28px; background: linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.05)); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); animation: sk-sheet .32s cubic-bezier(.2,.9,.25,1) both; padding: 6px 16px; display: flex; flex-direction: column">
+<div style="border-radius: 28px; background: linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.05)); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); animation: sk-fade .3s ease both; padding: 6px 16px; display: flex; flex-direction: column">
 <sc-for list="{{ results }}" as="r" hint-placeholder-count="3">
 <button onClick="{{ r.open }}" style="min-height: 52px; border: 0; border-bottom: 1px solid rgba(255,255,255,0.07); background: none; color: #F4F4F5; font-size: 15px; display: flex; align-items: center; gap: 12px; padding: 6px 0; text-align: left">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="{{ r.d }}"/></svg>
@@ -580,12 +589,12 @@ Search apps
 </sc-if>
 
 <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
-<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; background: radial-gradient(90% 46% at 96% 0%, rgba(245,147,59,0.26) 0%, rgba(245,147,59,0.07) 40%, rgba(0,0,0,0) 68%), #000000; transform-origin: 8% 4%; animation: sk-open .3s cubic-bezier(.2,.9,.25,1) both">
+<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; background: radial-gradient(90% 46% at 96% 0%, rgba(245,147,59,0.26) 0%, rgba(245,147,59,0.07) 40%, rgba(0,0,0,0) 68%), #000000; animation: sk-open .34s cubic-bezier(.2,.8,.2,1) both">
 <div style="display: flex; justify-content: flex-start">
 <button aria-label="Close" onClick="{{ closeSheet }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12); background: #2A2A2D; color: #F4F4F5; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: -10px">
-<div aria-hidden="true" style="width: 96px; height: 96px; box-sizing: border-box; border-radius: 50%; border: 2px solid transparent; background: linear-gradient(170deg, #3A302A 0%, #1B1B1D 100%) padding-box, conic-gradient(from var(--sk-a, 0deg), color-mix(in srgb, {{accent}} 30%, transparent) 0%, {{accent}} 16%, color-mix(in srgb, {{accent}} 30%, transparent) 36%, color-mix(in srgb, {{accent}} 30%, transparent) 100%) border-box; box-shadow: 0 0 34px rgba(245,147,59,0.18), 0 16px 32px rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 700; animation: sk-spin 9s linear infinite">PG</div>
+<div aria-hidden="true" style="width: 96px; height: 96px; box-sizing: border-box; border-radius: 50%; border: 2px solid transparent; background: linear-gradient(170deg, #3A302A 0%, #1B1B1D 100%) padding-box, conic-gradient(from var(--sk-a, 0deg), color-mix(in srgb, {{accent}} 30%, transparent) 0%, {{accent}} 16%, color-mix(in srgb, {{accent}} 30%, transparent) 36%, color-mix(in srgb, {{accent}} 30%, transparent) 100%) border-box; box-shadow: 0 0 34px rgba(245,147,59,0.18), 0 16px 32px rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 700; animation: none">PG</div>
 <h1 style="margin: 8px 0 0; font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -0.02em">patrick gordon</h1>
 <div style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #B4B4BC"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: {{ statusColor }}"></span>{{ status }} · Dubsof</div>
 </div>
@@ -609,7 +618,7 @@ Search apps
 </sc-if>
 
 <sc-if value="{{ isNotifs }}" hint-placeholder-val="{{ false }}">
-<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; background: radial-gradient(90% 46% at 96% 0%, rgba(245,147,59,0.26) 0%, rgba(245,147,59,0.07) 40%, rgba(0,0,0,0) 68%), #000000; animation: sk-sheet .3s cubic-bezier(.2,.9,.25,1) both">
+<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; background: radial-gradient(90% 46% at 96% 0%, rgba(245,147,59,0.26) 0%, rgba(245,147,59,0.07) 40%, rgba(0,0,0,0) 68%), #000000; animation: sk-open .34s cubic-bezier(.2,.8,.2,1) both">
 <div style="display: flex; align-items: center; justify-content: space-between">
 <h1 style="margin: 0; font-size: 28px; line-height: 44px; font-weight: 700; letter-spacing: -0.02em">Notifications</h1>
 <button aria-label="Close" onClick="{{ closeSheet }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12); background: #2A2A2D; color: #F4F4F5; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -824,7 +833,18 @@ splash: false,
 intro: true,
 morph: null
 };
-componentDidMount() {}
+calSwipe(dir) {
+const st = this.state; const c = st.calSel || [2026, 11, 9]; let n;
+if (st.calOpen !== false) { const dt = new Date(c[0], c[1] + dir, 1); n = [dt.getFullYear(), dt.getMonth(), (dt.getFullYear() === 2026 && dt.getMonth() === 11) ? 9 : 1]; }
+else { const dt = new Date(c[0], c[1], c[2] + dir * 7); n = [dt.getFullYear(), dt.getMonth(), dt.getDate()]; }
+this.setState({ calSel: n, calMove: 'swipe', calSlide: { dir: dir, n: ((st.calSlide && st.calSlide.n) || 0) + 1 } });
+}
+componentDidMount() {
+if (typeof document === 'undefined') return;
+let sx = 0, sy = 0, on = false;
+document.addEventListener('touchstart', (e) => { const t = e.target && e.target.closest ? e.target.closest('[data-swipe="cal"]') : null; on = !!t; if (on) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
+document.addEventListener('touchend', (e) => { if (!on) return; on = false; const c = e.changedTouches[0]; const dx = c.clientX - sx, dy = c.clientY - sy; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) this.calSwipe(dx < 0 ? 1 : -1); }, { passive: true });
+}
 componentWillUnmount() { clearTimeout(this._splash); clearTimeout(this._t); }
 blur() { const a = document.activeElement; if (a && a.blur && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) a.blur(); }
 openAgent(focus) {
@@ -966,12 +986,19 @@ const nowDate = new Date(); const nowH = nowDate.getHours() + nowDate.getMinutes
 const calView = s.calView || 'day';
 const calViews = [['day', 'Day'], ['month', 'Month'], ['list', 'Agenda']].map((v) => ({ label: v[1], bg: calView === v[0] ? 'rgba(255,255,255,0.16)' : 'transparent', color: calView === v[0] ? '#FFFFFF' : '#A1A1AA', pick: () => this.setState({ calView: v[0] }) }));
 const cals = calDefs.map((c) => ({ label: c[1], dot: c[2], fill: calOff[c[0]] ? 'transparent' : c[2], color: calOff[c[0]] ? '#8A8A92' : '#F4F4F5', pressed: calOff[c[0]] ? 'false' : 'true', toggle: () => this.setState({ calOff: Object.assign({}, calOff, { [c[0]]: !calOff[c[0]] }) }) }));
-const monthCells = [[30, true]].concat(Array.from({ length: 31 }, (x, i) => [i + 1, false])).concat([[1, true], [2, true], [3, true]]);
-const monthDays = monthCells.map((c) => { const d = c[0], dim = c[1], sel = !dim && s.day === d, today = !dim && d === 9; return { num: d, aria: (dim ? '' : d + ' December'), bg: today ? accent : 'transparent', color: today ? '#0E0E0F' : dim ? '#4A4A50' : '#F4F4F5', weight: today || sel ? 700 : 500, border: sel && !today ? 'rgba(255,255,255,0.55)' : sel ? '#FFFFFF' : 'transparent', dot: (!dim && dayEvents(d).length) ? '#8A8A92' : 'transparent', pick: dim ? (() => {}) : (() => this.setState({ day: d })) }; });
+const MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const cs = s.calSel || [2026, 11, 9];
+const cy = cs[0], cm = cs[1], cd = cs[2];
+const evOn = (y, m, d) => (y === 2026 && m === 11) ? dayEvents(d) : [];
+const lead = (new Date(cy, cm, 1).getDay() + 6) % 7;
+const calRows = Math.ceil((lead + new Date(cy, cm + 1, 0).getDate()) / 7);
+const monthDays = Array.from({ length: calRows * 7 }, (x, i) => { const dt = new Date(cy, cm, i - lead + 1); const y = dt.getFullYear(), m = dt.getMonth(), d = dt.getDate(); const out = m !== cm, sel = !out && d === cd, today = y === 2026 && m === 11 && d === 9; return { num: d, aria: d + ' ' + MN[m], bg: today ? accent : 'transparent', color: today ? '#0E0E0F' : out ? '#4A4A50' : '#F4F4F5', weight: today || sel ? 700 : 500, border: sel && !today ? 'rgba(255,255,255,0.55)' : sel ? '#FFFFFF' : 'transparent', dot: evOn(y, m, d).length ? '#8A8A92' : 'transparent', pick: () => this.setState({ calSel: [y, m, d], calMove: 'tap' }) }; });
 const calOpen = s.calOpen !== false;
-const calRow = Math.floor((s.day || 9) / 7);
+const calRow = Math.floor((lead + cd - 1) / 7);
 const calHead = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((l) => ({ l: l }));
-const dayList = dayEvents(s.day).map((e) => { const def = calDef(e[3]); return { title: e[2], time: fmt(e[0]) + ' – ' + fmt(e[1]), bar: def[2], cal: def[1] }; });
+const dayList = evOn(cy, cm, cd).map((e) => { const def = calDef(e[3]); return { title: e[2], time: fmt(e[0]) + ' – ' + fmt(e[1]), bar: def[2], cal: def[1] }; });
+const calIsToday = cy === 2026 && cm === 11 && cd === 9;
+const slide = s.calSlide;
 const agenda = [7, 8, 9, 10, 11, 12, 13].filter((d) => dayEvents(d).length).map((d) => ({ label: (d === 9 ? 'Today · ' : '') + dayName(d), color: d === 9 ? accent : '#A1A1AA', rows: dayEvents(d).map((e) => { const v = evView(e); return { title: e[2], time: v.time, bar: v.bar, bg: v.bg }; }) }));
 const nav = { Calendar: 'calendar', Inbox: 'inbox', Agent: 'agent', Ping: 'ping', Tasks: 'tasks' };
 const apps = [['Agent', I.spark], ['Ping', I.chat], ['Inbox', I.inbox], ['Calendar', I.cal], ['Tasks', I.tasks], ['Drive', I.folder], ['Docs', I.doc], ['Files', I.files], ['Venturecraft', I.box], ['Sources', I.db], ['CRM', I.people], ['Relations', I.nodes], ['Library', I.book], ['Assets', I.laptop], ['Fleet Device Tracker', I.phone], ['Boardroom Booking', I.clock], ['Employee Portal', I.badge], ['Admin', I.shield], ['Tools', I.flask], ['Daily Wordle', I.grid], ['Chess', I.crown], ['Aero', I.cloud], ['Bot Battle', I.cross], ['Grand-V', I.square], ['Secret Santa', I.gift]].map((a, i) => ({
@@ -999,7 +1026,7 @@ const pool = apps.map((a) => ({ label: a.label, kind: 'App', d: a.d, open: a.ope
 const results = q ? pool.filter((r) => r.label.toLowerCase().indexOf(q) !== -1) : [];
 const suggest = pool.slice(0, 4);
 const profileRows = [['Settings', 'M4 7h10M18 7h2M4 17h2M10 17h10M14 7a2 2 0 104 0 2 2 0 00-4 0zM6 17a2 2 0 104 0 2 2 0 00-4 0z', ''], ['Workspace', I.box, 'Dubsof'], ['Help', 'M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 114 2c-.8.6-1.5 1-1.5 2M12 17h.01', '']].map((t, i) => ({ label: t[0], d: t[1], value: t[2], open: soon, line: i === 2 ? 'transparent' : 'rgba(255,255,255,0.08)' }));
-const notifs = s.notifsRead ? [] : [['Reply to Sam about the Q1 budget', 'Inbox · 11:20', 'inbox', I.inbox], ['Approve 2 expense claims', 'Tasks · Due today', 'tasks', I.tasks], ['Prep notes for 14:00 product sync', 'Calendar · Today, 14:00', 'calendar', I.cal]].map((n) => ({ text: n[0], meta: n[1], d: n[3], open: n[2] === 'inbox' ? () => { this.blur(); this.setState({ screen: 'inbox', morph: null, tabNav: false, origin: '88% 6%', folder: 'inbox', mailFilter: 'all', mailQuery: '', compose: null, drawer: false, sheet: null, channel: null, mailId: 1, mail: this.state.mail.map((x) => x.id === 1 ? Object.assign({}, x, { unread: false, folder: x.folder === 'inbox' || x.folder === 'archive' ? 'inbox' : x.folder }) : x) }); } : n[2] === 'calendar' ? () => { this.go('calendar', '88% 6%'); this.setState({ day: 9, calView: 'day' }); } : () => this.go(n[2], '88% 6%') }));
+const notifs = s.notifsRead ? [] : [['Reply to Sam about the Q1 budget', 'Inbox · 11:20', 'inbox', I.inbox], ['Approve 2 expense claims', 'Tasks · Due today', 'tasks', I.tasks], ['Prep notes for 14:00 product sync', 'Calendar · Today, 14:00', 'calendar', I.cal]].map((n) => ({ text: n[0], meta: n[1], d: n[3], open: n[2] === 'inbox' ? () => { this.blur(); this.setState({ screen: 'inbox', morph: null, tabNav: false, origin: '88% 6%', folder: 'inbox', mailFilter: 'all', mailQuery: '', compose: null, drawer: false, sheet: null, channel: null, mailId: 1, mail: this.state.mail.map((x) => x.id === 1 ? Object.assign({}, x, { unread: false, folder: x.folder === 'inbox' || x.folder === 'archive' ? 'inbox' : x.folder }) : x) }); } : n[2] === 'calendar' ? () => { this.go('calendar', '88% 6%'); this.setState({ calSel: [2026, 11, 9], calMove: 'tap' }); } : () => this.go(n[2], '88% 6%') }));
 const statuses = ['Available', 'In a meeting', 'Away'].map((l) => ({ label: l, border: s.status === l ? accent : 'rgba(255,255,255,0.12)', bg: s.status === l ? 'rgba(245,147,59,0.16)' : 'rgba(255,255,255,0.05)', pick: () => this.setState({ status: l }) }));
 const isPing = s.screen === 'ping';
 const isInboxScreen = s.screen === 'inbox';
@@ -1020,17 +1047,17 @@ tabs: tabs,
 goAgent: () => this.openAgent(false),
 goAgentType: () => this.openAgent(true),
 agentFocus: !!s.agentFocus,
-homeAnim: via ? 'sk-out .4s cubic-bezier(.4,0,.2,1) both' : first ? 'none' : 'sk-fade .24s ease both',
-agentAnim: via ? 'sk-morph .56s cubic-bezier(.32,.72,0,1)' : (s.tabNav ? 'sk-tab .16s ease-out' : 'sk-open .28s cubic-bezier(.25,.7,.3,1)'),
+homeAnim: via ? 'sk-out .3s ease both' : first ? 'sk-open .55s cubic-bezier(.2,.8,.2,1) both' : 'sk-fade .24s ease both',
+agentAnim: via ? 'sk-open .38s cubic-bezier(.2,.8,.2,1)' : (s.tabNav ? 'sk-tab .16s ease-out' : 'sk-open .28s cubic-bezier(.25,.7,.3,1)'),
 agentBg: via ? 'radial-gradient(90% 46% at 96% 0%, rgba(245,147,59,0.26) 0%, rgba(245,147,59,0.07) 40%, rgba(0,0,0,0) 68%), #000000' : 'transparent',
 mt: mm.t || '9%', mr: mm.r || '4%', mb: mm.b || '44%', ml: mm.l || '4%',
-homeIn: first ? '1' : '0',
-cardIn: first ? ', sk-rise .65s cubic-bezier(.22,1,.36,1) .09s both' : '',
+homeIn: '0',
+cardIn: '',
 splash: !!s.splash,
 greeting: new Date().getHours() < 12 ? 'Good morning' : new Date().getHours() < 18 ? 'Good afternoon' : 'Good evening',
 pillLeft: 'calc(6px + ' + Math.max(0, ['home', 'ping', 'inbox', 'calendar', 'apps'].indexOf(s.screen)) + ' * (100% - 12px) / 5)',
 pillOpacity: ['home', 'ping', 'inbox', 'calendar', 'apps'].indexOf(s.screen) === -1 ? 0 : 1,
-anim: s.tabNav ? 'sk-tab .16s ease-out' : 'sk-open .28s cubic-bezier(.25,.7,.3,1)',
+anim: s.tabNav ? 'sk-tab .18s ease-out' : 'sk-open .32s cubic-bezier(.2,.8,.2,1)',
 goHome: () => this.go('home'),
 goCalendar: () => this.go('calendar', '50% 60%'),
 goPing: () => this.go('ping', '50% 70%'),
@@ -1155,15 +1182,20 @@ this.setState({ compose: null, mailId: null, mail: this.state.mail.concat([{ fol
 say('Sent');
 },
 days: days,
-dayTitle: (s.day === 9 ? 'Today · ' : '') + dayName(s.day),
+dayTitle: (calIsToday ? 'Today · ' : '') + WD[new Date(cy, cm, cd).getDay()] + ' ' + cd + ' ' + MN[cm],
+calMonthName: MN[cm],
+calYear: String(cy),
+calH: (calRows * 50 - 2) + 'px',
+calTrans: s.calMove === 'toggle' ? 'transform .42s cubic-bezier(.2,.8,.2,1)' : 'none',
+calSlideAnim: slide ? 'sk-s' + (slide.dir > 0 ? 'l' : 'r') + (slide.n % 2 + 1) + ' .34s cubic-bezier(.2,.8,.2,1) both' : 'none',
 calHead: calHead,
-calH: calOpen ? '248px' : '48px',
+listShift: calOpen ? '0px' : (-(calRows - 1) * 50) + 'px',
 calShift: calOpen ? '0px' : (-calRow * 50) + 'px',
 calV: calOpen ? 0 : 1,
 calRot: calOpen ? '90deg' : '0deg',
 calToggleLabel: calOpen ? 'Show this week only' : 'Show full month',
 calOpenAria: calOpen ? 'true' : 'false',
-toggleCal: () => this.setState({ calOpen: !calOpen }),
+toggleCal: () => this.setState({ calOpen: !calOpen, calMove: 'toggle' }),
 dayList: dayList,
 dayEmpty: dayList.length === 0,
 pickToday: () => this.setState({ day: 9 }),
