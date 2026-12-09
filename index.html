@@ -44,6 +44,11 @@ textarea::placeholder{color:#A1A1AA}
 @keyframes sk-icoIn{from{opacity:0;transform:rotate(-90deg) scale(.5)}to{opacity:1;transform:none}}
 @keyframes sk-icoOut{from{opacity:1;transform:none}to{opacity:0;transform:rotate(90deg) scale(.5)}}
 .sk-sh>*:not(:first-child){animation:sk-open .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sk-grow{from{transform:translate3d(var(--mx,16px),var(--my,78px),0) scale(var(--msx,.92),var(--msy,.47));opacity:.2;border-radius:26px 26px 26px 26px / 50px 50px 50px 50px}to{transform:none;opacity:1;border-radius:0}}
+@keyframes sk-fadeout{from{opacity:.9}to{opacity:0}}
+[data-via="1"]>*:not([data-panel]){animation:sk-open .4s cubic-bezier(.2,.8,.2,1) .26s both}
+@keyframes sk-drawerOut{from{transform:none}to{transform:translate3d(-100%,0,0)}}
+@keyframes sk-dim{from{opacity:1}to{opacity:0}}
 @keyframes sk-tab{from{opacity:0}to{opacity:1}}
 @keyframes sk-xin{from{opacity:0;transform:rotate(-90deg) scale(.6)}to{opacity:1;transform:none}}
 @keyframes sk-menu{from{opacity:0;transform:translateY(-36px) scale(.86)}to{opacity:1;transform:none}}
@@ -231,7 +236,8 @@ Ask your agent
 </sc-if>
 
 <sc-if value="{{ isAgent }}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; display: flex; flex-direction: column; transform-origin: {{ origin }}; background: {{ agentBg }}; --mt: {{ mt }}; --mr: {{ mr }}; --mb: {{ mb }}; --ml: {{ ml }}; animation: {{ agentAnim }} both">
+<div data-via="{{ agentVia }}" style="position: absolute; inset: 0; display: flex; flex-direction: column; isolation: isolate; transform-origin: {{ origin }}; --mx: {{ mx }}; --my: {{ my }}; --msx: {{ msx }}; --msy: {{ msy }}; animation: {{ agentAnim }} both">
+<div data-panel="1" aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; display: {{ panelShow }}; background: {{ agentBg }}; transform-origin: 0 0; will-change: transform; animation: sk-grow .55s cubic-bezier(.45,0,.15,1) both"><div style="position: absolute; inset: 0; border: 3px solid {{accent}}; animation: sk-fadeout .55s ease-in both"></div></div>
 <div style="padding: calc(16px + env(safe-area-inset-top)) 16px 10px; display: flex; align-items: center; gap: 10px">
 <button aria-label="Back to home" onClick="{{ goHome }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; display: flex; align-items: center; justify-content: center">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
@@ -366,7 +372,7 @@ Ask your agent
 <div style="height: 52px; flex: none; box-sizing: border-box; border-radius: 26px; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #A1A1AA; display: flex; align-items: center; padding: 0 5px 0 4px">
 <button aria-label="Open folders" onClick="{{ openDrawer }}" style="width: 46px; height: 44px; flex: none; border: 0; background: none; padding: 0; color: #E4E4E7; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <input aria-label="Search in mail" placeholder="Search in mail" value="{{ mailQuery }}" onChange="{{ onMailQuery }}" style="flex: 1; min-width: 0; height: 44px; background: none; border: 0; color: #F4F4F5; font-size: 16px; padding: 0 4px">
-<button aria-label="Account" onClick="{{ openProfile }}" style="width: 40px; height: 40px; flex: none; border-radius: 50%; border: 0; background: {{accent}}; color: #0E0E0F; font-size: 13px; font-weight: 700">PG</button>
+<button aria-label="Account" onClick="{{ openProfile }}" style="position: relative; width: 40px; height: 40px; flex: none; border-radius: 50%; border: 0; background: {{accent}}; color: #0E0E0F; font-size: 13px; font-weight: 700"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; animation: {{ pgIn }}">PG</span><span aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; animation: {{ pgOut }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button>
 </div>
 <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: #A1A1AA; padding: 6px 6px 0">{{ folderTitle }}</div>
 <div style="display: flex; flex-direction: column; gap: 3px; border-radius: 22px; overflow: hidden; flex: none">
@@ -479,7 +485,7 @@ Search apps
 </button>
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 6px">
 <sc-for list="{{ apps }}" as="app" hint-placeholder-count="12">
-<button onClick="{{ app.open }}" style="background: none; border: 0; padding: 0; min-width: 0; color: #E4E4E7; display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 12px; line-height: 15px; font-weight: 500; text-align: center; animation: sk-fade .45s ease both; animation-delay: {{ app.delay }}">
+<button onClick="{{ app.open }}" style="background: none; border: 0; padding: 0; min-width: 0; color: #E4E4E7; display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 12px; line-height: 15px; font-weight: 500; text-align: center; animation: none">
 <span style="width: 64px; height: 64px; flex: none; border-radius: 20px; background: linear-gradient(155deg, #45454C 0%, #232327 55%, #17171A 100%); border: 1px solid rgba(255,255,255,0.10); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 6px 14px rgba(0,0,0,0.45); color: #F4F4F5; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{ app.d }}"/></svg></span>
 <span style="max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{ app.label }}</span>
 </button>
@@ -537,10 +543,10 @@ Search apps
 </sc-if>
 
 <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
-<button aria-label="Close folders" onClick="{{ closeDrawer }}" style="position: absolute; inset: 0; border: 0; background: rgba(0,0,0,0.62); animation: sk-fade .2s ease both"></button>
+<button aria-label="Close folders" onClick="{{ closeDrawer }}" style="position: absolute; inset: 0; border: 0; background: rgba(0,0,0,0.62); animation: {{ dimAnim }}"></button>
 </sc-if>
 <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
-<div class="ns" style="position: absolute; top: 0; bottom: 0; left: 0; width: 300px; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; background: linear-gradient(180deg, #17120F 0%, #000000 60%); border-right: 1px solid rgba(255,255,255,0.10); box-shadow: 24px 0 48px rgba(0,0,0,0.55); animation: sk-drawer .28s cubic-bezier(.2,.9,.25,1) both">
+<div class="ns" data-swipe="drawer" style="position: absolute; top: 0; bottom: 0; left: 0; width: 300px; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; background: linear-gradient(180deg, #17120F 0%, #000000 60%); border-right: 1px solid rgba(255,255,255,0.10); box-shadow: 24px 0 48px rgba(0,0,0,0.55); animation: {{ drawerAnim }}">
 <div style="padding: 8px 10px 14px">
 <div style="font-size: 22px; font-weight: 700">Mail</div>
 <div style="font-size: 13px; color: #A1A1AA">patrick gordon · Dubsof</div>
@@ -593,7 +599,7 @@ Search apps
 
 <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
 <div class="ns sk-sh" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; background: radial-gradient(90% 46% at 96% 0%, rgba(245,147,59,0.26) 0%, rgba(245,147,59,0.07) 40%, rgba(0,0,0,0) 68%), #000000; animation: sk-fade .26s ease both">
-<div style="display: flex; justify-content: flex-start">
+<div style="display: flex; justify-content: {{ profSide }}">
 <button aria-label="Close" onClick="{{ closeSheet }}" style="position: relative; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12); background: #2A2A2D; color: #F4F4F5; display: flex; align-items: center; justify-content: center"><span aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; animation: sk-icoOut .42s cubic-bezier(.2,.8,.2,1) both">PG</span><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; animation: sk-icoIn .42s cubic-bezier(.2,.8,.2,1) both"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button>
 </div>
 <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: -10px">
@@ -812,6 +818,26 @@ mail: [
 { folder: 'inbox', starred: false, id: 4, from: 'Boardroom Booking', time: 'Tue', subject: 'Your booking is confirmed', body: 'Your boardroom booking for Wednesday at 14:00 is confirmed.', unread: false },
 { folder: 'inbox', starred: false, id: 5, from: 'Secret Santa', time: 'Mon', subject: 'You have been matched', body: 'The draw is done. Open Secret Santa to see who you are buying for.', unread: false },
 { folder: 'inbox', starred: false, id: 6, from: 'Fleet Device Tracker', time: 'Mon', subject: 'Device check-in due', body: 'One of your devices is due a check-in this week.', unread: false },
+{ folder: 'inbox', starred: false, id: 11, from: "Dara Walsh", time: "Fri", subject: "Safari fix for the week view", body: "Hi Patrick,\n\nThe week view fix is ready for review. It cuts the event query from one per day to one per week.\n\nDara", unread: false },
+{ folder: 'inbox', starred: false, id: 12, from: "Tom Brennan", time: "Fri", subject: "Staging is back up", body: "Staging was down for about twenty minutes this morning. It is back now and I have added an alert.", unread: false },
+{ folder: 'inbox', starred: false, id: 13, from: "Aoife Kelly", time: "Fri", subject: "Two new leads from the demo day", body: "Both asked for a follow-up call next week. I have added them to CRM with notes.", unread: false },
+{ folder: 'inbox', starred: false, id: 14, from: "Employee Portal", time: "Thu", subject: "Your payslip is ready", body: "Your payslip for November is available in the Employee Portal.", unread: false },
+{ folder: 'inbox', starred: false, id: 15, from: "Cian Murphy", time: "Thu", subject: "Pitch deck v3 for comments", body: "Deck is in Drive. The pricing slide is the one I am least sure about.", unread: false },
+{ folder: 'inbox', starred: false, id: 16, from: "Drive", time: "Thu", subject: "Sam Doyle shared a folder with you", body: "Sam Doyle shared \"Q1 planning\" with you.", unread: false },
+{ folder: 'inbox', starred: false, id: 17, from: "Niamh Byrne", time: "Thu", subject: "Standup notes", body: "Notes from this morning are in Docs. Two blockers, both on the device rollout.", unread: false },
+{ folder: 'inbox', starred: false, id: 18, from: "Admin", time: "Wed", subject: "New sign-in to your account", body: "We noticed a new sign-in from a Mac in Dublin. If this was you, no action is needed.", unread: false },
+{ folder: 'inbox', starred: false, id: 19, from: "Library", time: "Wed", subject: "Your loan is due back Friday", body: "One item you borrowed is due back on Friday.", unread: false },
+{ folder: 'inbox', starred: false, id: 20, from: "Sam Doyle", time: "Wed", subject: "Re: Device rollout plan", body: "Thanks. I will start with the sales team and report back on Monday.", unread: false },
+{ folder: 'inbox', starred: false, id: 21, from: "Assets", time: "Tue", subject: "Laptop assigned to you", body: "A MacBook Pro has been assigned to you in Assets.", unread: false },
+{ folder: 'inbox', starred: false, id: 22, from: "Tasks", time: "Tue", subject: "3 tasks are due this week", body: "You have three tasks due before Friday. Open Tasks to see them.", unread: false },
+{ folder: 'inbox', starred: false, id: 23, from: "Dara Walsh", time: "Tue", subject: "Release notes draft", body: "Draft release notes for this week are in Docs. Shout if anything is missing.", unread: false },
+{ folder: 'inbox', starred: false, id: 24, from: "Calendar", time: "Mon", subject: "Invitation: Product sync", body: "Sam Doyle invited you to Product sync on Wednesday at 14:00 in the boardroom.", unread: false },
+{ folder: 'inbox', starred: false, id: 25, from: "Aoife Kelly", time: "Mon", subject: "CRM clean-up", body: "I merged the duplicate contacts and archived anything untouched for a year.", unread: false },
+{ folder: 'inbox', starred: false, id: 26, from: "Tom Brennan", time: "30 Nov", subject: "On-call rota for December", body: "Rota is in the shared calendar. You are down for the week of the 14th.", unread: false },
+{ folder: 'inbox', starred: false, id: 27, from: "Cian Murphy", time: "30 Nov", subject: "Venturecraft catch-up", body: "Can we do thirty minutes this week to go through the plan for January?", unread: false },
+{ folder: 'inbox', starred: false, id: 28, from: "Employee Portal", time: "28 Nov", subject: "Holiday request approved", body: "Your request for 23 to 31 December has been approved.", unread: false },
+{ folder: 'inbox', starred: false, id: 29, from: "Niamh Byrne", time: "27 Nov", subject: "Thanks for today", body: "Good session earlier. I have written up the actions and shared them.", unread: false },
+{ folder: 'inbox', starred: false, id: 30, from: "Fleet Device Tracker", time: "27 Nov", subject: "2 devices have not checked in", body: "Two devices assigned to your team have not checked in for 14 days.", unread: false },
 { folder: 'sent', starred: false, id: 7, from: 'Me', to: 'Sam Doyle', time: 'Tue', subject: 'Re: Device rollout plan', body: 'Sounds good. Go ahead with the rollout next week.', unread: false },
 { folder: 'sent', starred: false, id: 8, from: 'Me', to: 'Niamh Byrne', time: 'Mon', subject: 'Agenda for the product sync', body: 'Hi Niamh,\n\nDraft agenda attached. Add anything I missed.', unread: false },
 { folder: 'drafts', starred: false, id: 9, from: 'Me', to: 'Finance', time: 'Mon', subject: 'Questions on the Q1 numbers', body: 'Hi, a couple of questions before I sign off:', unread: false },
@@ -836,6 +862,7 @@ splash: false,
 intro: true,
 morph: null
 };
+shutDrawer() { if (this.state.drawer !== true) return; this.setState({ drawer: 'closing' }); clearTimeout(this._dt); this._dt = setTimeout(() => { if (this.state.drawer === 'closing') this.setState({ drawer: false }); }, 270); }
 calSwipe(dir) {
 const st = this.state; const c = st.calSel || [2026, 11, 9]; let n;
 if (st.calOpen !== false) { const dt = new Date(c[0], c[1] + dir, 1); n = [dt.getFullYear(), dt.getMonth(), (dt.getFullYear() === 2026 && dt.getMonth() === 11) ? 9 : 1]; }
@@ -844,15 +871,15 @@ this.setState({ calSel: n, calMove: 'swipe', calSlide: { dir: dir, n: ((st.calSl
 }
 componentDidMount() {
 if (typeof document === 'undefined') return;
-let sx = 0, sy = 0, on = false;
-document.addEventListener('touchstart', (e) => { const t = e.target && e.target.closest ? e.target.closest('[data-swipe="cal"]') : null; on = !!t; if (on) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
-document.addEventListener('touchend', (e) => { if (!on) return; on = false; const c = e.changedTouches[0]; const dx = c.clientX - sx, dy = c.clientY - sy; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) this.calSwipe(dx < 0 ? 1 : -1); }, { passive: true });
+let sx = 0, sy = 0, on = false, kind = '';
+document.addEventListener('touchstart', (e) => { const t = e.target && e.target.closest ? (this.state.drawer === true ? document.querySelector('[data-swipe="drawer"]') : e.target.closest('[data-swipe]')) : null; on = !!t; if (on) { kind = t.getAttribute('data-swipe'); sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
+document.addEventListener('touchend', (e) => { if (!on) return; on = false; const c = e.changedTouches[0]; const dx = c.clientX - sx, dy = c.clientY - sy; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) { if (kind === 'drawer') { if (dx < 0) this.shutDrawer(); } else this.calSwipe(dx < 0 ? 1 : -1); } }, { passive: true });
 }
 componentWillUnmount() { clearTimeout(this._splash); clearTimeout(this._t); }
 blur() { const a = document.activeElement; if (a && a.blur && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) a.blur(); }
 openAgent(focus) {
-let m = { t: '9%', r: '4%', b: '44%', l: '4%' };
-try { const b = document.querySelector('[aria-label="Open agent"]'); const r = b.closest('.ns').getBoundingClientRect(); const c = b.getBoundingClientRect(); const pc = (v, d) => Math.max(0, v / d * 100).toFixed(2) + '%'; m = { t: pc(c.top - r.top, r.height), b: pc(r.bottom - c.bottom, r.height), l: pc(c.left - r.left, r.width), r: pc(r.right - c.right, r.width) }; } catch (e) {}
+let m = { x: '16px', y: '78px', sx: '0.92', sy: '0.47' };
+try { const b = document.querySelector('[aria-label="Open agent"]'); const r = b.closest('.ns').getBoundingClientRect(); const c = b.getBoundingClientRect(); m = { x: (c.left - r.left).toFixed(1) + 'px', y: Math.max(0, c.top - r.top).toFixed(1) + 'px', sx: (c.width / r.width).toFixed(4), sy: (Math.min(c.bottom, r.bottom) - Math.max(c.top, r.top)) > 40 ? ((Math.min(c.bottom, r.bottom) - Math.max(c.top, r.top)) / r.height).toFixed(4) : '0.3' }; } catch (e) {}
 this.blur();
 this.setState({ screen: 'agent', morph: m, compose: null, drawer: false, tabNav: false, agentFocus: !!focus, origin: '50% 30%', mailId: null, channel: null, sheet: null, query: '' });
 }
@@ -915,9 +942,19 @@ const convData = [
 { id: 'general_venturecraft', type: 'channel', name: 'general_venturecraft', tag: 'Venturecraft', preview: 'Cian Murphy: Can someone sanity-check the pricing slide before Friday?', time: '11:02', unread: 0 },
 { id: 'general', type: 'channel', name: 'general', tag: '', preview: 'Adam Kennedy: Does anyone own a PS5 by any chance?', time: '10:57', unread: 0, thread: true },
 { id: 'dm-tom', type: 'dm', name: 'Tom Brennan', tag: '', preview: 'Any idea what is slowing the week view?', time: '09:34', unread: 0, draft: 'I think it is the event query' },
-{ id: 'dm-niamh', type: 'dm', name: 'Niamh Byrne', tag: '', preview: 'You: Will do, thanks', time: 'Yesterday', unread: 0 }
+{ id: 'dm-niamh', type: 'dm', name: 'Niamh Byrne', tag: '', preview: 'You: Will do, thanks', time: 'Yesterday', unread: 0 },
+{ id: 'engineering', type: 'channel', name: 'engineering', tag: '', preview: 'Tom Brennan: Staging is back up.', time: 'Fri', unread: 0 },
+{ id: 'dm-dara', type: 'dm', name: 'Dara Walsh', tag: '', preview: 'Can you review the fix when you get a sec?', time: 'Fri', unread: 0 },
+{ id: 'design', type: 'channel', name: 'design', tag: '', preview: 'Niamh Byrne: New icons are in Assets.', time: 'Fri', unread: 0 },
+{ id: 'dm-cian', type: 'dm', name: 'Cian Murphy', tag: '', preview: 'You: Thursday works', time: 'Thu', unread: 0 },
+{ id: 'sales', type: 'channel', name: 'sales', tag: '', preview: 'Aoife Kelly: Two follow-up calls booked.', time: 'Thu', unread: 0 },
+{ id: 'dm-aoife', type: 'dm', name: 'Aoife Kelly', tag: '', preview: 'Thanks for the intro!', time: 'Wed', unread: 0 },
+{ id: 'announcements', type: 'channel', name: 'announcements', tag: '', preview: 'Sam Doyle: Office closes on the 23rd.', time: 'Wed', unread: 0 },
+{ id: 'support', type: 'channel', name: 'support', tag: '', preview: 'Dara Walsh: Ticket backlog is cleared.', time: 'Tue', unread: 0 },
+{ id: 'dm-adam', type: 'dm', name: 'Adam Kennedy', tag: '', preview: 'You: Sorry, no PS5 here', time: 'Tue', unread: 0 },
+{ id: 'random', type: 'channel', name: 'random', tag: '', preview: 'Cian Murphy: Who is in for Wordle today?', time: 'Mon', unread: 0 }
 ];
-const dmTint = { 'dm-sam': '#0E9F6E', 'dm-tom': '#3B82D6', 'dm-niamh': '#8B5CF6' };
+const dmTint = { 'dm-sam': '#0E9F6E', 'dm-tom': '#3B82D6', 'dm-niamh': '#8B5CF6', 'dm-dara': '#C27803', 'dm-cian': '#D9483B', 'dm-aoife': '#0891B2', 'dm-adam': '#5B6CF0' };
 const pq = s.pingQuery.trim().toLowerCase();
 const pf = s.pingFilter || 'all';
 const unreadOf = (c) => (s.pingRead && s.pingRead[c.id]) ? 0 : c.unread;
@@ -933,12 +970,22 @@ const curConv = convData.filter((c) => c.id === s.channel)[0] || convData[3];
 const pingSent = (s.channel && s.sent[s.channel]) || [];
 const isGeneral = s.channel === 'general';
 const histData = {
-general: [['Niamh Byrne', '#8B5CF6', '9:12 AM', 'Morning all, standup notes are in Docs.'], ['Sam Doyle', '#0E9F6E', '10:31 AM', 'Reminder: the boardroom is booked from 2 for the product sync.']],
+general: [["Sam Doyle", '#0E9F6E', 'Mon', "Morning everyone. Big week, product sync is Wednesday."], ["Aoife Kelly", '#0891B2', 'Mon', "Demo day is tomorrow, wish us luck."], ["Tom Brennan", '#3B82D6', 'Mon', "Good luck!"], ["Cian Murphy", '#D9483B', 'Tue', "Anyone free to test the new onboarding?"], ["Dara Walsh", '#C27803', 'Tue', "I can do it after lunch."], ["Niamh Byrne", '#8B5CF6', 'Tue', "Same."], ["Sam Doyle", '#0E9F6E', 'Tue', "Thanks all. Feedback in the doc please."], ["Aoife Kelly", '#0891B2', 'Wed', "Demo day went really well."], ['Niamh Byrne', '#8B5CF6', '9:12 AM', 'Morning all, standup notes are in Docs.'], ['Sam Doyle', '#0E9F6E', '10:31 AM', 'Reminder: the boardroom is booked from 2 for the product sync.']],
 general_venturecraft: [['Cian Murphy', '#D9483B', '9:48 AM', 'Pitch deck v3 is up in Drive, comments welcome.'], ['Aoife Kelly', '#0E9F6E', '10:15 AM', 'Two new leads added to CRM from last night.'], ['Cian Murphy', '#D9483B', '11:02 AM', 'Can someone sanity-check the pricing slide before Friday?']],
-'dm-sam': [['Sam Doyle', '#0E9F6E', '11:20 AM', 'Sent you the Q1 budget by mail.'], ['Sam Doyle', '#0E9F6E', '11:22 AM', 'Can you look at it before 2?']],
+'dm-sam': [["Sam Doyle", '#0E9F6E', 'Mon', "Can you own the device rollout plan?"], ["patrick gordon", '#2A2A2E', 'Mon', "Yes, will send it tomorrow."], ["Sam Doyle", '#0E9F6E', 'Tue', "Plan looks good."], ["patrick gordon", '#2A2A2E', 'Tue', "Go ahead with the rollout next week."], ["Sam Doyle", '#0E9F6E', 'Tue', "Will do."], ['Sam Doyle', '#0E9F6E', '11:20 AM', 'Sent you the Q1 budget by mail.'], ['Sam Doyle', '#0E9F6E', '11:22 AM', 'Can you look at it before 2?']],
 'dm-tom': [['Tom Brennan', '#3B82D6', '9:34 AM', 'Any idea what is slowing the week view?']],
 'dm-niamh': [['Niamh Byrne', '#8B5CF6', 'Yesterday', 'Notes for the product sync are in the doc.'], ['patrick gordon', '#2A2A2E', 'Yesterday', 'Will do, thanks']],
-'silkrun-issues': [['Dara Walsh', '#8B5CF6', '8:57 AM', 'Calendar week view is slow to load on Safari.'], ['Tom Brennan', '#3B82D6', '9:30 AM', 'Looking at it now, I think it is the event query.'], ['Dara Walsh', '#8B5CF6', '11:41 AM', 'Fix is in review, should ship today.']]
+'engineering': [["Tom Brennan", '#3B82D6', 'Thu', "Deploy went out at 4, no issues so far."], ["Dara Walsh", '#C27803', 'Thu', "Error rate is flat. Nice one."], ["Tom Brennan", '#3B82D6', 'Fri', "Staging went down for twenty minutes, disk was full."], ["Dara Walsh", '#C27803', 'Fri', "Can we add an alert for that?"], ["Tom Brennan", '#3B82D6', 'Fri', "Done. Alert fires at 80 percent."], ["Niamh Byrne", '#8B5CF6', 'Fri', "Thanks both."], ["Tom Brennan", '#3B82D6', 'Fri', "Staging is back up."]],
+'dm-dara': [["Dara Walsh", '#C27803', 'Fri', "Week view fix is up."], ["Dara Walsh", '#C27803', 'Fri', "One query per week instead of one per day."], ["patrick gordon", '#2A2A2E', 'Fri', "Nice, that should sort Safari."], ["Dara Walsh", '#C27803', 'Fri', "Can you review the fix when you get a sec?"]],
+'design': [["Niamh Byrne", '#8B5CF6', 'Thu', "First pass of the mobile nav is in Docs."], ["Cian Murphy", '#D9483B', 'Thu', "Looks clean. Is the orange final?"], ["Niamh Byrne", '#8B5CF6', 'Thu', "Yes, same accent as desktop."], ["Aoife Kelly", '#0891B2', 'Fri', "Customers keep asking for a dark mode, so this is good timing."], ["Niamh Byrne", '#8B5CF6', 'Fri', "New icons are in Assets."]],
+'dm-cian': [["Cian Murphy", '#D9483B', 'Thu', "Free for a Venturecraft catch-up this week?"], ["patrick gordon", '#2A2A2E', 'Thu', "Thursday works"]],
+'sales': [["Aoife Kelly", '#0891B2', 'Wed', "Demo day went well, eleven sign-ups."], ["Sam Doyle", '#0E9F6E', 'Wed', "Great result."], ["Aoife Kelly", '#0891B2', 'Thu', "Two of them want pricing for fifty seats."], ["Cian Murphy", '#D9483B', 'Thu', "I can join the call if useful."], ["Aoife Kelly", '#0891B2', 'Thu', "Two follow-up calls booked."]],
+'dm-aoife': [["patrick gordon", '#2A2A2E', 'Wed', "Aoife, meet Cian. He is running Venturecraft."], ["Aoife Kelly", '#0891B2', 'Wed', "Thanks for the intro!"]],
+'announcements': [["Sam Doyle", '#0E9F6E', 'Mon', "Reminder that expenses for November close on Friday."], ["Sam Doyle", '#0E9F6E', 'Tue', "Secret Santa draw is done, check the app."], ["Sam Doyle", '#0E9F6E', 'Wed', "Office closes on the 23rd."]],
+'support': [["Dara Walsh", '#C27803', 'Mon', "Fourteen open tickets this morning."], ["Tom Brennan", '#3B82D6', 'Mon', "Six of those are the same Safari issue."], ["Dara Walsh", '#C27803', 'Tue', "Ticket backlog is cleared."]],
+'dm-adam': [["Adam Kennedy", '#5B6CF0', 'Tue', "Do you have a PS5 by any chance?"], ["patrick gordon", '#2A2A2E', 'Tue', "Sorry, no PS5 here"]],
+'random': [["Cian Murphy", '#D9483B', 'Mon', "Who is in for Wordle today?"], ["Niamh Byrne", '#8B5CF6', 'Mon', "Got it in three."], ["Tom Brennan", '#3B82D6', 'Mon', "Five. Do not ask."]],
+'silkrun-issues': [["Tom Brennan", '#3B82D6', 'Mon', "Search is returning archived mail again."], ["Dara Walsh", '#C27803', 'Mon', "Filter was dropped in the last refactor. Fixing."], ["Dara Walsh", '#C27803', 'Mon', "Fixed and deployed."], ["Niamh Byrne", '#8B5CF6', 'Tue', "Drive upload fails over 50MB on mobile."], ["Tom Brennan", '#3B82D6', 'Tue', "That is the proxy limit, raising it."], ["Tom Brennan", '#3B82D6', 'Tue', "Raised to 200MB."], ["Niamh Byrne", '#8B5CF6', 'Tue', "Works now, thanks."], ['Dara Walsh', '#8B5CF6', '8:57 AM', 'Calendar week view is slow to load on Safari.'], ['Tom Brennan', '#3B82D6', '9:30 AM', 'Looking at it now, I think it is the event query.'], ['Dara Walsh', '#8B5CF6', '11:41 AM', 'Fix is in review, should ship today.']]
 };
 const pingHistory = (histData[s.channel] || []).map((h) => ({ name: h[0], initial: h[0].charAt(0), bg: h[1], time: h[2], text: h[3] }));
 const mailData = s.mail;
@@ -951,7 +998,7 @@ const inFolder = (m, f) => f === 'starred' ? (m.starred && m.folder !== 'bin' &&
 const folders = folderDefs.map((f) => {
 const n = f[0] === 'inbox' ? mailData.filter((m) => m.folder === 'inbox' && m.unread).length : (f[0] === 'drafts' || f[0] === 'spam') ? mailData.filter((m) => m.folder === f[0]).length : 0;
 const on = s.folder === f[0];
-return { label: f[1], d: f[2], count: n ? String(n) : '', bg: on ? 'rgba(245,147,59,0.18)' : 'transparent', color: on ? accent : '#E4E4E7', pick: () => this.setState({ folder: f[0], drawer: false, mailFilter: 'all', mailQuery: '' }) };
+return { label: f[1], d: f[2], count: n ? String(n) : '', bg: on ? 'rgba(245,147,59,0.18)' : 'transparent', color: on ? accent : '#E4E4E7', pick: () => { this.shutDrawer(); this.setState({ folder: f[0], mailFilter: 'all', mailQuery: '' }); } };
 });
 const mq = s.mailQuery.trim().toLowerCase();
 const view = (m) => {
@@ -1050,10 +1097,12 @@ tabs: tabs,
 goAgent: () => this.openAgent(false),
 goAgentType: () => this.openAgent(true),
 agentFocus: !!s.agentFocus,
-homeAnim: via ? 'sk-out .3s ease both' : first ? 'sk-open .6s cubic-bezier(.2,.8,.2,1) .5s both' : 'sk-fade .24s ease both',
-agentAnim: via ? 'sk-open .38s cubic-bezier(.2,.8,.2,1)' : (s.tabNav ? 'sk-tab .16s ease-out' : 'sk-open .28s cubic-bezier(.25,.7,.3,1)'),
+homeAnim: via ? 'sk-out .34s ease both' : first ? 'sk-open .6s cubic-bezier(.2,.8,.2,1) .5s both' : 'sk-fade .24s ease both',
+agentAnim: via ? 'none' : (s.tabNav ? 'sk-tab .18s ease-out' : 'sk-open .32s cubic-bezier(.2,.8,.2,1)'),
+agentVia: via ? '1' : '0',
+panelShow: via ? 'block' : 'none',
+mx: mm.x || '16px', my: mm.y || '78px', msx: mm.sx || '0.92', msy: mm.sy || '0.47',
 agentBg: via ? 'radial-gradient(90% 46% at 96% 0%, rgba(245,147,59,0.26) 0%, rgba(245,147,59,0.07) 40%, rgba(0,0,0,0) 68%), #000000' : 'transparent',
-mt: mm.t || '9%', mr: mm.r || '4%', mb: mm.b || '44%', ml: mm.l || '4%',
 homeIn: '0',
 navAnim: first ? 'sk-fade .6s ease .5s both' : 'none',
 cardIn: '',
@@ -1073,7 +1122,8 @@ isSearch: s.sheet === 'search',
 origin: s.origin,
 soon: soon,
 openSearch: () => this.setState({ sheet: 'search', query: '' }),
-openProfile: () => { this.blur(); this.setState({ sheet: 'profile', closed: null }); },
+openProfile: () => { this.blur(); this.setState({ sheet: 'profile', closed: null, profFrom: this.state.screen }); },
+profSide: s.profFrom === 'inbox' ? 'flex-end' : 'flex-start',
 openNotifs: () => { this.blur(); this.setState({ sheet: 'notifs', closed: null }); },
 closeSheet: () => { this.blur(); this.setState({ closed: this.state.sheet, sheet: null }); },
 pgIn: s.closed === 'profile' ? 'sk-icoIn .42s cubic-bezier(.2,.8,.2,1) both' : 'none',
@@ -1165,7 +1215,9 @@ emptyMail: 'Nothing in ' + folderTitle,
 mailChips: mailChips,
 drawerOpen: isInboxScreen && !!s.drawer,
 openDrawer: () => { this.blur(); this.setState({ drawer: true }); },
-closeDrawer: () => this.setState({ drawer: false }),
+closeDrawer: () => this.shutDrawer(),
+drawerAnim: s.drawer === 'closing' ? 'sk-drawerOut .26s cubic-bezier(.4,0,.6,1) both' : 'sk-drawer .32s cubic-bezier(.2,.8,.2,1) both',
+dimAnim: s.drawer === 'closing' ? 'sk-dim .26s ease both' : 'sk-fade .24s ease both',
 archiveMail: () => { this.setState({ mailId: null, mail: this.state.mail.map((m) => m.id === cur.id ? Object.assign({}, m, { folder: 'archive' }) : m) }); say('Archived'); },
 deleteMail: () => { this.setState({ mailId: null, mail: this.state.mail.map((m) => m.id === cur.id ? Object.assign({}, m, { folder: 'bin' }) : m) }); say('Moved to Bin'); },
 markUnread: () => { this.setState({ mailId: null, mail: this.state.mail.map((m) => m.id === cur.id ? Object.assign({}, m, { unread: true }) : m) }); say('Marked as unread'); },
