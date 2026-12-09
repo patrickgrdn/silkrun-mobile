@@ -359,37 +359,74 @@ Ask your agent
 </sc-if>
 
 <sc-if value="{{ isCalendar }}" hint-placeholder-val="{{ false }}">
-<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; transform-origin: {{ origin }}; animation: {{ anim }} both">
+<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; transform-origin: {{ origin }}; animation: {{ anim }} both">
 <div style="display: flex; align-items: center; justify-content: space-between">
 <div>
-<h1 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -0.02em">December 2026</h1>
-<div style="font-size: 13px; color: #A1A1AA">Dec 7 – 13</div>
+<h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em">December 2026</h1>
+<div style="font-size: 13px; color: #A1A1AA">{{ dayTitle }}</div>
 </div>
-<button onClick="{{ pickToday }}" style="height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; font-size: 14px; font-weight: 600">Today</button>
+<button onClick="{{ pickToday }}" style="height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; font-size: 14px; font-weight: 600">Today</button>
 </div>
-<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.10); background: rgba(255,255,255,0.05); flex: none">
+<sc-for list="{{ calViews }}" as="v" hint-placeholder-count="3">
+<button onClick="{{ v.pick }}" style="height: 40px; border-radius: 20px; border: 0; background: {{ v.bg }}; color: {{ v.color }}; font-size: 14px; font-weight: 600">{{ v.label }}</button>
+</sc-for>
+</div>
+<div class="ns" style="display: flex; gap: 8px; overflow-x: auto; flex: none">
+<sc-for list="{{ cals }}" as="c" hint-placeholder-count="3">
+<button onClick="{{ c.toggle }}" aria-pressed="{{ c.pressed }}" style="height: 40px; flex: none; padding: 0 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: {{ c.color }}; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; white-space: nowrap"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid {{ c.dot }}; background: {{ c.fill }}"></span>{{ c.label }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ calDay }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; flex: none">
 <sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
-<button onClick="{{ d.pick }}" aria-label="{{ d.aria }}" style="height: 68px; border-radius: 14px; border: 1px solid {{ d.border }}; background: {{ d.bg }}; color: {{ d.color }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0">
+<button onClick="{{ d.pick }}" aria-label="{{ d.aria }}" style="height: 66px; border-radius: 16px; border: 1px solid {{ d.border }}; background: {{ d.bg }}; color: {{ d.color }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0">
 <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.04em">{{ d.dow }}</span>
 <span style="font-size: 18px; font-weight: 700">{{ d.num }}</span>
 <span aria-hidden="true" style="width: 4px; height: 4px; border-radius: 50%; background: {{ d.dot }}"></span>
 </button>
 </sc-for>
 </div>
-<div style="font-size: 13px; font-weight: 600; color: #A1A1AA">{{ dayTitle }}</div>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<sc-for list="{{ events }}" as="ev" hint-placeholder-count="2">
-<div style="border-radius: 16px; background: linear-gradient(180deg, rgba(255,255,255,0.085), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.11), 0 12px 26px rgba(0,0,0,0.45); border-left: 3px solid #5FB8C9; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px">
-<div style="font-size: 16px; font-weight: 600">{{ ev.title }}</div>
-<div style="font-size: 14px; color: #A1A1AA">{{ ev.time }}</div>
+<div style="position: relative; height: {{ tlHeight }}; flex: none; margin: 10px 0 0 48px">
+<sc-for list="{{ hours }}" as="h" hint-placeholder-count="12">
+<div style="position: absolute; left: 0; right: 0; top: {{ h.top }}; border-top: 1px solid rgba(255,255,255,0.08)"><span style="position: absolute; left: -48px; top: -8px; width: 40px; font-size: 11px; line-height: 14px; color: #8A8A92">{{ h.label }}</span></div>
+</sc-for>
+<sc-for list="{{ blocks }}" as="ev" hint-placeholder-count="2">
+<div style="position: absolute; left: 6px; right: 0; top: {{ ev.top }}; height: {{ ev.height }}; box-sizing: border-box; border-radius: 10px; background: {{ ev.bg }}; border-left: 3px solid {{ ev.bar }}; padding: 4px 10px; overflow: hidden">
+<div style="font-size: 14px; line-height: 18px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ ev.title }}</div>
+<div style="display: {{ ev.timeShow }}; font-size: 12px; color: #C8C8CE">{{ ev.time }}</div>
 </div>
 </sc-for>
-<sc-if value="{{ noEvents }}" hint-placeholder-val="{{ false }}">
-<div style="border-radius: 16px; border: 1px dashed #2E2E32; padding: 22px 16px; text-align: center; font-size: 14px; color: #A1A1AA">Nothing scheduled</div>
+<sc-if value="{{ nowOn }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: {{ nowTop }}; border-top: 2px solid #FF6B5E"><span style="position: absolute; left: -4px; top: -5px; width: 8px; height: 8px; border-radius: 50%; background: #FF6B5E"></span></div>
 </sc-if>
 </div>
-<button onClick="{{ soon }}" style="position: absolute; right: 16px; bottom: 96px; height: 52px; padding: 0 22px; border-radius: 26px; border: 0; background: {{accent}}; color: #0E0E0F; font-size: 15px; font-weight: 600">+ Create</button>
+</sc-if>
+<sc-if value="{{ calMonth }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; flex: none; text-align: center; font-size: 11px; font-weight: 600; color: #8A8A92"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; flex: none; margin-top: -6px">
+<sc-for list="{{ monthDays }}" as="md" hint-placeholder-count="35">
+<button onClick="{{ md.pick }}" style="height: 50px; border-radius: 14px; border: 1px solid {{ md.border }}; background: {{ md.bg }}; color: {{ md.color }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0; font-size: 15px; font-weight: 600">{{ md.num }}<span aria-hidden="true" style="width: 4px; height: 4px; border-radius: 50%; background: {{ md.dot }}"></span></button>
+</sc-for>
 </div>
+</sc-if>
+<sc-if value="{{ calList }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<sc-for list="{{ agenda }}" as="g" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; font-weight: 600; color: {{ g.color }}">{{ g.label }}</div>
+<sc-for list="{{ g.rows }}" as="ev" hint-placeholder-count="2">
+<div style="min-height: 52px; box-sizing: border-box; border-radius: 12px; background: {{ ev.bg }}; border-left: 3px solid {{ ev.bar }}; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="font-size: 15px; font-weight: 600">{{ ev.title }}</span><span style="flex: none; font-size: 13px; color: #C8C8CE">{{ ev.time }}</span></div>
+</sc-for>
+</div>
+</sc-for>
+<sc-if value="{{ noAgenda }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 48px 0; text-align: center; font-size: 15px; color: #A1A1AA">Nothing scheduled</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+<button onClick="{{ soon }}" style="position: absolute; right: 16px; bottom: 96px; height: 56px; padding: 0 22px; border-radius: 28px; border: 0; background: {{accent}}; box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 10px 24px rgba(0,0,0,0.5); color: #0E0E0F; font-size: 15px; font-weight: 600">+ Create</button>
 </sc-if>
 
 <sc-if value="{{ isApps }}" hint-placeholder-val="{{ false }}">
@@ -844,22 +881,31 @@ const mailChips = [['all', 'All'], ['unread', 'Unread'], ['starred', 'Starred']]
 const cmp = s.compose || { to: '', subject: '', body: '', title: 'New message' };
 const setCmp = (patch) => this.setState({ compose: Object.assign({}, this.state.compose, patch) });
 const folderTitle = folderDefs.filter((f) => f[0] === s.folder)[0][1];
-const evData = {
-7: [['10:30', 'Busy'], ['10:50', 'Busy'], ['12:00', 'Busy']],
-8: [],
-9: [['14:00', 'Product sync'], ['16:30', '1:1 with Sam']],
-10: [['15:00 – 16:30', 'Busy']],
-11: [['14:00', 'Busy'], ['15:15', 'Busy'], ['17:30 – 19:00', 'Busy']],
-12: [], 13: []
-};
-const names = { 7: 'Monday', 8: 'Tuesday', 9: 'Wednesday', 10: 'Thursday', 11: 'Friday', 12: 'Saturday', 13: 'Sunday' };
+const calDefs = [['personal', 'Personal', '#4CC38A', '76,195,138'], ['shared', 'Shared calendar', '#5FB8C9', '95,184,201'], ['events', 'Shared events', '#F5B83B', '245,184,59']];
+const calOff = s.calOff || {};
+const evData = { 7: [[10.5, 10.83, 'Busy', 'personal'], [10.83, 11.83, 'Busy', 'personal'], [12, 12.5, 'Busy', 'personal']], 9: [[14, 15, 'Product sync', 'shared'], [16.5, 17, '1:1 with Sam', 'personal']], 10: [[15, 16.5, 'Busy', 'events']], 11: [[14, 14.5, 'Busy', 'personal'], [15.25, 15.75, 'Busy', 'shared'], [17.5, 19, 'Busy', 'events']] };
+const fmt = (h) => { const hh = Math.floor(h + 0.001); const mm = Math.round((h - hh) * 60); return (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm; };
+const dayEvents = (d) => (evData[d] || []).filter((e) => !calOff[e[3]]);
+const calDef = (id) => calDefs.filter((c) => c[0] === id)[0];
+const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const dayName = (d) => WD[new Date(2026, 11, d).getDay()] + ' ' + d + ' December';
+const H0 = 8, H1 = 19, PX = 48;
 const days = [['MON', 7], ['TUE', 8], ['WED', 9], ['THU', 10], ['FRI', 11], ['SAT', 12], ['SUN', 13]].map((d) => {
 const sel = s.day === d[1];
-return { dow: d[0], num: d[1], aria: names[d[1]] + ' ' + d[1] + ' December', pick: () => this.setState({ day: d[1] }),
+return { dow: d[0], num: d[1], aria: dayName(d[1]), pick: () => this.setState({ day: d[1] }),
 bg: sel ? accent : 'rgba(255,255,255,0.06)', color: sel ? '#0E0E0F' : '#F4F4F5', border: sel ? accent : (d[1] === 9 ? accent : 'rgba(255,255,255,0.10)'),
-dot: evData[d[1]].length ? (sel ? '#0E0E0F' : '#5FB8C9') : 'transparent' };
+dot: dayEvents(d[1]).length ? (sel ? '#0E0E0F' : '#5FB8C9') : 'transparent' };
 });
-const events = evData[s.day].map((e) => ({ time: e[0], title: e[1] }));
+const evView = (e) => { const def = calDef(e[3]); const h = Math.max(24, (e[1] - e[0]) * PX - 2); const short = h < 42; return { top: ((e[0] - H0) * PX + 1) + 'px', height: h + 'px', title: short ? e[2] + ' · ' + fmt(e[0]) : e[2], time: fmt(e[0]) + ' – ' + fmt(e[1]), timeShow: short ? 'none' : 'block', bar: def[2], bg: 'rgba(' + def[3] + ',0.17)' }; };
+const blocks = dayEvents(s.day).map(evView);
+const hours = []; for (let hr = H0; hr <= H1; hr++) hours.push({ top: ((hr - H0) * PX) + 'px', label: fmt(hr) });
+const nowDate = new Date(); const nowH = nowDate.getHours() + nowDate.getMinutes() / 60;
+const calView = s.calView || 'day';
+const calViews = [['day', 'Day'], ['month', 'Month'], ['list', 'Agenda']].map((v) => ({ label: v[1], bg: calView === v[0] ? 'rgba(255,255,255,0.16)' : 'transparent', color: calView === v[0] ? '#FFFFFF' : '#A1A1AA', pick: () => this.setState({ calView: v[0] }) }));
+const cals = calDefs.map((c) => ({ label: c[1], dot: c[2], fill: calOff[c[0]] ? 'transparent' : c[2], color: calOff[c[0]] ? '#8A8A92' : '#F4F4F5', pressed: calOff[c[0]] ? 'false' : 'true', toggle: () => this.setState({ calOff: Object.assign({}, calOff, { [c[0]]: !calOff[c[0]] }) }) }));
+const monthCells = [[30, true]].concat(Array.from({ length: 31 }, (x, i) => [i + 1, false])).concat([[1, true], [2, true], [3, true]]);
+const monthDays = monthCells.map((c) => { const d = c[0], dim = c[1], sel = !dim && s.day === d, today = !dim && d === 9; return { num: d, bg: sel ? accent : 'rgba(255,255,255,0.04)', color: sel ? '#0E0E0F' : dim ? '#5A5A61' : '#F4F4F5', border: sel ? accent : today ? accent : 'transparent', dot: (!dim && dayEvents(d).length) ? (sel ? '#0E0E0F' : '#5FB8C9') : 'transparent', pick: dim ? (() => {}) : (() => this.setState({ day: d, calView: 'day' })) }; });
+const agenda = [7, 8, 9, 10, 11, 12, 13].filter((d) => dayEvents(d).length).map((d) => ({ label: (d === 9 ? 'Today · ' : '') + dayName(d), color: d === 9 ? accent : '#A1A1AA', rows: dayEvents(d).map((e) => { const v = evView(e); return { title: e[2], time: v.time, bar: v.bar, bg: v.bg }; }) }));
 const nav = { Calendar: 'calendar', Inbox: 'inbox', Agent: 'agent', Ping: 'ping', Tasks: 'tasks' };
 const apps = [['Agent', I.spark], ['Ping', I.chat], ['Inbox', I.inbox], ['Calendar', I.cal], ['Tasks', I.tasks], ['Drive', I.folder], ['Docs', I.doc], ['Files', I.files], ['Venturecraft', I.box], ['Sources', I.db], ['CRM', I.people], ['Relations', I.nodes], ['Library', I.book], ['Assets', I.laptop], ['Fleet Device Tracker', I.phone], ['Boardroom Booking', I.clock], ['Employee Portal', I.badge], ['Admin', I.shield], ['Tools', I.flask], ['Daily Wordle', I.grid], ['Chess', I.crown], ['Aero', I.cloud], ['Bot Battle', I.cross], ['Grand-V', I.square], ['Secret Santa', I.gift]].map((a, i) => ({
 label: a[0], d: a[1], delay: (i * 22) + 'ms', open: nav[a[0]] ? () => this.go(nav[a[0]]) : soon
@@ -1021,10 +1067,21 @@ this.setState({ compose: null, mailId: null, mail: this.state.mail.concat([{ fol
 say('Sent');
 },
 days: days,
-events: events,
-noEvents: events.length === 0,
-dayTitle: names[s.day] + ' ' + s.day + ' December',
+dayTitle: calView === 'list' ? 'This week' : calView === 'month' ? 'Tap a day to open it' : dayName(s.day),
 pickToday: () => this.setState({ day: 9 }),
+calViews: calViews,
+cals: cals,
+calDay: calView === 'day',
+calMonth: calView === 'month',
+calList: calView === 'list',
+blocks: blocks,
+hours: hours,
+tlHeight: ((H1 - H0) * PX + 12) + 'px',
+nowOn: s.day === 9 && nowH >= H0 && nowH <= H1,
+nowTop: ((nowH - H0) * PX) + 'px',
+monthDays: monthDays,
+agenda: agenda,
+noAgenda: agenda.length === 0,
 apps: apps
 };
 }
