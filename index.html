@@ -423,73 +423,36 @@ Ask your agent
 
 <sc-if value="{{ isCalendar }}" hint-placeholder-val="{{ false }}">
 <div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; transform-origin: {{ origin }}; animation: {{ anim }} both">
-<div style="display: flex; align-items: center; justify-content: space-between">
-<div>
-<h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em">December 2026</h1>
-<div style="font-size: 13px; color: #A1A1AA">{{ dayTitle }}</div>
+<div style="height: 44px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 4px">
+<div style="flex: 1; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">December <span style="color: #8A8A92; font-weight: 500">2026</span></div>
+<button onClick="{{ pickToday }}" style="height: 44px; padding: 0 10px; border: 0; background: none; color: {{accent}}; font-size: 15px; font-weight: 600">Today</button>
+<button aria-label="New event" onClick="{{ soon }}" style="width: 44px; height: 44px; flex: none; border: 0; background: none; padding: 0; color: {{accent}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 </div>
-<button onClick="{{ pickToday }}" style="height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; font-size: 14px; font-weight: 600">Today</button>
-</div>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.10); background: rgba(255,255,255,0.05); flex: none">
-<sc-for list="{{ calViews }}" as="v" hint-placeholder-count="3">
-<button onClick="{{ v.pick }}" style="height: 40px; border-radius: 20px; border: 0; background: {{ v.bg }}; color: {{ v.color }}; font-size: 14px; font-weight: 600">{{ v.label }}</button>
+<div style="flex: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px">
+<sc-for list="{{ calHead }}" as="h" hint-placeholder-count="7">
+<div style="height: 24px; text-align: center; font-size: 12px; font-weight: 600; color: #8A8A92">{{ h.l }}</div>
 </sc-for>
-</div>
-<div class="ns" style="display: flex; gap: 8px; overflow-x: auto; flex: none">
-<sc-for list="{{ cals }}" as="c" hint-placeholder-count="3">
-<button onClick="{{ c.toggle }}" aria-pressed="{{ c.pressed }}" style="height: 40px; flex: none; padding: 0 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); color: {{ c.color }}; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; white-space: nowrap"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid {{ c.dot }}; background: {{ c.fill }}"></span>{{ c.label }}</button>
-</sc-for>
-</div>
-<sc-if value="{{ calDay }}" hint-placeholder-val="{{ true }}">
-<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; flex: none">
-<sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
-<button onClick="{{ d.pick }}" aria-label="{{ d.aria }}" style="height: 66px; border-radius: 16px; border: 1px solid {{ d.border }}; background: {{ d.bg }}; color: {{ d.color }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0">
-<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.04em">{{ d.dow }}</span>
-<span style="font-size: 18px; font-weight: 700">{{ d.num }}</span>
-<span aria-hidden="true" style="width: 4px; height: 4px; border-radius: 50%; background: {{ d.dot }}"></span>
+<sc-for list="{{ monthDays }}" as="md" hint-placeholder-count="35">
+<button aria-label="{{ md.aria }}" onClick="{{ md.pick }}" style="height: 48px; border: 0; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 3px">
+<span style="width: 36px; height: 36px; box-sizing: border-box; border-radius: 50%; background: {{ md.bg }}; border: 1.5px solid {{ md.border }}; color: {{ md.color }}; font-size: 16px; font-weight: {{ md.weight }}; display: flex; align-items: center; justify-content: center">{{ md.num }}</span>
+<span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: {{ md.dot }}"></span>
 </button>
 </sc-for>
 </div>
-<div style="position: relative; height: {{ tlHeight }}; flex: none; margin: 10px 0 0 48px">
-<sc-for list="{{ hours }}" as="h" hint-placeholder-count="12">
-<div style="position: absolute; left: 0; right: 0; top: {{ h.top }}; border-top: 1px solid rgba(255,255,255,0.08)"><span style="position: absolute; left: -48px; top: -8px; width: 40px; font-size: 11px; line-height: 14px; color: #8A8A92">{{ h.label }}</span></div>
+<div style="flex: none; border-top: 1px solid rgba(255,255,255,0.09); padding-top: 14px; display: flex; flex-direction: column">
+<div style="font-size: 13px; font-weight: 600; color: #A1A1AA; padding: 0 4px 6px">{{ dayTitle }}</div>
+<sc-for list="{{ dayList }}" as="ev" hint-placeholder-count="2">
+<button onClick="{{ soon }}" style="min-height: 58px; border: 0; border-bottom: 1px solid rgba(255,255,255,0.07); background: none; padding: 8px 4px; color: #F4F4F5; display: flex; align-items: center; gap: 12px; text-align: left">
+<span aria-hidden="true" style="width: 4px; align-self: stretch; margin: 4px 0; border-radius: 2px; background: {{ ev.bar }}"></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ ev.title }}</span><span style="font-size: 13px; color: #A1A1AA">{{ ev.cal }}</span></span>
+<span style="flex: none; font-size: 14px; color: #C8C8CE; text-align: right">{{ ev.time }}</span>
+</button>
 </sc-for>
-<sc-for list="{{ blocks }}" as="ev" hint-placeholder-count="2">
-<div style="position: absolute; left: 6px; right: 0; top: {{ ev.top }}; height: {{ ev.height }}; box-sizing: border-box; border-radius: 10px; background: {{ ev.bg }}; border-left: 3px solid {{ ev.bar }}; padding: 4px 10px; overflow: hidden">
-<div style="font-size: 14px; line-height: 18px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ ev.title }}</div>
-<div style="display: {{ ev.timeShow }}; font-size: 12px; color: #C8C8CE">{{ ev.time }}</div>
-</div>
-</sc-for>
-<sc-if value="{{ nowOn }}" hint-placeholder-val="{{ false }}">
-<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: {{ nowTop }}; border-top: 2px solid #FF6B5E"><span style="position: absolute; left: -4px; top: -5px; width: 8px; height: 8px; border-radius: 50%; background: #FF6B5E"></span></div>
+<sc-if value="{{ dayEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 28px 4px; font-size: 15px; color: #8A8A92">No events</div>
 </sc-if>
 </div>
-</sc-if>
-<sc-if value="{{ calMonth }}" hint-placeholder-val="{{ false }}">
-<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; flex: none; text-align: center; font-size: 11px; font-weight: 600; color: #8A8A92"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
-<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; flex: none; margin-top: -6px">
-<sc-for list="{{ monthDays }}" as="md" hint-placeholder-count="35">
-<button onClick="{{ md.pick }}" style="height: 50px; border-radius: 14px; border: 1px solid {{ md.border }}; background: {{ md.bg }}; color: {{ md.color }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 0; font-size: 15px; font-weight: 600">{{ md.num }}<span aria-hidden="true" style="width: 4px; height: 4px; border-radius: 50%; background: {{ md.dot }}"></span></button>
-</sc-for>
 </div>
-</sc-if>
-<sc-if value="{{ calList }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 18px">
-<sc-for list="{{ agenda }}" as="g" hint-placeholder-count="3">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<div style="font-size: 13px; font-weight: 600; color: {{ g.color }}">{{ g.label }}</div>
-<sc-for list="{{ g.rows }}" as="ev" hint-placeholder-count="2">
-<div style="min-height: 52px; box-sizing: border-box; border-radius: 12px; background: {{ ev.bg }}; border-left: 3px solid {{ ev.bar }}; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="font-size: 15px; font-weight: 600">{{ ev.title }}</span><span style="flex: none; font-size: 13px; color: #C8C8CE">{{ ev.time }}</span></div>
-</sc-for>
-</div>
-</sc-for>
-<sc-if value="{{ noAgenda }}" hint-placeholder-val="{{ false }}">
-<div style="padding: 48px 0; text-align: center; font-size: 15px; color: #A1A1AA">Nothing scheduled</div>
-</sc-if>
-</div>
-</sc-if>
-</div>
-<button onClick="{{ soon }}" style="position: absolute; right: 16px; bottom: 96px; height: 56px; padding: 0 22px; border-radius: 28px; border: 0; background: {{accent}}; box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 10px 24px rgba(0,0,0,0.5); color: #0E0E0F; font-size: 15px; font-weight: 600">+ Create</button>
 </sc-if>
 
 <sc-if value="{{ isApps }}" hint-placeholder-val="{{ false }}">
@@ -1000,7 +963,9 @@ const calView = s.calView || 'day';
 const calViews = [['day', 'Day'], ['month', 'Month'], ['list', 'Agenda']].map((v) => ({ label: v[1], bg: calView === v[0] ? 'rgba(255,255,255,0.16)' : 'transparent', color: calView === v[0] ? '#FFFFFF' : '#A1A1AA', pick: () => this.setState({ calView: v[0] }) }));
 const cals = calDefs.map((c) => ({ label: c[1], dot: c[2], fill: calOff[c[0]] ? 'transparent' : c[2], color: calOff[c[0]] ? '#8A8A92' : '#F4F4F5', pressed: calOff[c[0]] ? 'false' : 'true', toggle: () => this.setState({ calOff: Object.assign({}, calOff, { [c[0]]: !calOff[c[0]] }) }) }));
 const monthCells = [[30, true]].concat(Array.from({ length: 31 }, (x, i) => [i + 1, false])).concat([[1, true], [2, true], [3, true]]);
-const monthDays = monthCells.map((c) => { const d = c[0], dim = c[1], sel = !dim && s.day === d, today = !dim && d === 9; return { num: d, bg: sel ? accent : 'rgba(255,255,255,0.04)', color: sel ? '#0E0E0F' : dim ? '#5A5A61' : '#F4F4F5', border: sel ? accent : today ? accent : 'transparent', dot: (!dim && dayEvents(d).length) ? (sel ? '#0E0E0F' : '#5FB8C9') : 'transparent', pick: dim ? (() => {}) : (() => this.setState({ day: d, calView: 'day' })) }; });
+const monthDays = monthCells.map((c) => { const d = c[0], dim = c[1], sel = !dim && s.day === d, today = !dim && d === 9; return { num: d, aria: (dim ? '' : d + ' December'), bg: today ? accent : 'transparent', color: today ? '#0E0E0F' : dim ? '#4A4A50' : '#F4F4F5', weight: today || sel ? 700 : 500, border: sel && !today ? 'rgba(255,255,255,0.55)' : sel ? '#FFFFFF' : 'transparent', dot: (!dim && dayEvents(d).length) ? '#8A8A92' : 'transparent', pick: dim ? (() => {}) : (() => this.setState({ day: d })) }; });
+const calHead = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((l) => ({ l: l }));
+const dayList = dayEvents(s.day).map((e) => { const def = calDef(e[3]); return { title: e[2], time: fmt(e[0]) + ' – ' + fmt(e[1]), bar: def[2], cal: def[1] }; });
 const agenda = [7, 8, 9, 10, 11, 12, 13].filter((d) => dayEvents(d).length).map((d) => ({ label: (d === 9 ? 'Today · ' : '') + dayName(d), color: d === 9 ? accent : '#A1A1AA', rows: dayEvents(d).map((e) => { const v = evView(e); return { title: e[2], time: v.time, bar: v.bar, bg: v.bg }; }) }));
 const nav = { Calendar: 'calendar', Inbox: 'inbox', Agent: 'agent', Ping: 'ping', Tasks: 'tasks' };
 const apps = [['Agent', I.spark], ['Ping', I.chat], ['Inbox', I.inbox], ['Calendar', I.cal], ['Tasks', I.tasks], ['Drive', I.folder], ['Docs', I.doc], ['Files', I.files], ['Venturecraft', I.box], ['Sources', I.db], ['CRM', I.people], ['Relations', I.nodes], ['Library', I.book], ['Assets', I.laptop], ['Fleet Device Tracker', I.phone], ['Boardroom Booking', I.clock], ['Employee Portal', I.badge], ['Admin', I.shield], ['Tools', I.flask], ['Daily Wordle', I.grid], ['Chess', I.crown], ['Aero', I.cloud], ['Bot Battle', I.cross], ['Grand-V', I.square], ['Secret Santa', I.gift]].map((a, i) => ({
@@ -1184,7 +1149,10 @@ this.setState({ compose: null, mailId: null, mail: this.state.mail.concat([{ fol
 say('Sent');
 },
 days: days,
-dayTitle: calView === 'list' ? 'This week' : calView === 'month' ? 'Tap a day to open it' : dayName(s.day),
+dayTitle: (s.day === 9 ? 'Today · ' : '') + dayName(s.day),
+calHead: calHead,
+dayList: dayList,
+dayEmpty: dayList.length === 0,
 pickToday: () => this.setState({ day: 9 }),
 calViews: calViews,
 cals: cals,
