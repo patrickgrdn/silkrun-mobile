@@ -16,9 +16,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-html,body{margin:0;height:100%;background:#0E0E0F;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100vh;background:#0E0E0F;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body{position:fixed;inset:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-#root{position:absolute;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);left:0;right:0;max-width:430px;margin:0 auto}
+#root{position:fixed;top:env(safe-area-inset-top);left:0;right:0;height:calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom));height:calc(var(--app-h,100dvh) - env(safe-area-inset-top) - var(--sab,env(safe-area-inset-bottom)));max-width:430px;margin:0 auto}
 button{-webkit-appearance:none;appearance:none;touch-action:manipulation}
 input{-webkit-user-select:text;user-select:text;border-radius:0}
 body{margin:0}
@@ -486,6 +486,25 @@ Search apps
 </sc-if>
 </div>
 </template>
+<script>
+(function () {
+var d = document.documentElement;
+function setH() {
+  var full = window.innerHeight;
+  if (navigator.standalone) {
+    var portrait = window.matchMedia('(orientation: portrait)').matches;
+    full = Math.max(full, portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height));
+  }
+  var vv = window.visualViewport, kb = vv && full - vv.height > 120;
+  d.style.setProperty('--app-h', (kb ? vv.height : full) + 'px');
+  if (kb) { d.style.setProperty('--sab', '0px'); window.scrollTo(0, 0); } else d.style.removeProperty('--sab');
+}
+setH();
+window.addEventListener('resize', setH);
+window.addEventListener('orientationchange', function () { setTimeout(setH, 250); });
+if (window.visualViewport) { window.visualViewport.addEventListener('resize', setH); window.visualViewport.addEventListener('scroll', setH); }
+})();
+</script>
 <script>
 (function () {
 var tpl = document.getElementById('tpl').content, root = document.getElementById('root'), nid = 0;
