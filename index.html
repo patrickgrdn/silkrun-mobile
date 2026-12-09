@@ -134,6 +134,78 @@ Ask your agent
 <button aria-label="Open inbox" onClick="{{ goInbox }}" style="position: absolute; inset: 0; border: 0; background: none; border-radius: 20px"></button>
 </div>
 </div>
+
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 6px">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px">
+<h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #A1A1AA; text-transform: uppercase">Up next</h2>
+<button onClick="{{ goTasks }}" style="height: 44px; margin: -12px -8px; padding: 0 8px; border: 0; background: none; color: {{accent}}; font-size: 13px; font-weight: 600">See all</button>
+</div>
+<div style="border-radius: 20px; background: linear-gradient(180deg, rgba(255,255,255,0.085), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.11), 0 12px 26px rgba(0,0,0,0.45); padding: 2px 16px">
+<sc-for list="{{ homeTasks }}" as="t" hint-placeholder-count="3">
+<button onClick="{{ t.toggle }}" style="width: 100%; min-height: 54px; border: 0; border-top: 1px solid {{ t.line }}; background: none; padding: 8px 0; display: flex; align-items: center; gap: 12px; text-align: left; color: {{ t.color }}">
+<span aria-hidden="true" style="width: 22px; height: 22px; flex: none; box-sizing: border-box; border-radius: 50%; border: 2px solid {{ t.ring }}; background: {{ t.fill }}; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0E0E0F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" style="opacity: {{ t.tick }}"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+<span style="flex: 1; min-width: 0; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: {{ t.deco }}">{{ t.title }}</span>
+<span style="flex: none; font-size: 12px; color: #A1A1AA">{{ t.due }}</span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px">
+<h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #A1A1AA; text-transform: uppercase">Recent chats</h2>
+<button onClick="{{ goPing }}" style="height: 44px; margin: -12px -8px; padding: 0 8px; border: 0; background: none; color: {{accent}}; font-size: 13px; font-weight: 600">See all</button>
+</div>
+<div style="border-radius: 20px; background: linear-gradient(180deg, rgba(255,255,255,0.085), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.11), 0 12px 26px rgba(0,0,0,0.45); padding: 2px 16px">
+<sc-for list="{{ homeChats }}" as="c" hint-placeholder-count="3">
+<button onClick="{{ c.open }}" style="width: 100%; min-height: 62px; border: 0; border-top: 1px solid {{ c.line }}; background: none; padding: 10px 0; display: flex; align-items: center; gap: 12px; text-align: left; color: #F4F4F5">
+<span aria-hidden="true" style="width: 38px; height: 38px; flex: none; border-radius: 50%; background: {{ c.avatar }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600">{{ c.initial }}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: {{ c.weight }}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ c.name }}</span>
+<span style="font-size: 13px; color: #A1A1AA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ c.preview }}</span>
+</span>
+<span style="flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
+<span style="font-size: 12px; color: {{ c.timeColor }}">{{ c.time }}</span>
+<span style="min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 5px; border-radius: 9px; background: {{accent}}; color: #0E0E0F; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; opacity: {{ c.badgeOn }}">{{ c.badge }}</span>
+</span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px">
+<h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #A1A1AA; text-transform: uppercase">Latest mail</h2>
+<button onClick="{{ goInbox }}" style="height: 44px; margin: -12px -8px; padding: 0 8px; border: 0; background: none; color: {{accent}}; font-size: 13px; font-weight: 600">See all</button>
+</div>
+<div style="border-radius: 20px; background: linear-gradient(180deg, rgba(255,255,255,0.085), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.11), 0 12px 26px rgba(0,0,0,0.45); padding: 2px 16px">
+<sc-for list="{{ homeMail }}" as="m" hint-placeholder-count="3">
+<button onClick="{{ m.open }}" style="width: 100%; min-height: 62px; border: 0; border-top: 1px solid {{ m.line }}; background: none; padding: 10px 0; display: flex; align-items: center; gap: 12px; text-align: left; color: #F4F4F5">
+<span aria-hidden="true" style="width: 38px; height: 38px; flex: none; border-radius: 50%; background: {{ m.avatar }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600">{{ m.initial }}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 15px; font-weight: {{ m.weight }}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ m.who }}</span>
+<span style="font-size: 13px; color: #A1A1AA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ m.subject }}</span>
+</span>
+<span style="flex: none; font-size: 12px; color: {{ m.timeColor }}">{{ m.time }}</span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px">
+<h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #A1A1AA; text-transform: uppercase">Pinned</h2>
+<button onClick="{{ goApps }}" style="height: 44px; margin: -12px -8px; padding: 0 8px; border: 0; background: none; color: {{accent}}; font-size: 13px; font-weight: 600">See all</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ homePins }}" as="a" hint-placeholder-count="4">
+<button onClick="{{ a.open }}" style="border-radius: 20px; background: linear-gradient(180deg, rgba(255,255,255,0.085), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.11), 0 12px 26px rgba(0,0,0,0.45); min-height: 78px; padding: 12px 4px 10px; display: flex; flex-direction: column; align-items: center; gap: 8px; color: #F4F4F5">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{ a.d }}"/></svg>
+<span style="font-size: 12px; font-weight: 600">{{ a.label }}</span>
+</button>
+</sc-for>
+</div>
+</div>
 </div>
 </sc-if>
 
@@ -918,6 +990,12 @@ toggle: () => this.setState({ done: Object.assign({}, s.done, { [t[0]]: !done })
 });
 const todoCount = taskData.filter((t) => !s.done[t[0]]).length;
 const dueToday = taskData.filter((t) => !s.done[t[0]] && t[2] === 'Due today').length;
+const hl = (i) => i === 0 ? 'transparent' : 'rgba(255,255,255,0.08)';
+const homeTasks = tasks.slice(0, 3).map((t, i) => Object.assign({}, t, { line: hl(i) }));
+const homeChats = convData.slice(0, 3).map((c, i) => { const u = unreadOf(c); return { name: c.type === 'channel' ? '# ' + c.name : c.name, initial: c.type === 'channel' ? '#' : c.name.charAt(0), avatar: c.type === 'channel' ? 'rgba(255,255,255,0.10)' : dmTint[c.id], preview: c.preview, time: c.time, timeColor: u ? accent : '#A1A1AA', badge: String(u), badgeOn: u ? 1 : 0, weight: u ? 700 : 600, line: hl(i), open: () => this.setState({ screen: 'ping', tabNav: false, origin: '50% 70%', channel: c.id, pingDraft: c.draft || '', sheet: null, pingRead: Object.assign({}, this.state.pingRead, { [c.id]: true }) }) }; });
+const inboxMail = mailData.filter((m) => m.folder === 'inbox');
+const homeMail = (inboxMail.filter((m) => m.unread).length ? inboxMail.filter((m) => m.unread) : inboxMail).slice(0, 3).map((m, i) => Object.assign({}, view(m), { line: hl(i), open: () => this.setState({ screen: 'inbox', tabNav: false, origin: '50% 80%', folder: 'inbox', mailFilter: 'all', mailQuery: '', compose: null, drawer: false, sheet: null, mailId: m.id, mail: this.state.mail.map((x) => x.id === m.id ? Object.assign({}, x, { unread: false }) : x) }) }));
+const homePins = ['Tasks', 'Drive', 'Docs', 'Files'].map((n) => apps.filter((a) => a.label === n)[0]);
 const q = s.query.trim().toLowerCase();
 const pool = apps.map((a) => ({ label: a.label, kind: 'App', d: a.d, open: a.open }))
 .concat([['general_venturecraft'], ['silkrun-issues'], ['general']].map((c) => ({ label: '# ' + c[0], kind: 'Channel', d: I.chat, open: () => this.setState({ screen: 'ping', channel: c[0], pingDraft: '', origin: '50% 50%', sheet: null, query: '' }) })))
@@ -954,6 +1032,8 @@ pillOpacity: ['home', 'ping', 'inbox', 'calendar', 'apps'].indexOf(s.screen) ===
 anim: s.tabNav ? 'sk-tab .16s ease-out' : 'sk-open .28s cubic-bezier(.25,.7,.3,1)',
 goHome: () => this.go('home'),
 goCalendar: () => this.go('calendar', '50% 60%'),
+goPing: () => this.go('ping', '50% 70%'),
+goApps: () => this.go('apps', '50% 90%'),
 goInbox: () => this.go('inbox', '75% 76%'),
 goTasks: () => this.go('tasks', '25% 76%'),
 isTasks: s.screen === 'tasks',
@@ -976,6 +1056,10 @@ markRead: () => this.setState({ notifsRead: true }),
 hasToast: !!s.toast,
 toast: s.toast || '',
 tasks: tasks,
+homeTasks: homeTasks,
+homeChats: homeChats,
+homeMail: homeMail,
+homePins: homePins,
 todoCount: todoCount,
 todoLabel: todoCount + ' to do',
 dueLabel: dueToday ? dueToday + ' due today' : 'Nothing due today',
