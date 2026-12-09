@@ -55,7 +55,8 @@ textarea::placeholder{color:#A1A1AA}
 @keyframes sk-morph{0%{clip-path:inset(var(--mt,9%) var(--mr,4%) var(--mb,44%) var(--ml,4%) round 24px);opacity:0}30%{opacity:1}100%{clip-path:inset(0% 0% 0% 0% round 0px);opacity:1}}
 @keyframes sk-out{from{opacity:1}to{opacity:0;visibility:hidden}}
 @keyframes sk-settle{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes sk-push{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes sk-push{from{opacity:0;transform:translate3d(56px,0,0)}to{opacity:1;transform:none}}
+@keyframes sk-pushOut{from{opacity:1;transform:none}to{opacity:0;transform:translate3d(75%,0,0)}}
 @keyframes sk-sheet{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
 @keyframes sk-growL{from{margin-left:54px}to{margin-left:0}}
 @keyframes sk-growR{from{margin-right:250px}to{margin-right:0}}
@@ -155,8 +156,8 @@ Ask your agent
 </div>
 <div style="position: relative; border-radius: 20px; background: linear-gradient(180deg, rgba(255,255,255,0.085), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.11), 0 12px 26px rgba(0,0,0,0.45); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
 <div style="font-size: 13px; font-weight: 600; color: #A1A1AA">Unread</div>
-<div style="display: flex; align-items: baseline; gap: 6px"><span style="font-size: 32px; line-height: 36px; font-weight: 700">12</span><span style="font-size: 14px; font-weight: 600; color: #C8C8CE">unread</span></div>
-<div style="font-size: 13px; color: #A1A1AA">3 from Ping</div>
+<div style="display: flex; align-items: baseline; gap: 6px"><span style="font-size: 32px; line-height: 36px; font-weight: 700">{{ unreadTotal }}</span><span style="font-size: 14px; font-weight: 600; color: #C8C8CE">unread</span></div>
+<div style="font-size: 13px; color: #A1A1AA">{{ unreadSub }}</div>
 <button aria-label="Open inbox" onClick="{{ goInbox }}" style="position: absolute; inset: 0; border: 0; background: none; border-radius: 20px"></button>
 </div>
 </div>
@@ -311,7 +312,7 @@ Ask your agent
 </sc-if>
 
 <sc-if value="{{ isPingChat }}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; display: flex; flex-direction: column; animation: sk-push .28s cubic-bezier(.2,.9,.25,1) both">
+<div data-swipe="back" style="position: absolute; inset: 0; display: flex; flex-direction: column; background: radial-gradient(90% 46% at 96% 0%, rgba(245,147,59,0.26) 0%, rgba(245,147,59,0.07) 40%, rgba(0,0,0,0) 68%), #000000; animation: {{ chatAnim }}">
 <div style="padding: calc(16px + env(safe-area-inset-top)) 16px 12px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.08)">
 <button aria-label="Back to channels" onClick="{{ closeChannel }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; display: flex; align-items: center; justify-content: center">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
@@ -399,7 +400,7 @@ Ask your agent
 </sc-if>
 
 <sc-if value="{{ isMail }}" hint-placeholder-val="{{ false }}">
-<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; animation: sk-push .28s cubic-bezier(.2,.9,.25,1) both">
+<div class="ns" data-swipe="back" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; background: radial-gradient(90% 46% at 96% 0%, rgba(245,147,59,0.26) 0%, rgba(245,147,59,0.07) 40%, rgba(0,0,0,0) 68%), #000000; animation: {{ mailAnim }}">
 <div style="display: flex; align-items: center; gap: 8px">
 <button aria-label="Back to mail" onClick="{{ closeMail }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
 <span style="flex: 1"></span>
@@ -517,6 +518,7 @@ Search apps
 <button onClick="{{ tab.go }}" style="height: 52px; position: relative; border-radius: 26px; border: 0; background: none; color: {{ tab.color }}; transition: color .2s; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ tab.d }}"/></svg>
 {{ tab.label }}
+<span aria-hidden="true" style="position: absolute; top: 3px; left: calc(50% + 5px); min-width: 17px; height: 17px; box-sizing: border-box; padding: 0 4px; border-radius: 9px; background: {{accent}}; color: #0E0E0F; font-size: 10px; line-height: 17px; font-weight: 700; text-align: center; opacity: {{ tab.badgeOn }}; transform: scale({{ tab.badgeOn }}); transition: opacity .2s ease, transform .25s cubic-bezier(.2,.8,.2,1)">{{ tab.badge }}</span>
 </button>
 </sc-for>
 </nav>
@@ -843,6 +845,13 @@ splash: false,
 intro: true,
 morph: null
 };
+leaveDetail() {
+const st = this.state; if (st.leaving) return; this.blur();
+const kind = (st.screen === 'inbox' && st.mailId && !st.compose) ? 'mail' : (st.screen === 'ping' && st.channel) ? 'chat' : null;
+if (!kind) return;
+this.setState({ leaving: kind }); clearTimeout(this._lt);
+this._lt = setTimeout(() => { if (this.state.leaving === kind) this.setState(kind === 'mail' ? { mailId: null, leaving: null } : { channel: null, leaving: null }); }, 270);
+}
 shutDrawer() { if (this.state.drawer !== true) return; this.setState({ drawer: 'closing' }); clearTimeout(this._dt); this._dt = setTimeout(() => { if (this.state.drawer === 'closing') this.setState({ drawer: false }); }, 270); }
 calSwipe(dir) {
 const st = this.state; const c = st.calSel || [2026, 11, 9]; let n;
@@ -854,7 +863,7 @@ componentDidMount() {
 if (typeof document === 'undefined') return;
 let sx = 0, sy = 0, on = false, kind = '';
 document.addEventListener('touchstart', (e) => { const t = e.target && e.target.closest ? (this.state.drawer === true ? document.querySelector('[data-swipe="drawer"]') : e.target.closest('[data-swipe]')) : null; on = !!t; if (on) { kind = t.getAttribute('data-swipe'); sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
-document.addEventListener('touchend', (e) => { if (!on) return; on = false; const c = e.changedTouches[0]; const dx = c.clientX - sx, dy = c.clientY - sy; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) { if (kind === 'drawer') { if (dx < 0) this.shutDrawer(); } else this.calSwipe(dx < 0 ? 1 : -1); } }, { passive: true });
+document.addEventListener('touchend', (e) => { if (!on) return; on = false; const c = e.changedTouches[0]; const dx = c.clientX - sx, dy = c.clientY - sy; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) { if (kind === 'drawer') { if (dx < 0) this.shutDrawer(); } else if (kind === 'back') { if (dx > 0) this.leaveDetail(); } else this.calSwipe(dx < 0 ? 1 : -1); } }, { passive: true });
 }
 componentWillUnmount() { clearTimeout(this._splash); clearTimeout(this._t); }
 blur() { const a = document.activeElement; if (a && a.blur && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) a.blur(); }
@@ -864,7 +873,7 @@ try { const b = document.querySelector('[aria-label="Open agent"]'); const r = b
 this.blur();
 this.setState({ screen: 'agent', morph: focus ? null : m, compose: null, drawer: false, tabNav: false, agentFocus: !!focus, origin: '50% 30%', mailId: null, channel: null, sheet: null, query: '' });
 }
-go(screen, origin, focus, tab) { this.blur(); this.setState({ screen: screen, morph: null, compose: null, drawer: false, tabNav: !!tab, agentFocus: !!focus, origin: origin || '50% 50%', mailId: null, channel: null, sheet: null, query: '' }); }
+go(screen, origin, focus, tab) { this.blur(); this.setState({ screen: screen, morph: null, leaving: null, compose: null, drawer: false, tabNav: !!tab, agentFocus: !!focus, origin: origin || '50% 50%', mailId: null, channel: null, sheet: null, query: '' }); }
 renderVals() {
 const accent = this.props.accent ?? '#F5933B';
 const s = this.state;
@@ -1049,6 +1058,9 @@ const homeChats = convData.slice(0, 3).map((c, i) => { const u = unreadOf(c); re
 const inboxMail = mailData.filter((m) => m.folder === 'inbox');
 const homeMail = (inboxMail.filter((m) => m.unread).length ? inboxMail.filter((m) => m.unread) : inboxMail).slice(0, 3).map((m, i) => Object.assign({}, view(m), { line: hl(i), open: () => this.setState({ screen: 'inbox', tabNav: false, origin: '50% 80%', folder: 'inbox', mailFilter: 'all', mailQuery: '', compose: null, drawer: false, sheet: null, mailId: m.id, mail: this.state.mail.map((x) => x.id === m.id ? Object.assign({}, x, { unread: false }) : x) }) }));
 const homePins = ['Tasks', 'Drive', 'Docs', 'Files'].map((n) => apps.filter((a) => a.label === n)[0]);
+const pingUn = convData.reduce((n, c) => n + unreadOf(c), 0);
+const mailUn = mailData.filter((m) => m.folder === 'inbox' && m.unread).length;
+tabs.forEach((t, i) => { const n = i === 1 ? pingUn : i === 2 ? mailUn : 0; t.badge = String(n); t.badgeOn = n ? 1 : 0; });
 const q = s.query.trim().toLowerCase();
 const pool = apps.map((a) => ({ label: a.label, kind: 'App', d: a.d, open: a.open }))
 .concat([['general_venturecraft'], ['silkrun-issues'], ['general']].map((c) => ({ label: '# ' + c[0], kind: 'Channel', d: I.chat, open: () => this.setState({ screen: 'ping', channel: c[0], pingDraft: '', origin: '50% 50%', sheet: null, query: '' }) })))
@@ -1066,15 +1078,17 @@ accent: accent,
 isHome: s.screen === 'home' || via,
 homePe: via ? 'none' : 'auto',
 isAgent: s.screen === 'agent',
-isPingList: isPing && !s.channel,
+isPingList: isPing && (!s.channel || s.leaving === 'chat'),
 isPingChat: isPing && !!s.channel,
-isInbox: isInboxScreen && !s.mailId && !s.compose,
+isInbox: isInboxScreen && (!s.mailId || s.leaving === 'mail') && !s.compose,
 isMail: isInboxScreen && !!s.mailId && !s.compose,
 isCompose: isInboxScreen && !!s.compose,
 isCalendar: s.screen === 'calendar',
 isApps: s.screen === 'apps',
 showNav: !(s.screen === 'agent' || (isPing && !!s.channel) || (isInboxScreen && (!!s.mailId || !!s.compose))),
 tabs: tabs,
+unreadTotal: String(pingUn + mailUn),
+unreadSub: pingUn + ' from Ping',
 goAgent: () => this.openAgent(false),
 goAgentType: () => this.openAgent(true),
 agentFocus: !!s.agentFocus,
@@ -1185,10 +1199,12 @@ const text = st.pingDraft.trim();
 if (!text || !st.channel) return;
 this.setState({ pingDraft: '', sent: Object.assign({}, st.sent, { [st.channel]: (st.sent[st.channel] || []).concat([{ text: text }]) }) });
 },
-closeChannel: () => { this.blur(); this.setState({ channel: null }); },
+closeChannel: () => this.leaveDetail(),
+chatAnim: s.leaving === 'chat' ? 'sk-pushOut .26s cubic-bezier(.4,0,.7,.4) both' : 'sk-push .34s cubic-bezier(.2,.8,.2,1) both',
+mailAnim: s.leaving === 'mail' ? 'sk-pushOut .26s cubic-bezier(.4,0,.7,.4) both' : 'sk-push .34s cubic-bezier(.2,.8,.2,1) both',
 mails: mails,
 openMail: openMail,
-closeMail: () => this.setState({ mailId: null }),
+closeMail: () => this.leaveDetail(),
 folders: folders,
 folderTitle: folderTitle,
 folderCount: mails.length + (mails.length === 1 ? ' message' : ' messages'),
