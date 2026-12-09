@@ -44,9 +44,10 @@ textarea::placeholder{color:#A1A1AA}
 @keyframes sk-icoIn{from{opacity:0;transform:rotate(-90deg) scale(.5)}to{opacity:1;transform:none}}
 @keyframes sk-icoOut{from{opacity:1;transform:none}to{opacity:0;transform:rotate(90deg) scale(.5)}}
 .sk-sh>*:not(:first-child){animation:sk-open .42s cubic-bezier(.2,.8,.2,1) both}
-@keyframes sk-grow{from{transform:translate3d(var(--mx,16px),var(--my,78px),0) scale(var(--msx,.92),var(--msy,.47));opacity:.5;border-radius:26px 26px 26px 26px / 50px 50px 50px 50px}to{transform:none;opacity:1;border-radius:0}}
+@keyframes sk-grow{from{top:78px;left:16px;right:16px;bottom:44%;border-radius:24px;border-color:rgba(245,147,59,.55)}70%{border-color:rgba(245,147,59,.35)}to{top:0;left:0;right:0;bottom:0;border-radius:0;border-color:rgba(245,147,59,0)}}
+@keyframes sk-pagein{0%,45%{opacity:0}100%{opacity:1}}
 @keyframes sk-fadeout{from{opacity:1}to{opacity:0}}
-[data-via="1"]>*:not([data-panel]){animation:sk-open .4s cubic-bezier(.2,.8,.2,1) .26s both}
+[data-via="1"]>*:not([data-panel]){animation:sk-open .45s cubic-bezier(.2,.8,.2,1) .34s both}
 @keyframes sk-drawerOut{from{transform:none}to{transform:translate3d(-100%,0,0)}}
 @keyframes sk-dim{from{opacity:1}to{opacity:0}}
 @keyframes sk-tab{from{opacity:0}to{opacity:1}}
@@ -237,8 +238,8 @@ Ask your agent
 </sc-if>
 
 <sc-if value="{{ isAgent }}" hint-placeholder-val="{{ false }}">
-<div data-via="{{ agentVia }}" style="position: absolute; inset: 0; display: flex; flex-direction: column; isolation: isolate; transform-origin: {{ origin }}; --mx: {{ mx }}; --my: {{ my }}; --msx: {{ msx }}; --msy: {{ msy }}; animation: {{ agentAnim }} both">
-<div data-panel="1" aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; display: {{ panelShow }}; background: {{ agentBg }}; transform-origin: 0 0; overflow: hidden; will-change: transform; animation: sk-grow .55s cubic-bezier(.45,0,.15,1) both"><div style="position: absolute; inset: 0; border-radius: 26px / 50px; background: linear-gradient(170deg, #2B2019 0%, #12100F 42%, #050505 100%); animation: sk-fadeout .5s ease-in both"></div></div>
+<div data-via="{{ agentVia }}" style="position: absolute; inset: 0; display: flex; flex-direction: column; isolation: isolate; transform-origin: {{ origin }}; animation: {{ agentAnim }} both">
+<div data-panel="1" aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: -1; display: {{ panelShow }}; box-sizing: border-box; overflow: hidden; border: 1.5px solid rgba(245,147,59,0); background: linear-gradient(170deg, #2B2019 0%, #12100F 42%, #050505 100%); box-shadow: 0 0 40px rgba(245,147,59,0.14); animation: {{ panelAnim }}"><div style="position: absolute; inset: 0; background: radial-gradient(90% 46% at 96% 0%, rgba(245,147,59,0.26) 0%, rgba(245,147,59,0.07) 40%, rgba(0,0,0,0) 68%), #000000; animation: sk-pagein .62s ease both"></div></div>
 <div style="padding: calc(16px + env(safe-area-inset-top)) 16px 10px; display: flex; align-items: center; gap: 10px">
 <button aria-label="Back to home" onClick="{{ goHome }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; display: flex; align-items: center; justify-content: center">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
@@ -868,8 +869,12 @@ document.addEventListener('touchend', (e) => { if (!on) return; on = false; cons
 componentWillUnmount() { clearTimeout(this._splash); clearTimeout(this._t); }
 blur() { const a = document.activeElement; if (a && a.blur && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) a.blur(); }
 openAgent(focus) {
-let m = { x: '16px', y: '78px', sx: '0.92', sy: '0.47' };
-try { const b = document.querySelector('[aria-label="Open agent"]'); const r = b.closest('.ns').getBoundingClientRect(); const c = b.getBoundingClientRect(); m = { x: (c.left - r.left).toFixed(1) + 'px', y: Math.max(0, c.top - r.top).toFixed(1) + 'px', sx: (c.width / r.width).toFixed(4), sy: (Math.min(c.bottom, r.bottom) - Math.max(c.top, r.top)) > 40 ? ((Math.min(c.bottom, r.bottom) - Math.max(c.top, r.top)) / r.height).toFixed(4) : '0.3' }; } catch (e) {}
+let m = { name: 'sk-grow' };
+try { const b = document.querySelector('[aria-label="Open agent"]'); const r = b.closest('.ns').getBoundingClientRect(); const c = b.getBoundingClientRect(); const px = (v) => Math.max(0, v).toFixed(1) + 'px';
+this._gn = (this._gn || 0) + 1; const name = 'sk-growx' + this._gn;
+let st = document.getElementById('sk-dyn'); if (!st) { st = document.createElement('style'); st.id = 'sk-dyn'; document.head.appendChild(st); }
+st.textContent = '@keyframes ' + name + '{from{top:' + px(c.top - r.top) + ';left:' + px(c.left - r.left) + ';right:' + px(r.right - c.right) + ';bottom:' + px(r.bottom - c.bottom) + ';border-radius:24px;border-color:rgba(245,147,59,.55)}70%{border-color:rgba(245,147,59,.35)}to{top:0;left:0;right:0;bottom:0;border-radius:0;border-color:rgba(245,147,59,0)}}';
+m = { name: name }; } catch (e) {}
 this.blur();
 this.setState({ screen: 'agent', morph: focus ? null : m, compose: null, drawer: false, tabNav: false, agentFocus: !!focus, origin: '50% 30%', mailId: null, channel: null, sheet: null, query: '' });
 }
@@ -1092,11 +1097,11 @@ unreadSub: pingUn + ' from Ping',
 goAgent: () => this.openAgent(false),
 goAgentType: () => this.openAgent(true),
 agentFocus: !!s.agentFocus,
-homeAnim: via ? 'sk-out .34s ease both' : first ? 'sk-open .6s cubic-bezier(.2,.8,.2,1) .5s both' : 'sk-fade .24s ease both',
+homeAnim: via ? 'sk-out .4s ease both' : first ? 'sk-open .6s cubic-bezier(.2,.8,.2,1) .5s both' : 'sk-fade .24s ease both',
 agentAnim: via ? 'none' : (s.tabNav ? 'sk-tab .18s ease-out' : 'sk-open .32s cubic-bezier(.2,.8,.2,1)'),
 agentVia: via ? '1' : '0',
 panelShow: via ? 'block' : 'none',
-mx: mm.x || '16px', my: mm.y || '78px', msx: mm.sx || '0.92', msy: mm.sy || '0.47',
+panelAnim: (mm.name || 'sk-grow') + ' .62s cubic-bezier(.3,0,.15,1) both',
 agentBg: via ? 'radial-gradient(90% 46% at 96% 0%, rgba(245,147,59,0.26) 0%, rgba(245,147,59,0.07) 40%, rgba(0,0,0,0) 68%), #000000' : 'transparent',
 homeIn: '0',
 navAnim: first ? 'sk-fade .6s ease .5s both' : 'none',
