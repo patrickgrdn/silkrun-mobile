@@ -425,19 +425,23 @@ Ask your agent
 <div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; transform-origin: {{ origin }}; animation: {{ anim }} both">
 <div style="height: 44px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 4px">
 <div style="flex: 1; font-size: 22px; font-weight: 700; letter-spacing: -0.01em">December <span style="color: #8A8A92; font-weight: 500">2026</span></div>
-<button onClick="{{ pickToday }}" style="height: 44px; padding: 0 10px; border: 0; background: none; color: {{accent}}; font-size: 15px; font-weight: 600">Today</button>
-<button aria-label="New event" onClick="{{ soon }}" style="width: 44px; height: 44px; flex: none; border: 0; background: none; padding: 0; color: {{accent}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+<button onClick="{{ soon }}" style="height: 44px; padding: 0 10px; border: 0; background: none; color: {{accent}}; font-size: 15px; font-weight: 600">Create</button>
+<button aria-label="{{ calToggleLabel }}" aria-expanded="{{ calOpenAria }}" onClick="{{ toggleCal }}" style="width: 44px; height: 44px; flex: none; border: 0; background: none; padding: 0; color: {{accent}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14" style="transform-origin: 12px 12px; transition: transform .3s cubic-bezier(.22,1,.36,1); transform: rotate({{ calRot }}) scaleY({{ calV }})"/><path d="M5 12h14"/></svg></button>
 </div>
-<div style="flex: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px">
+<div style="flex: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))">
 <sc-for list="{{ calHead }}" as="h" hint-placeholder-count="7">
 <div style="height: 24px; text-align: center; font-size: 12px; font-weight: 600; color: #8A8A92">{{ h.l }}</div>
 </sc-for>
+</div>
+<div style="flex: none; margin-top: -10px; height: {{ calH }}; overflow: hidden; transition: height .38s cubic-bezier(.22,1,.36,1)">
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px; transform: translateY({{ calShift }}); transition: transform .38s cubic-bezier(.22,1,.36,1)">
 <sc-for list="{{ monthDays }}" as="md" hint-placeholder-count="35">
 <button aria-label="{{ md.aria }}" onClick="{{ md.pick }}" style="height: 48px; border: 0; background: none; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 3px">
 <span style="width: 36px; height: 36px; box-sizing: border-box; border-radius: 50%; background: {{ md.bg }}; border: 1.5px solid {{ md.border }}; color: {{ md.color }}; font-size: 16px; font-weight: {{ md.weight }}; display: flex; align-items: center; justify-content: center">{{ md.num }}</span>
 <span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: {{ md.dot }}"></span>
 </button>
 </sc-for>
+</div>
 </div>
 <div style="flex: none; border-top: 1px solid rgba(255,255,255,0.09); padding-top: 14px; display: flex; flex-direction: column">
 <div style="font-size: 13px; font-weight: 600; color: #A1A1AA; padding: 0 4px 6px">{{ dayTitle }}</div>
@@ -964,6 +968,8 @@ const calViews = [['day', 'Day'], ['month', 'Month'], ['list', 'Agenda']].map((v
 const cals = calDefs.map((c) => ({ label: c[1], dot: c[2], fill: calOff[c[0]] ? 'transparent' : c[2], color: calOff[c[0]] ? '#8A8A92' : '#F4F4F5', pressed: calOff[c[0]] ? 'false' : 'true', toggle: () => this.setState({ calOff: Object.assign({}, calOff, { [c[0]]: !calOff[c[0]] }) }) }));
 const monthCells = [[30, true]].concat(Array.from({ length: 31 }, (x, i) => [i + 1, false])).concat([[1, true], [2, true], [3, true]]);
 const monthDays = monthCells.map((c) => { const d = c[0], dim = c[1], sel = !dim && s.day === d, today = !dim && d === 9; return { num: d, aria: (dim ? '' : d + ' December'), bg: today ? accent : 'transparent', color: today ? '#0E0E0F' : dim ? '#4A4A50' : '#F4F4F5', weight: today || sel ? 700 : 500, border: sel && !today ? 'rgba(255,255,255,0.55)' : sel ? '#FFFFFF' : 'transparent', dot: (!dim && dayEvents(d).length) ? '#8A8A92' : 'transparent', pick: dim ? (() => {}) : (() => this.setState({ day: d })) }; });
+const calOpen = s.calOpen !== false;
+const calRow = Math.floor((s.day || 9) / 7);
 const calHead = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((l) => ({ l: l }));
 const dayList = dayEvents(s.day).map((e) => { const def = calDef(e[3]); return { title: e[2], time: fmt(e[0]) + ' – ' + fmt(e[1]), bar: def[2], cal: def[1] }; });
 const agenda = [7, 8, 9, 10, 11, 12, 13].filter((d) => dayEvents(d).length).map((d) => ({ label: (d === 9 ? 'Today · ' : '') + dayName(d), color: d === 9 ? accent : '#A1A1AA', rows: dayEvents(d).map((e) => { const v = evView(e); return { title: e[2], time: v.time, bar: v.bar, bg: v.bg }; }) }));
@@ -1151,6 +1157,13 @@ say('Sent');
 days: days,
 dayTitle: (s.day === 9 ? 'Today · ' : '') + dayName(s.day),
 calHead: calHead,
+calH: calOpen ? '248px' : '48px',
+calShift: calOpen ? '0px' : (-calRow * 50) + 'px',
+calV: calOpen ? 0 : 1,
+calRot: calOpen ? '90deg' : '0deg',
+calToggleLabel: calOpen ? 'Show this week only' : 'Show full month',
+calOpenAria: calOpen ? 'true' : 'false',
+toggleCal: () => this.setState({ calOpen: !calOpen }),
 dayList: dayList,
 dayEmpty: dayList.length === 0,
 pickToday: () => this.setState({ day: 9 }),
