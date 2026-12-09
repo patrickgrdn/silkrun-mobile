@@ -44,7 +44,10 @@ textarea::placeholder{color:#A1A1AA}
 @keyframes sk-up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
 @keyframes sk-drawer{from{transform:translateX(-100%)}to{transform:none}}
 @keyframes sk-pop{from{opacity:0;transform:translateY(12px) scale(.86)}to{opacity:1;transform:none}}
-@keyframes sk-intro{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes sk-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+[data-in="1"]>*{animation:sk-rise .65s cubic-bezier(.22,1,.36,1) both}
+[data-in="1"]>:nth-child(1){animation-delay:.02s}[data-in="1"]>:nth-child(3){animation-delay:.16s}[data-in="1"]>:nth-child(4){animation-delay:.23s}[data-in="1"]>:nth-child(n+5){animation-delay:.3s}
+@media (prefers-reduced-motion: reduce){[data-in="1"]>*{animation:none}}
 @keyframes sk-fade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -55,7 +58,7 @@ textarea::placeholder{color:#A1A1AA}
 <div style="position: absolute; inset: 0; background: radial-gradient(90% 46% at 96% 0%, rgba(245,147,59,0.26) 0%, rgba(245,147,59,0.07) 40%, rgba(0,0,0,0) 68%), #000000; color: #F4F4F5; font-family: Inter, system-ui, sans-serif; overflow: hidden">
 
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
-<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; display: flex; flex-direction: column; gap: 18px; overflow-y: auto; animation: {{ homeAnim }}">
+<div class="ns" data-in="{{ homeIn }}" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; display: flex; flex-direction: column; gap: 18px; overflow-y: auto; animation: {{ homeAnim }}">
 
 <div style="display: flex; align-items: center; gap: 10px">
 <button aria-label="Account" onClick="{{ openProfile }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; font-size: 13px; font-weight: 600">PG</button>
@@ -71,7 +74,7 @@ Search
 </button>
 </div>
 
-<div style="position: relative; border-radius: 24px; border: 1.5px solid transparent; background: linear-gradient(170deg, #2B2019 0%, #12100F 42%, #050505 100%) padding-box, conic-gradient(from var(--sk-a, 0deg), color-mix(in srgb, {{accent}} 32%, transparent) 0%, {{accent}} 14%, color-mix(in srgb, {{accent}} 32%, transparent) 34%, color-mix(in srgb, {{accent}} 32%, transparent) 100%) border-box; animation: sk-spin 9s linear infinite; box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 0 34px rgba(245,147,59,0.16), 0 22px 44px rgba(0,0,0,0.6); padding: 24px 20px; display: flex; flex-direction: column; gap: 18px">
+<div style="position: relative; border-radius: 24px; border: 1.5px solid transparent; background: linear-gradient(170deg, #2B2019 0%, #12100F 42%, #050505 100%) padding-box, conic-gradient(from var(--sk-a, 0deg), color-mix(in srgb, {{accent}} 32%, transparent) 0%, {{accent}} 14%, color-mix(in srgb, {{accent}} 32%, transparent) 34%, color-mix(in srgb, {{accent}} 32%, transparent) 100%) border-box; animation: sk-spin 9s linear infinite{{ cardIn }}; box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 0 34px rgba(245,147,59,0.16), 0 22px 44px rgba(0,0,0,0.6); padding: 24px 20px; display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; align-items: center; justify-content: space-between">
 <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: {{accent}}">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg>
@@ -844,7 +847,7 @@ agentFocus: false,
 splash: false,
 intro: true
 };
-componentDidMount() { this._splash = setTimeout(() => this.setState({ intro: false }), 900); }
+componentDidMount() {}
 componentWillUnmount() { clearTimeout(this._splash); clearTimeout(this._t); }
 blur() { const a = document.activeElement; if (a && a.blur && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) a.blur(); }
 go(screen, origin, focus, tab) { this.blur(); this.setState({ screen: screen, compose: null, drawer: false, tabNav: !!tab, agentFocus: !!focus, origin: origin || '50% 50%', mailId: null, channel: null, sheet: null, query: '' }); }
@@ -895,6 +898,8 @@ bg: m.me ? accent : 'rgba(255,255,255,0.09)',
 color: m.me ? '#0E0E0F' : '#F4F4F5'
 }));
 const pingRows = [['Activity', I.bell], ['Later', I.bookmark], ['Drafts & sent', I.pen], ['Browse channels', I.badge]].map((r) => ({ label: r[0], d: r[1] }));
+if (s.screen !== 'home') this._left = true;
+const first = !this._left;
 const convData = [
 { id: 'silkrun-issues', type: 'channel', name: 'silkrun-issues', tag: 'engineering', preview: 'Dara Walsh: Fix is in review, should ship today.', time: '11:41', unread: 2 },
 { id: 'dm-sam', type: 'dm', name: 'Sam Doyle', tag: '', preview: 'Can you look at it before 2?', time: '11:22', unread: 1 },
@@ -1024,7 +1029,9 @@ tabs: tabs,
 goAgent: () => this.go('agent', '50% 30%'),
 goAgentType: () => this.go('agent', '50% 42%', true),
 agentFocus: !!s.agentFocus,
-homeAnim: s.intro ? 'sk-intro .7s cubic-bezier(.2,.8,.2,1) both' : 'sk-fade .24s ease both',
+homeAnim: first ? 'none' : 'sk-fade .24s ease both',
+homeIn: first ? '1' : '0',
+cardIn: first ? ', sk-rise .65s cubic-bezier(.22,1,.36,1) .09s both' : '',
 splash: !!s.splash,
 greeting: new Date().getHours() < 12 ? 'Good morning' : new Date().getHours() < 18 ? 'Good afternoon' : 'Good evening',
 pillLeft: 'calc(6px + ' + Math.max(0, ['home', 'ping', 'inbox', 'calendar', 'apps'].indexOf(s.screen)) + ' * (100% - 12px) / 5)',
