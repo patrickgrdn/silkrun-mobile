@@ -28,7 +28,8 @@ a{color:#C8C8CE;text-decoration:none}a:hover{color:#FFFFFF}
 .ns{scrollbar-width:none}.ns::-webkit-scrollbar{display:none}
 input::placeholder{color:#A1A1AA}
 input,input:focus,input:focus-visible{outline:none;box-shadow:none}
-@keyframes sk-open{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+@keyframes sk-open{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes sk-tab{from{opacity:0}to{opacity:1}}
 @keyframes sk-push{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
 @keyframes sk-sheet{from{opacity:0;transform:translateY(-14px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes sk-growL{from{margin-left:54px}to{margin-left:0}}
@@ -96,6 +97,7 @@ Ask your agent
 </span>
 </div>
 <button aria-label="Open agent" onClick="{{ goAgent }}" style="position: absolute; inset: 0; border: 0; background: none; border-radius: 24px"></button>
+<button aria-label="Ask your agent" onClick="{{ goAgentType }}" style="position: absolute; left: 20px; right: 20px; bottom: 24px; height: 52px; border: 0; background: none; border-radius: 26px"></button>
 </div>
 
 <div style="position: relative; border-radius: 20px; background: #17171A; border: 1px solid #242427; padding: 14px 16px; display: flex; align-items: center; gap: 14px">
@@ -126,7 +128,7 @@ Ask your agent
 </sc-if>
 
 <sc-if value="{{ isAgent }}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; display: flex; flex-direction: column; transform-origin: {{ origin }}; animation: sk-open .36s cubic-bezier(.2,.9,.25,1) both">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; transform-origin: {{ origin }}; animation: {{ anim }} both">
 <div style="padding: 16px 16px 10px; display: flex; align-items: center; gap: 10px">
 <button aria-label="Back to home" onClick="{{ goHome }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid #2E2E32; background: #1C1C1F; color: #F4F4F5; display: flex; align-items: center; justify-content: center">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
@@ -158,7 +160,7 @@ Ask your agent
 </div>
 <form onSubmit="{{ sendAgent }}" style="margin: 0; padding: 8px 16px 0; flex: none">
 <div style="height: 52px; box-sizing: border-box; border-radius: 26px; border: 1px solid #3A3A3F; background: #17171A; display: flex; align-items: center; padding: 0 6px 0 18px; gap: 8px">
-<input aria-label="Message Agent" placeholder="Message Agent" value="{{ agentDraft }}" onChange="{{ onAgentDraft }}" style="flex: 1; min-width: 0; height: 40px; background: none; border: 0; color: #F4F4F5; font-size: 16px">
+<input aria-label="Message Agent" placeholder="Message Agent" value="{{ agentDraft }}" onChange="{{ onAgentDraft }}" autoFocus="{{ agentFocus }}" style="flex: 1; min-width: 0; height: 40px; background: none; border: 0; color: #F4F4F5; font-size: 16px">
 <button type="submit" aria-label="Send" style="width: 40px; height: 40px; flex: none; border-radius: 50%; border: 0; background: {{accent}}; color: #0E0E0F; display: flex; align-items: center; justify-content: center">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>
 </button>
@@ -169,7 +171,7 @@ Ask your agent
 </sc-if>
 
 <sc-if value="{{ isPingList }}" hint-placeholder-val="{{ false }}">
-<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: 16px 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; transform-origin: {{ origin }}; animation: sk-open .36s cubic-bezier(.2,.9,.25,1) both">
+<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: 16px 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; transform-origin: {{ origin }}; animation: {{ anim }} both">
 <div style="display: flex; align-items: center; gap: 12px">
 <span aria-hidden="true" style="width: 44px; height: 44px; flex: none; border-radius: 50%; background: {{accent}}; color: #0E0E0F; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 01-12.6 7.4L4 20.5l1.2-4.1A8.5 8.5 0 1121 12z"/></svg></span>
 <div style="flex: 1; min-width: 0">
@@ -254,7 +256,7 @@ Ask your agent
 </sc-if>
 
 <sc-if value="{{ isInbox }}" hint-placeholder-val="{{ false }}">
-<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: 16px 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; transform-origin: {{ origin }}; animation: sk-open .36s cubic-bezier(.2,.9,.25,1) both">
+<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: 16px 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; transform-origin: {{ origin }}; animation: {{ anim }} both">
 <div style="display: flex; align-items: center; justify-content: space-between">
 <h1 style="margin: 0; font-size: 28px; line-height: 44px; font-weight: 700; letter-spacing: -0.02em">Inbox</h1>
 <button aria-label="Compose" onClick="{{ soon }}" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: {{accent}}; color: #0E0E0F; display: flex; align-items: center; justify-content: center">
@@ -297,7 +299,7 @@ Inbox
 </sc-if>
 
 <sc-if value="{{ isCalendar }}" hint-placeholder-val="{{ false }}">
-<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: 16px 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; transform-origin: {{ origin }}; animation: sk-open .36s cubic-bezier(.2,.9,.25,1) both">
+<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: 16px 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; transform-origin: {{ origin }}; animation: {{ anim }} both">
 <div style="display: flex; align-items: center; justify-content: space-between">
 <div>
 <h1 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -0.02em">December 2026</h1>
@@ -331,7 +333,7 @@ Inbox
 </sc-if>
 
 <sc-if value="{{ isApps }}" hint-placeholder-val="{{ false }}">
-<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: 16px 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; background: radial-gradient(130% 55% at 50% 0%, #2B2622 0%, #141415 55%, #0E0E0F 100%); transform-origin: {{ origin }}; animation: sk-open .36s cubic-bezier(.2,.9,.25,1) both">
+<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: 16px 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; background: radial-gradient(130% 55% at 50% 0%, #2B2622 0%, #141415 55%, #0E0E0F 100%); transform-origin: {{ origin }}; animation: {{ anim }} both">
 <h1 style="margin: 0; font-size: 28px; line-height: 44px; font-weight: 700; letter-spacing: -0.02em">Apps</h1>
 <button onClick="{{ openSearch }}" style="height: 48px; flex: none; border-radius: 24px; border: 1px solid rgba(255,255,255,0.10); background: linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.05)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14); color: #D4D4D8; font-size: 16px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -363,7 +365,7 @@ Search apps
 </sc-if>
 
 <sc-if value="{{ isTasks }}" hint-placeholder-val="{{ false }}">
-<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: 16px 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; transform-origin: {{ origin }}; animation: sk-open .36s cubic-bezier(.2,.9,.25,1) both">
+<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: 16px 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; transform-origin: {{ origin }}; animation: {{ anim }} both">
 <div>
 <h1 style="margin: 0; font-size: 28px; line-height: 44px; font-weight: 700; letter-spacing: -0.02em">Tasks</h1>
 <div style="font-size: 14px; color: #A1A1AA">{{ todoLabel }}</div>
@@ -381,8 +383,9 @@ Search apps
 
 <sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
 <nav aria-label="Primary" style="position: absolute; left: 16px; right: 16px; bottom: 16px; height: 64px; border-radius: 32px; background: #1C1C1F; border: 1px solid #2E2E32; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; padding: 0 6px; box-sizing: border-box">
+<span aria-hidden="true" style="position: absolute; top: 5px; bottom: 5px; left: {{ pillLeft }}; width: calc((100% - 12px) / 5); border-radius: 26px; background: #2A2A2E; opacity: {{ pillOpacity }}; transition: left .3s cubic-bezier(.3,.75,.2,1), opacity .2s"></span>
 <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="5">
-<button onClick="{{ tab.go }}" style="height: 52px; border-radius: 26px; border: 0; background: {{ tab.bg }}; color: {{ tab.color }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600">
+<button onClick="{{ tab.go }}" style="height: 52px; position: relative; border-radius: 26px; border: 0; background: none; color: {{ tab.color }}; transition: color .2s; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ tab.d }}"/></svg>
 {{ tab.label }}
 </button>
@@ -589,9 +592,13 @@ function reconcile(parent, kids) {
   });
   old.forEach(function (node) { parent.removeChild(node); });
 }
-var comp, pending = false;
+var comp, rendering = false, dirty = false;
+function flush() {
+  if (rendering) { dirty = true; return; }
+  rendering = true;
+  try { do { dirty = false; render(); } while (dirty); } finally { rendering = false; }
+}
 function render() {
-  pending = false;
   var out = [], vals = comp.renderVals();
   for (var c = tpl.firstChild; c; c = c.nextSibling) build(c, vals, '', out);
   reconcile(root, out);
@@ -600,10 +607,10 @@ function render() {
 function DCLogic() { this.props = {}; }
 DCLogic.prototype.setState = function (partial) {
   this.state = Object.assign({}, this.state, partial);
-  if (!pending) { pending = true; Promise.resolve().then(render); }
+  if (comp) flush();
 };
 window.DCLogic = DCLogic;
-window.__mount = function (C) { comp = new C(); render(); };
+window.__mount = function (C) { comp = new C(); flush(); };
 })();
 </script>
 <script>
@@ -626,9 +633,10 @@ query: '',
 mailQuery: '',
 pingQuery: '',
 done: {},
-toast: null
+toast: null,
+agentFocus: false
 };
-go(screen, origin) { this.setState({ screen: screen, origin: origin || '50% 50%', mailId: null, channel: null, sheet: null, query: '' }); }
+go(screen, origin, focus, tab) { this.setState({ screen: screen, tabNav: !!tab, agentFocus: !!focus, origin: origin || '50% 50%', mailId: null, channel: null, sheet: null, query: '' }); }
 renderVals() {
 const accent = this.props.accent ?? '#F5933B';
 const s = this.state;
@@ -665,7 +673,7 @@ clock: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2'
 };
 const soon = () => { this.setState({ toast: 'Not part of this demo yet' }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: null }), 1600); };
 const tabs = [['home', 'Home', I.home], ['ping', 'Ping', I.chat], ['inbox', 'Inbox', I.inbox], ['calendar', 'Calendar', I.cal], ['apps', 'Apps', I.grid]].map((t, i) => ({
-label: t[1], d: t[2], go: () => this.go(t[0], (14 + i * 18) + '% 94%'),
+label: t[1], d: t[2], go: () => this.go(t[0], null, false, true),
 bg: s.screen === t[0] ? '#2A2A2E' : 'transparent',
 color: s.screen === t[0] ? accent : '#C8C8CE'
 }));
@@ -759,6 +767,11 @@ isApps: s.screen === 'apps',
 showNav: !(s.screen === 'agent' || (isPing && !!s.channel) || (isInboxScreen && !!s.mailId)),
 tabs: tabs,
 goAgent: () => this.go('agent', '50% 30%'),
+goAgentType: () => this.go('agent', '50% 42%', true),
+agentFocus: !!s.agentFocus,
+pillLeft: 'calc(6px + ' + Math.max(0, ['home', 'ping', 'inbox', 'calendar', 'apps'].indexOf(s.screen)) + ' * (100% - 12px) / 5)',
+pillOpacity: ['home', 'ping', 'inbox', 'calendar', 'apps'].indexOf(s.screen) === -1 ? 0 : 1,
+anim: s.tabNav ? 'sk-tab .16s ease-out' : 'sk-open .28s cubic-bezier(.25,.7,.3,1)',
 goHome: () => this.go('home'),
 goCalendar: () => this.go('calendar', '50% 60%'),
 goInbox: () => this.go('inbox', '75% 76%'),
