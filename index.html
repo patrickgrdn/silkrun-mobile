@@ -36,7 +36,7 @@ textarea::placeholder{color:#A1A1AA}
 .pg-search{transition:height .34s cubic-bezier(.22,1,.36,1),border-color .25s ease,border-radius .34s ease}
 .pg-head{height:48px;flex:none}
 .pg-head:has(input:focus) .pg-btn{width:0!important;min-width:0;padding:0!important;margin-left:0;opacity:0!important;transform:scale(.6);border-width:0!important;pointer-events:none}
-.pg-head:has(input:focus) .pg-search{height:48px!important;border-radius:24px!important;border-color:rgba(245,147,59,0.55)!important}
+.pg-head:has(input:focus) .pg-search{border-color:rgba(245,147,59,0.55)!important}
 @keyframes sk-sl1{from{opacity:0;transform:translate3d(46px,0,0)}to{opacity:1;transform:none}}
 @keyframes sk-sl2{from{opacity:0;transform:translate3d(46px,0,0)}to{opacity:1;transform:none}}
 @keyframes sk-sr1{from{opacity:0;transform:translate3d(-46px,0,0)}to{opacity:1;transform:none}}
@@ -282,12 +282,11 @@ Ask your agent
 <sc-if value="{{ isPingList }}" hint-placeholder-val="{{ false }}">
 <div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; transform-origin: {{ origin }}; animation: {{ anim }} both">
 <div class="pg-head" style="display: flex; align-items: center">
-<div class="pg-search" style="height: 44px; flex: 1; min-width: 0; box-sizing: border-box; border-radius: 22px; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #A1A1AA; display: flex; align-items: center; gap: 8px; padding: 0 14px">
+<div class="pg-search" style="height: 48px; flex: 1; min-width: 0; box-sizing: border-box; border-radius: 24px; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #A1A1AA; display: flex; align-items: center; gap: 8px; padding: 0 16px">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex: none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-<input aria-label="Search chats" placeholder="Search chats" value="{{ pingQuery }}" onChange="{{ onPingQuery }}" style="flex: 1; min-width: 0; height: 40px; background: none; border: 0; color: #F4F4F5; font-size: 16px">
+<input aria-label="Search chats" placeholder="Search chats" value="{{ pingQuery }}" onChange="{{ onPingQuery }}" style="flex: 1; min-width: 0; height: 44px; background: none; border: 0; color: #F4F4F5; font-size: 17px">
 </div>
 <button class="pg-btn" aria-label="New message" onClick="{{ soon }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 0; background: {{accent}}; color: #0E0E0F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
-<button class="pg-btn" aria-label="More" onClick="{{ togglePingMenu }}" aria-expanded="{{ pingMenuAria }}" style="opacity: {{ dotsOp }}; transition: opacity .15s ease; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
 </div>
 <div class="ns" style="display: flex; gap: 8px; overflow-x: auto; flex: none">
 <sc-for list="{{ pingChips }}" as="c" hint-placeholder-count="5">
@@ -336,8 +335,8 @@ Ask your agent
 <div style="display: flex; gap: 10px">
 <span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 8px; background: #3B82D6; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600">A</span>
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<div style="display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px"><span style="font-size: 15px; font-weight: 700">Adam Kennedy</span><span style="font-size: 13px; color: #A1A1AA">Dossing</span><span style="font-size: 12px; color: #A1A1AA">10:57 AM</span></div>
-<div style="font-size: 15px; line-height: 22px">Does anyone own a PS5 by any chance?</div>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px"><span style="font-size: 15px; font-weight: 700">Adam Kennedy</span><span style="font-size: 12px; color: #A1A1AA">10:57 AM</span></div>
+<div style="font-size: 15px; line-height: 22px">Is the boardroom free on Friday afternoon?</div>
 <button onClick="{{ soon }}" style="align-self: flex-start; height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; font-size: 14px; font-weight: 600">3 replies</button>
 </div>
 </div>
@@ -522,24 +521,6 @@ Search apps
 </sc-for>
 </nav>
 
-<sc-if value="{{ pingMenuOpen }}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 5">
-<button aria-label="Close menu" onClick="{{ closePingMenu }}" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(0,0,0,0.74); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: sk-fade .25s ease both"></button>
-<div style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; pointer-events: none; display: flex; justify-content: flex-end; align-items: flex-start">
-<button aria-label="Close menu" onClick="{{ closePingMenu }}" style="pointer-events: auto; margin-top: 2px; margin-right: 0; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid {{accent}}; background: rgba(245,147,59,0.18); color: {{accent}}; display: flex; align-items: center; justify-content: center; animation: sk-xin .36s cubic-bezier(.22,1,.36,1) both"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-</div>
-<div style="position: absolute; left: 28px; right: 28px; top: 50%; transform: translateY(-56%)">
-<div role="menu" style="border-radius: 24px; background: linear-gradient(180deg, #1D1B1A 0%, #0E0E0F 100%); border: 1px solid rgba(255,255,255,0.11); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 30px 60px rgba(0,0,0,0.7); padding: 8px; display: flex; flex-direction: column; transform-origin: 78% 0%; animation: sk-menu .4s cubic-bezier(.22,1,.36,1) both">
-<sc-for list="{{ pingRows }}" as="r" hint-placeholder-count="4">
-<button role="menuitem" onClick="{{ pingMenuPick }}" style="height: 60px; border: 0; border-radius: 16px; background: none; color: #F4F4F5; font-size: 17px; font-weight: 500; display: flex; align-items: center; gap: 14px; padding: 0 10px; text-align: left; animation: sk-rise .45s cubic-bezier(.22,1,.36,1) both; animation-delay: {{ r.delay }}">
-<span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ r.d }}"/></svg></span>
-{{ r.label }}
-</button>
-</sc-for>
-</div>
-</div>
-</div>
-</sc-if>
 </sc-if>
 
 <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
@@ -940,7 +921,7 @@ const convData = [
 { id: 'silkrun-issues', type: 'channel', name: 'silkrun-issues', tag: 'engineering', preview: 'Dara Walsh: Fix is in review, should ship today.', time: '11:41', unread: 2 },
 { id: 'dm-sam', type: 'dm', name: 'Sam Doyle', tag: '', preview: 'Can you look at it before 2?', time: '11:22', unread: 1 },
 { id: 'general_venturecraft', type: 'channel', name: 'general_venturecraft', tag: 'Venturecraft', preview: 'Cian Murphy: Can someone sanity-check the pricing slide before Friday?', time: '11:02', unread: 0 },
-{ id: 'general', type: 'channel', name: 'general', tag: '', preview: 'Adam Kennedy: Does anyone own a PS5 by any chance?', time: '10:57', unread: 0, thread: true },
+{ id: 'general', type: 'channel', name: 'general', tag: '', preview: 'Adam Kennedy: Is the boardroom free on Friday afternoon?', time: '10:57', unread: 0, thread: true },
 { id: 'dm-tom', type: 'dm', name: 'Tom Brennan', tag: '', preview: 'Any idea what is slowing the week view?', time: '09:34', unread: 0, draft: 'I think it is the event query' },
 { id: 'dm-niamh', type: 'dm', name: 'Niamh Byrne', tag: '', preview: 'You: Will do, thanks', time: 'Yesterday', unread: 0 },
 { id: 'engineering', type: 'channel', name: 'engineering', tag: '', preview: 'Tom Brennan: Staging is back up.', time: 'Fri', unread: 0 },
@@ -951,7 +932,7 @@ const convData = [
 { id: 'dm-aoife', type: 'dm', name: 'Aoife Kelly', tag: '', preview: 'Thanks for the intro!', time: 'Wed', unread: 0 },
 { id: 'announcements', type: 'channel', name: 'announcements', tag: '', preview: 'Sam Doyle: Office closes on the 23rd.', time: 'Wed', unread: 0 },
 { id: 'support', type: 'channel', name: 'support', tag: '', preview: 'Dara Walsh: Ticket backlog is cleared.', time: 'Tue', unread: 0 },
-{ id: 'dm-adam', type: 'dm', name: 'Adam Kennedy', tag: '', preview: 'You: Sorry, no PS5 here', time: 'Tue', unread: 0 },
+{ id: 'dm-adam', type: 'dm', name: 'Adam Kennedy', tag: '', preview: 'You: Yes, after 3 works', time: 'Tue', unread: 0 },
 { id: 'random', type: 'channel', name: 'random', tag: '', preview: 'Cian Murphy: Who is in for Wordle today?', time: 'Mon', unread: 0 }
 ];
 const dmTint = { 'dm-sam': '#0E9F6E', 'dm-tom': '#3B82D6', 'dm-niamh': '#8B5CF6', 'dm-dara': '#C27803', 'dm-cian': '#D9483B', 'dm-aoife': '#0891B2', 'dm-adam': '#5B6CF0' };
@@ -983,7 +964,7 @@ general_venturecraft: [['Cian Murphy', '#D9483B', '9:48 AM', 'Pitch deck v3 is u
 'dm-aoife': [["patrick gordon", '#2A2A2E', 'Wed', "Aoife, meet Cian. He is running Venturecraft."], ["Aoife Kelly", '#0891B2', 'Wed', "Thanks for the intro!"]],
 'announcements': [["Sam Doyle", '#0E9F6E', 'Mon', "Reminder that expenses for November close on Friday."], ["Sam Doyle", '#0E9F6E', 'Tue', "Secret Santa draw is done, check the app."], ["Sam Doyle", '#0E9F6E', 'Wed', "Office closes on the 23rd."]],
 'support': [["Dara Walsh", '#C27803', 'Mon', "Fourteen open tickets this morning."], ["Tom Brennan", '#3B82D6', 'Mon', "Six of those are the same Safari issue."], ["Dara Walsh", '#C27803', 'Tue', "Ticket backlog is cleared."]],
-'dm-adam': [["Adam Kennedy", '#5B6CF0', 'Tue', "Do you have a PS5 by any chance?"], ["patrick gordon", '#2A2A2E', 'Tue', "Sorry, no PS5 here"]],
+'dm-adam': [["Adam Kennedy", '#5B6CF0', 'Tue', "Are you around Thursday for a quick call?"], ["patrick gordon", '#2A2A2E', 'Tue', "Yes, after 3 works"]],
 'random': [["Cian Murphy", '#D9483B', 'Mon', "Who is in for Wordle today?"], ["Niamh Byrne", '#8B5CF6', 'Mon', "Got it in three."], ["Tom Brennan", '#3B82D6', 'Mon', "Five. Do not ask."]],
 'silkrun-issues': [["Tom Brennan", '#3B82D6', 'Mon', "Search is returning archived mail again."], ["Dara Walsh", '#C27803', 'Mon', "Filter was dropped in the last refactor. Fixing."], ["Dara Walsh", '#C27803', 'Mon', "Fixed and deployed."], ["Niamh Byrne", '#8B5CF6', 'Tue', "Drive upload fails over 50MB on mobile."], ["Tom Brennan", '#3B82D6', 'Tue', "That is the proxy limit, raising it."], ["Tom Brennan", '#3B82D6', 'Tue', "Raised to 200MB."], ["Niamh Byrne", '#8B5CF6', 'Tue', "Works now, thanks."], ['Dara Walsh', '#8B5CF6', '8:57 AM', 'Calendar week view is slow to load on Safari.'], ['Tom Brennan', '#3B82D6', '9:30 AM', 'Looking at it now, I think it is the event query.'], ['Dara Walsh', '#8B5CF6', '11:41 AM', 'Fix is in review, should ship today.']]
 };
