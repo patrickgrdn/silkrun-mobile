@@ -31,7 +31,14 @@ input::placeholder{color:#A1A1AA}
 input,input:focus,input:focus-visible,textarea,textarea:focus{outline:none;box-shadow:none}
 textarea::placeholder{color:#A1A1AA}
 @keyframes sk-open{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.pg-btn{margin-left:10px;transition:width .34s cubic-bezier(.22,1,.36,1),margin .34s cubic-bezier(.22,1,.36,1),opacity .2s ease,transform .34s cubic-bezier(.22,1,.36,1);overflow:hidden}
+.pg-search{transition:height .34s cubic-bezier(.22,1,.36,1),border-color .25s ease,border-radius .34s ease}
+.pg-head{height:48px;flex:none}
+.pg-head:has(input:focus) .pg-btn{width:0!important;min-width:0;padding:0!important;margin-left:0;opacity:0!important;transform:scale(.6);border-width:0!important;pointer-events:none}
+.pg-head:has(input:focus) .pg-search{height:48px!important;border-radius:24px!important;border-color:rgba(245,147,59,0.55)!important}
 @keyframes sk-tab{from{opacity:0}to{opacity:1}}
+@keyframes sk-xin{from{opacity:0;transform:rotate(-90deg) scale(.6)}to{opacity:1;transform:none}}
+@keyframes sk-menu{from{opacity:0;transform:translateY(-36px) scale(.86)}to{opacity:1;transform:none}}
 @keyframes sk-morph{0%{clip-path:inset(var(--mt,9%) var(--mr,4%) var(--mb,44%) var(--ml,4%) round 24px);opacity:0}30%{opacity:1}100%{clip-path:inset(0% 0% 0% 0% round 0px);opacity:1}}
 @keyframes sk-out{from{opacity:1;transform:none}to{opacity:0;transform:scale(.985)}}
 @keyframes sk-settle{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -260,27 +267,13 @@ Ask your agent
 
 <sc-if value="{{ isPingList }}" hint-placeholder-val="{{ false }}">
 <div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; transform-origin: {{ origin }}; animation: {{ anim }} both">
-<div style="display: flex; align-items: center; gap: 10px">
-<div style="flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px">
-<h1 style="margin: 0; font-size: 30px; line-height: 44px; font-weight: 700; letter-spacing: -0.02em">Ping</h1>
-<span style="font-size: 14px; color: #A1A1AA">Dubsof</span>
-</div>
-<button aria-label="More" onClick="{{ togglePingMenu }}" aria-expanded="{{ pingMenuAria }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
-<button aria-label="New message" onClick="{{ soon }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 0; background: {{accent}}; color: #0E0E0F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
-</div>
-<sc-if value="{{ pingMenuOpen }}" hint-placeholder-val="{{ false }}">
-<div style="border-radius: 18px; background: linear-gradient(180deg, rgba(255,255,255,0.085), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.11), 0 12px 26px rgba(0,0,0,0.45); padding: 4px 14px; display: flex; flex-direction: column; flex: none; animation: sk-sheet .22s ease both">
-<sc-for list="{{ pingRows }}" as="r" hint-placeholder-count="4">
-<button onClick="{{ soon }}" style="height: 46px; border: 0; background: none; color: #F4F4F5; font-size: 16px; display: flex; align-items: center; gap: 14px; padding: 0 4px; text-align: left">
-<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ r.d }}"/></svg>
-{{ r.label }}
-</button>
-</sc-for>
-</div>
-</sc-if>
-<div style="height: 44px; flex: none; box-sizing: border-box; border-radius: 22px; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #A1A1AA; display: flex; align-items: center; gap: 8px; padding: 0 14px">
+<div class="pg-head" style="display: flex; align-items: center">
+<div class="pg-search" style="height: 44px; flex: 1; min-width: 0; box-sizing: border-box; border-radius: 22px; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #A1A1AA; display: flex; align-items: center; gap: 8px; padding: 0 14px">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex: none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 <input aria-label="Search chats" placeholder="Search chats" value="{{ pingQuery }}" onChange="{{ onPingQuery }}" style="flex: 1; min-width: 0; height: 40px; background: none; border: 0; color: #F4F4F5; font-size: 16px">
+</div>
+<button class="pg-btn" aria-label="More" onClick="{{ togglePingMenu }}" aria-expanded="{{ pingMenuAria }}" style="opacity: {{ dotsOp }}; transition: opacity .15s ease; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+<button class="pg-btn" aria-label="New message" onClick="{{ soon }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 0; background: {{accent}}; color: #0E0E0F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
 </div>
 <div class="ns" style="display: flex; gap: 8px; overflow-x: auto; flex: none">
 <sc-for list="{{ pingChips }}" as="c" hint-placeholder-count="5">
@@ -362,36 +355,28 @@ Ask your agent
 
 <sc-if value="{{ isInbox }}" hint-placeholder-val="{{ false }}">
 <div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; transform-origin: {{ origin }}; animation: {{ anim }} both">
-<div style="display: flex; align-items: center; gap: 10px">
-<button aria-label="Open folders" onClick="{{ openDrawer }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<div style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; border-radius: 22px; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #A1A1AA; display: flex; align-items: center; gap: 8px; padding: 0 14px">
-<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex: none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-<input aria-label="Search in mail" placeholder="Search in mail" value="{{ mailQuery }}" onChange="{{ onMailQuery }}" style="flex: 1; min-width: 0; height: 40px; background: none; border: 0; color: #F4F4F5; font-size: 16px">
+<div style="height: 52px; flex: none; box-sizing: border-box; border-radius: 26px; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #A1A1AA; display: flex; align-items: center; padding: 0 5px 0 4px">
+<button aria-label="Open folders" onClick="{{ openDrawer }}" style="width: 46px; height: 44px; flex: none; border: 0; background: none; padding: 0; color: #E4E4E7; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<input aria-label="Search in mail" placeholder="Search in mail" value="{{ mailQuery }}" onChange="{{ onMailQuery }}" style="flex: 1; min-width: 0; height: 44px; background: none; border: 0; color: #F4F4F5; font-size: 16px; padding: 0 4px">
+<button aria-label="Account" onClick="{{ openProfile }}" style="width: 40px; height: 40px; flex: none; border-radius: 50%; border: 0; background: {{accent}}; color: #0E0E0F; font-size: 13px; font-weight: 700">PG</button>
 </div>
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.1em; color: #A1A1AA; padding: 6px 6px 0">{{ folderTitle }}</div>
+<div style="display: flex; flex-direction: column; gap: 3px; border-radius: 22px; overflow: hidden; flex: none">
+<sc-for list="{{ mails }}" as="mail" hint-placeholder-count="6">
+<div style="position: relative; background: rgba(255,255,255,0.055)">
+<button onClick="{{ mail.open }}" style="width: 100%; border: 0; background: none; color: #F4F4F5; padding: 12px 14px; display: flex; gap: 12px; text-align: left">
+<span aria-hidden="true" style="width: 42px; height: 42px; flex: none; border-radius: 50%; background: {{ mail.avatar }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600">{{ mail.initial }}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<span style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; min-width: 0; font-size: 16px; font-weight: {{ mail.weight }}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ mail.who }}</span><span style="font-size: 12px; font-weight: {{ mail.weight }}; color: {{ mail.timeTone }}; flex: none">{{ mail.time }}</span><span aria-hidden="true" style="width: 8px; height: 8px; flex: none; border-radius: 50%; background: {{accent}}; opacity: {{ mail.dot }}"></span></span>
+<span style="font-size: 14px; font-weight: {{ mail.weight }}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ mail.subject }}</span>
+<span style="font-size: 14px; color: #A1A1AA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 30px">{{ mail.snippet }}</span>
+</span>
+</button>
+<button aria-label="{{ mail.starLabel }}" onClick="{{ mail.toggleStar }}" style="position: absolute; right: 4px; bottom: 2px; width: 44px; height: 44px; border: 0; background: none; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="{{ mail.starFill }}" stroke="{{ mail.starStroke }}" stroke-width="1.7" stroke-linejoin="round"><path d="M12 4l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg></button>
 </div>
-<div style="display: flex; align-items: baseline; justify-content: space-between; margin-top: 4px">
-<h1 style="margin: 0; font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: -0.02em">{{ folderTitle }}</h1>
-<span style="font-size: 13px; color: #A1A1AA">{{ folderCount }}</span>
-</div>
-<div style="display: flex; gap: 8px">
-<sc-for list="{{ mailChips }}" as="c" hint-placeholder-count="3">
-<button onClick="{{ c.pick }}" style="height: 40px; padding: 0 16px; border-radius: 20px; border: 1px solid {{ c.border }}; background: {{ c.bg }}; color: #F4F4F5; font-size: 13px; font-weight: 600">{{ c.label }}</button>
 </sc-for>
 </div>
 <div style="display: flex; flex-direction: column">
-<sc-for list="{{ mails }}" as="mail" hint-placeholder-count="6">
-<div style="display: flex; align-items: stretch; border-bottom: 1px solid rgba(255,255,255,0.08)">
-<button onClick="{{ mail.open }}" style="flex: 1; min-width: 0; border: 0; background: none; color: #F4F4F5; padding: 12px 0; display: flex; gap: 12px; text-align: left">
-<span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: {{ mail.avatar }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600">{{ mail.initial }}</span>
-<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
-<span style="display: flex; justify-content: space-between; gap: 8px"><span style="min-width: 0; font-size: 15px; font-weight: {{ mail.weight }}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ mail.who }}</span><span style="font-size: 12px; font-weight: {{ mail.weight }}; color: {{ mail.timeColor }}; flex: none">{{ mail.time }}</span></span>
-<span style="font-size: 14px; font-weight: {{ mail.weight }}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ mail.subject }}</span>
-<span style="font-size: 14px; color: #A1A1AA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ mail.snippet }}</span>
-</span>
-</button>
-<button aria-label="{{ mail.starLabel }}" onClick="{{ mail.toggleStar }}" style="width: 44px; flex: none; border: 0; background: none; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="{{ mail.starFill }}" stroke="{{ mail.starStroke }}" stroke-width="1.7" stroke-linejoin="round"><path d="M12 4l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></svg></button>
-</div>
-</sc-for>
 <sc-if value="{{ noMail }}" hint-placeholder-val="{{ false }}">
 <div style="padding: 48px 0; text-align: center; font-size: 15px; color: #A1A1AA">{{ emptyMail }}</div>
 </sc-if>
@@ -551,6 +536,25 @@ Search apps
 </button>
 </sc-for>
 </nav>
+
+<sc-if value="{{ pingMenuOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 5">
+<button aria-label="Close menu" onClick="{{ closePingMenu }}" style="position: absolute; inset: 0; border: 0; padding: 0; background: rgba(0,0,0,0.74); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: sk-fade .25s ease both"></button>
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; pointer-events: none; display: flex; justify-content: flex-end; align-items: flex-start">
+<button aria-label="Close menu" onClick="{{ closePingMenu }}" style="pointer-events: auto; margin-top: 2px; margin-right: 54px; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid {{accent}}; background: rgba(245,147,59,0.18); color: {{accent}}; display: flex; align-items: center; justify-content: center; animation: sk-xin .36s cubic-bezier(.22,1,.36,1) both"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div style="position: absolute; left: 28px; right: 28px; top: 50%; transform: translateY(-56%)">
+<div role="menu" style="border-radius: 24px; background: linear-gradient(180deg, #1D1B1A 0%, #0E0E0F 100%); border: 1px solid rgba(255,255,255,0.11); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 30px 60px rgba(0,0,0,0.7); padding: 8px; display: flex; flex-direction: column; transform-origin: 78% 0%; animation: sk-menu .4s cubic-bezier(.22,1,.36,1) both">
+<sc-for list="{{ pingRows }}" as="r" hint-placeholder-count="4">
+<button role="menuitem" onClick="{{ pingMenuPick }}" style="height: 60px; border: 0; border-radius: 16px; background: none; color: #F4F4F5; font-size: 17px; font-weight: 500; display: flex; align-items: center; gap: 14px; padding: 0 10px; text-align: left; animation: sk-rise .45s cubic-bezier(.22,1,.36,1) both; animation-delay: {{ r.delay }}">
+<span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ r.d }}"/></svg></span>
+{{ r.label }}
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
 </sc-if>
 
 <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
@@ -909,7 +913,7 @@ align: m.me ? 'flex-end' : 'flex-start',
 bg: m.me ? accent : 'rgba(255,255,255,0.09)',
 color: m.me ? '#0E0E0F' : '#F4F4F5'
 }));
-const pingRows = [['Activity', I.bell], ['Later', I.bookmark], ['Drafts & sent', I.pen], ['Browse channels', I.badge]].map((r) => ({ label: r[0], d: r[1] }));
+const pingRows = [['Activity', I.bell], ['Later', I.bookmark], ['Drafts & sent', I.pen], ['Browse channels', I.badge]].map((r, i) => ({ label: r[0], d: r[1], delay: (80 + i * 50) + 'ms' }));
 if (s.screen !== 'home') this._left = true;
 if (s.morph && s.screen === 'agent') { this._via = true; this._m = s.morph; }
 if (s.screen !== 'agent') this._via = false;
@@ -963,7 +967,7 @@ const mq = s.mailQuery.trim().toLowerCase();
 const view = (m) => {
 const sentLike = m.folder === 'sent' || m.folder === 'drafts';
 const name = sentLike ? (m.to || '?') : m.from;
-return { who: sentLike ? 'To: ' + (m.to || '(no recipient)') : m.from, from: m.from === 'Me' ? 'patrick gordon' : m.from, initial: name.charAt(0).toUpperCase(), avatar: tint(name), subject: m.subject, body: m.body, snippet: m.body.replace(/\s+/g, ' '), time: m.time, weight: m.unread ? 700 : 500, timeColor: m.unread ? accent : '#A1A1AA', toLine: sentLike ? 'to ' + (m.to || 'nobody yet') : 'to me', starFill: m.starred ? '#F5B83B' : 'none', starStroke: m.starred ? '#F5B83B' : '#8A8A92', starLabel: m.starred ? 'Remove star' : 'Add star', toggleStar: () => setMail(m.id, { starred: !m.starred }),
+return { who: sentLike ? 'To: ' + (m.to || '(no recipient)') : m.from, from: m.from === 'Me' ? 'patrick gordon' : m.from, initial: name.charAt(0).toUpperCase(), avatar: tint(name), subject: m.subject, body: m.body, snippet: m.body.replace(/\s+/g, ' '), time: m.time, weight: m.unread ? 700 : 500, dot: m.unread ? 1 : 0, timeTone: m.unread ? '#F4F4F5' : '#A1A1AA', timeColor: m.unread ? accent : '#A1A1AA', toLine: sentLike ? 'to ' + (m.to || 'nobody yet') : 'to me', starFill: m.starred ? '#F5B83B' : 'none', starStroke: m.starred ? '#F5B83B' : '#8A8A92', starLabel: m.starred ? 'Remove star' : 'Add star', toggleStar: () => setMail(m.id, { starred: !m.starred }),
 open: () => this.setState({ mailId: m.id, mail: this.state.mail.map((x) => x.id === m.id ? Object.assign({}, x, { unread: false }) : x) }) };
 };
 const mails = mailData.filter((m) => inFolder(m, s.folder)).filter((m) => s.mailFilter === 'unread' ? m.unread : s.mailFilter === 'starred' ? m.starred : true).filter((m) => (m.from + ' ' + (m.to || '') + ' ' + m.subject).toLowerCase().indexOf(mq) !== -1).map(view);
@@ -1118,7 +1122,10 @@ pingRows: pingRows,
 pingMenuOpen: !!s.pingMenu,
 pingMenuAria: s.pingMenu ? 'true' : 'false',
 pingChevron: s.pingMenu ? '180deg' : '0deg',
-togglePingMenu: () => this.setState({ pingMenu: !this.state.pingMenu }),
+togglePingMenu: () => { this.blur(); this.setState({ pingMenu: !this.state.pingMenu }); },
+closePingMenu: () => this.setState({ pingMenu: false }),
+pingMenuPick: () => { this.setState({ pingMenu: false }); soon(); },
+dotsOp: s.pingMenu ? 0 : 1,
 convs: convs,
 noConvs: convs.length === 0,
 pingChips: pingChips,
