@@ -62,7 +62,7 @@ html.typing nav[data-sk-nav]{display:none!important}
 @keyframes sk-dim{from{opacity:1}to{opacity:0}}
 @keyframes sk-shrinkL{from{margin-left:0}to{margin-left:54px}}
 .ns:has(>[data-topbar]){padding-top:0!important}
-[data-topbar]{position:sticky;top:calc(12px + env(safe-area-inset-top, 0px));margin-top:calc(16px + env(safe-area-inset-top, 0px));z-index:4;isolation:isolate;transform:translate3d(0,var(--tb-y,0px),0);opacity:var(--tb-o,1);transition:var(--tb-tr,none);will-change:transform,opacity}
+[data-topbar]{position:sticky;top:calc(12px + env(safe-area-inset-top, 0px));margin-top:calc(16px + env(safe-area-inset-top, 0px));z-index:4;isolation:isolate;transform:translate3d(0,var(--tb-y,0px),0);opacity:var(--tb-o,1);pointer-events:var(--tb-pe,auto);transition:var(--tb-tr,none);will-change:transform,opacity}
 [data-topbar]::before{content:"";position:absolute;z-index:-1;left:-16px;right:-16px;top:-90px;bottom:-22px;background:#000000;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);opacity:0;transition:opacity .4s ease;pointer-events:none}
 html.tb-scrolled [data-topbar]::before{opacity:.94}
 @keyframes sk-tab{from{opacity:0}to{opacity:1}}
@@ -125,7 +125,7 @@ html.typing nav[data-sk-nav]{display:none!important}
 @keyframes sk-dim{from{opacity:1}to{opacity:0}}
 @keyframes sk-shrinkL{from{margin-left:0}to{margin-left:54px}}
 .ns:has(>[data-topbar]){padding-top:0!important}
-[data-topbar]{position:sticky;top:calc(12px + env(safe-area-inset-top, 0px));margin-top:calc(16px + env(safe-area-inset-top, 0px));z-index:4;isolation:isolate;transform:translate3d(0,var(--tb-y,0px),0);opacity:var(--tb-o,1);transition:var(--tb-tr,none);will-change:transform,opacity}
+[data-topbar]{position:sticky;top:calc(12px + env(safe-area-inset-top, 0px));margin-top:calc(16px + env(safe-area-inset-top, 0px));z-index:4;isolation:isolate;transform:translate3d(0,var(--tb-y,0px),0);opacity:var(--tb-o,1);pointer-events:var(--tb-pe,auto);transition:var(--tb-tr,none);will-change:transform,opacity}
 [data-topbar]::before{content:"";position:absolute;z-index:-1;left:-16px;right:-16px;top:-90px;bottom:-22px;background:#EFEDE9;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);opacity:0;transition:opacity .4s ease;pointer-events:none}
 html.tb-scrolled [data-topbar]::before{opacity:.94}
 @keyframes sk-tab{from{opacity:0}to{opacity:1}}
@@ -1658,8 +1658,8 @@ componentDidMount() {
 if (typeof document === 'undefined') return;
 const d = document.documentElement;
 let tbEl = null, tbY = 0, tbMode = 'top', tbAcc = 0;
-const TB_SHOW = 'transform .5s cubic-bezier(.22,1,.36,1), opacity .32s ease', TB_HIDE = 'transform .36s cubic-bezier(.4,0,.2,1), opacity .24s ease';
-const tbSet = (y, o, tr) => { d.style.setProperty('--tb-y', y + 'px'); d.style.setProperty('--tb-o', String(o)); d.style.setProperty('--tb-tr', tr || 'none'); };
+const TB_SHOW = 'opacity .34s ease, transform .34s cubic-bezier(.22,1,.36,1)', TB_HIDE = 'opacity .26s ease, transform .26s ease';
+const tbSet = (y, o, tr) => { d.style.setProperty('--tb-y', y + 'px'); d.style.setProperty('--tb-o', String(o)); d.style.setProperty('--tb-pe', o ? 'auto' : 'none'); d.style.setProperty('--tb-tr', tr || 'none'); };
 const tbReset = () => { tbMode = 'top'; tbAcc = 0; tbSet(0, 1); d.classList.remove('tb-scrolled'); };
 document.addEventListener('scroll', (e) => {
 const el = e.target; if (!el || !el.classList || !el.classList.contains('ns')) return;
@@ -1669,9 +1669,9 @@ const dy = y - tbY; tbY = y;
 if (y <= 2) { tbReset(); return; }
 if (y >= el.scrollHeight - el.clientHeight - 2) return;
 const off = -(bar.offsetHeight + (parseFloat(getComputedStyle(bar).top) || 12) + 24);
-if (dy <= -1) { tbAcc = 0; if (tbMode !== 'pinned') { tbMode = 'pinned'; tbSet(0, 1, TB_SHOW); } d.classList.add('tb-scrolled'); }
+if (dy <= -1) { tbAcc = 0; if (tbMode !== 'pinned') { if (tbMode === 'away') { tbSet(-6, 0); void bar.offsetHeight; } tbMode = 'pinned'; tbSet(0, 1, TB_SHOW); } d.classList.add('tb-scrolled'); }
 else if (dy > 0) {
-if (tbMode === 'pinned') { tbAcc += dy; if (tbAcc > 10) { tbMode = 'away'; tbAcc = 0; tbSet(off, 0, TB_HIDE); d.classList.remove('tb-scrolled'); } }
+if (tbMode === 'pinned') { tbAcc += dy; if (tbAcc > 10) { tbMode = 'away'; tbAcc = 0; tbSet(-6, 0, TB_HIDE); d.classList.remove('tb-scrolled'); } }
 else if (tbMode !== 'away') { if (-y <= off) { tbMode = 'away'; tbSet(off, 0); } else { tbMode = 'natural'; tbSet(-y, 1); } }
 }
 }, true);
@@ -2243,8 +2243,8 @@ componentDidMount() {
 if (typeof document === 'undefined') return;
 const d = document.documentElement;
 let tbEl = null, tbY = 0, tbMode = 'top', tbAcc = 0;
-const TB_SHOW = 'transform .5s cubic-bezier(.22,1,.36,1), opacity .32s ease', TB_HIDE = 'transform .36s cubic-bezier(.4,0,.2,1), opacity .24s ease';
-const tbSet = (y, o, tr) => { d.style.setProperty('--tb-y', y + 'px'); d.style.setProperty('--tb-o', String(o)); d.style.setProperty('--tb-tr', tr || 'none'); };
+const TB_SHOW = 'opacity .34s ease, transform .34s cubic-bezier(.22,1,.36,1)', TB_HIDE = 'opacity .26s ease, transform .26s ease';
+const tbSet = (y, o, tr) => { d.style.setProperty('--tb-y', y + 'px'); d.style.setProperty('--tb-o', String(o)); d.style.setProperty('--tb-pe', o ? 'auto' : 'none'); d.style.setProperty('--tb-tr', tr || 'none'); };
 const tbReset = () => { tbMode = 'top'; tbAcc = 0; tbSet(0, 1); d.classList.remove('tb-scrolled'); };
 document.addEventListener('scroll', (e) => {
 const el = e.target; if (!el || !el.classList || !el.classList.contains('ns')) return;
@@ -2254,9 +2254,9 @@ const dy = y - tbY; tbY = y;
 if (y <= 2) { tbReset(); return; }
 if (y >= el.scrollHeight - el.clientHeight - 2) return;
 const off = -(bar.offsetHeight + (parseFloat(getComputedStyle(bar).top) || 12) + 24);
-if (dy <= -1) { tbAcc = 0; if (tbMode !== 'pinned') { tbMode = 'pinned'; tbSet(0, 1, TB_SHOW); } d.classList.add('tb-scrolled'); }
+if (dy <= -1) { tbAcc = 0; if (tbMode !== 'pinned') { if (tbMode === 'away') { tbSet(-6, 0); void bar.offsetHeight; } tbMode = 'pinned'; tbSet(0, 1, TB_SHOW); } d.classList.add('tb-scrolled'); }
 else if (dy > 0) {
-if (tbMode === 'pinned') { tbAcc += dy; if (tbAcc > 10) { tbMode = 'away'; tbAcc = 0; tbSet(off, 0, TB_HIDE); d.classList.remove('tb-scrolled'); } }
+if (tbMode === 'pinned') { tbAcc += dy; if (tbAcc > 10) { tbMode = 'away'; tbAcc = 0; tbSet(-6, 0, TB_HIDE); d.classList.remove('tb-scrolled'); } }
 else if (tbMode !== 'away') { if (-y <= off) { tbMode = 'away'; tbSet(off, 0); } else { tbMode = 'natural'; tbSet(-y, 1); } }
 }
 }, true);
