@@ -19,7 +19,6 @@
 html,body{margin:0;height:100vh;background:#000000;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body{position:fixed;inset:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #root{position:fixed;top:0;left:0;right:0;height:100vh;height:calc(var(--app-h,100dvh) - var(--sab,max(0px,calc(env(safe-area-inset-bottom) - 28px))));max-width:430px;margin:0 auto}
-@media (min-width:700px){#root{max-width:none}}
 button{-webkit-appearance:none;appearance:none;touch-action:manipulation}
 input,textarea{-webkit-user-select:text;user-select:text;border-radius:0}
 html.kb nav,html.typing nav{display:none!important}
@@ -1808,7 +1807,7 @@ m = { name: name }; } catch (e) {}
 this.blur();
 this.setState({ screen: 'agent', morph: focus ? null : m, compose: null, drawer: false, tabNav: false, agentFocus: !!focus, origin: '50% 30%', mailId: null, channel: null, sheet: null, query: '' });
 }
-skLayout() { const p = this.props && this.props.layout; if (p === 'tablet' || p === 'desktop' || p === 'phone') return p; if (typeof window !== 'undefined' && window.SK_DEPLOYED) { const w = window.innerWidth; return w >= 1280 ? 'desktop' : w >= 700 ? 'tablet' : 'phone'; } return 'phone'; }
+skLayout() { const p = this.props && this.props.layout; if (p === 'tablet' || p === 'desktop' || p === 'phone') return p; if (typeof window !== 'undefined' && window.SK_DEPLOYED && window.SK_RESPONSIVE) { const w = window.innerWidth; return w >= 1280 ? 'desktop' : w >= 700 ? 'tablet' : 'phone'; } return 'phone'; }
 go(screen, origin, focus, tab) { this.blur(); const w = this.skLayout() !== 'phone'; const ch = w && screen === 'ping' ? (this._lastChan || 'silkrun-issues') : null; this.setState({ screen: screen, morph: null, leaving: null, pingSide: false, compose: null, drawer: false, tabNav: !!tab, agentFocus: !!focus, origin: origin || '50% 50%', mailId: null, channel: ch, pingDraft: '', pingRead: ch ? Object.assign({}, this.state.pingRead, { [ch]: true }) : this.state.pingRead, sheet: null, query: '' }); }
 renderVals() {
 const accent = this.props.accent ?? '#F5933B';
@@ -2417,7 +2416,7 @@ m = { name: name }; } catch (e) {}
 this.blur();
 this.setState({ screen: 'agent', morph: focus ? null : m, compose: null, drawer: false, tabNav: false, agentFocus: !!focus, origin: '50% 30%', mailId: null, channel: null, sheet: null, query: '' });
 }
-skLayout() { const p = this.props && this.props.layout; if (p === 'tablet' || p === 'desktop' || p === 'phone') return p; if (typeof window !== 'undefined' && window.SK_DEPLOYED) { const w = window.innerWidth; return w >= 1280 ? 'desktop' : w >= 700 ? 'tablet' : 'phone'; } return 'phone'; }
+skLayout() { const p = this.props && this.props.layout; if (p === 'tablet' || p === 'desktop' || p === 'phone') return p; if (typeof window !== 'undefined' && window.SK_DEPLOYED && window.SK_RESPONSIVE) { const w = window.innerWidth; return w >= 1280 ? 'desktop' : w >= 700 ? 'tablet' : 'phone'; } return 'phone'; }
 go(screen, origin, focus, tab) { this.blur(); const w = this.skLayout() !== 'phone'; const ch = w && screen === 'ping' ? (this._lastChan || 'silkrun-issues') : null; this.setState({ screen: screen, morph: null, leaving: null, pingSide: false, compose: null, drawer: false, tabNav: !!tab, agentFocus: !!focus, origin: origin || '50% 50%', mailId: null, channel: ch, pingDraft: '', pingRead: ch ? Object.assign({}, this.state.pingRead, { [ch]: true }) : this.state.pingRead, sheet: null, query: '' }); }
 renderVals() {
 const accent = this.props.accent ?? '#CF561B';
