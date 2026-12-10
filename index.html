@@ -1686,8 +1686,18 @@ else { tbMode = 'nat'; tbY0(pos); }
 return;
 }
 if (y >= el.scrollHeight - el.clientHeight - 2) return;
-if (dy > 0) { tbAcc = Math.max(0, tbAcc) + dy; if (tbMode === 'float' && tbAcc > 12) { tbMode = 'hidden'; d.classList.add('tb-compact'); d.classList.remove('tb-scrolled'); } }
-else if (dy < 0) { tbAcc = Math.min(0, tbAcc) + dy; if (tbMode === 'hidden' && tbAcc < -3) { tbMode = 'float'; d.classList.remove('tb-compact'); d.classList.add('tb-scrolled'); } }
+if (tbMode === 'float') {
+if (dy > 0) {
+const off = -(bar.offsetHeight + (parseFloat(getComputedStyle(bar).top) || 12) + 30);
+tbAcc = Math.max(off, tbAcc - dy);
+d.classList.add('tb-nat');
+if (tbAcc <= off) { tbMode = 'hidden'; tbAcc = 0; d.classList.add('tb-compact'); d.classList.remove('tb-scrolled'); tbY0(0); void bar.offsetHeight; d.classList.remove('tb-nat'); }
+else tbY0(tbAcc);
+} else if (dy < 0 && tbAcc < 0) { tbAcc = 0; d.classList.remove('tb-nat'); tbY0(0); }
+return;
+}
+if (dy < 0) { tbAcc = Math.min(0, tbAcc) + dy; if (tbAcc < -3) { tbMode = 'float'; tbAcc = 0; d.classList.remove('tb-compact'); d.classList.add('tb-scrolled'); } }
+else if (dy > 0) tbAcc = 0;
 }, true);
 document.addEventListener('click', () => { setTimeout(() => {
 let any = false; const l = document.querySelectorAll('[data-sk-root] .ns'); for (let i = 0; i < l.length; i++) if (l[i].scrollTop > 2 && l[i].querySelector('[data-topbar]') && l[i].offsetParent !== null) any = true;
@@ -2275,8 +2285,18 @@ else { tbMode = 'nat'; tbY0(pos); }
 return;
 }
 if (y >= el.scrollHeight - el.clientHeight - 2) return;
-if (dy > 0) { tbAcc = Math.max(0, tbAcc) + dy; if (tbMode === 'float' && tbAcc > 12) { tbMode = 'hidden'; d.classList.add('tb-compact'); d.classList.remove('tb-scrolled'); } }
-else if (dy < 0) { tbAcc = Math.min(0, tbAcc) + dy; if (tbMode === 'hidden' && tbAcc < -3) { tbMode = 'float'; d.classList.remove('tb-compact'); d.classList.add('tb-scrolled'); } }
+if (tbMode === 'float') {
+if (dy > 0) {
+const off = -(bar.offsetHeight + (parseFloat(getComputedStyle(bar).top) || 12) + 30);
+tbAcc = Math.max(off, tbAcc - dy);
+d.classList.add('tb-nat');
+if (tbAcc <= off) { tbMode = 'hidden'; tbAcc = 0; d.classList.add('tb-compact'); d.classList.remove('tb-scrolled'); tbY0(0); void bar.offsetHeight; d.classList.remove('tb-nat'); }
+else tbY0(tbAcc);
+} else if (dy < 0 && tbAcc < 0) { tbAcc = 0; d.classList.remove('tb-nat'); tbY0(0); }
+return;
+}
+if (dy < 0) { tbAcc = Math.min(0, tbAcc) + dy; if (tbAcc < -3) { tbMode = 'float'; tbAcc = 0; d.classList.remove('tb-compact'); d.classList.add('tb-scrolled'); } }
+else if (dy > 0) tbAcc = 0;
 }, true);
 document.addEventListener('click', () => { setTimeout(() => {
 let any = false; const l = document.querySelectorAll('[data-sk-root] .ns'); for (let i = 0; i < l.length; i++) if (l[i].scrollTop > 2 && l[i].querySelector('[data-topbar]') && l[i].offsetParent !== null) any = true;
