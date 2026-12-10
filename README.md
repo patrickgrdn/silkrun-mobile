@@ -4,14 +4,11 @@ Prototype of an agent-first, mobile web version of the Silkrun workspace. It run
 
 This is a design prototype: the people, messages, emails and events in it are sample data, and actions that are not built yet show a "Not part of this demo yet" message.
 
-## Live versions
+## Live link
 
-| Mode | Link |
-| --- | --- |
-| Dark (default) | https://silkrun-mobile.vercel.app/ |
-| Light | https://silkrun-mobile.vercel.app/light/ |
+https://silkrun-mobile.vercel.app/
 
-Colour mode in the profile view switches between the two.
+Dark mode is the default. Colour mode in the profile view switches to light mode (or follows the device setting) on the same link, and the choice is remembered on that device.
 
 ## What is in it
 
@@ -26,7 +23,7 @@ Colour mode in the profile view switches between the two.
 
 | Path | Contents |
 | --- | --- |
-| `index.html` | Dark mode (single self-contained file) |
-| `light/` | Light mode |
+| `index.html` | The whole app, dark and light modes, in one self-contained file |
+| `manifest.webmanifest`, icons | Web app manifest and home screen icons |
 
-Each mode is one self-contained `index.html` with its web app manifest and icons. There is no build step in this repository; the files are generated from the design source and deployed by Vercel on every commit to `main`.
+There is no build step in this repository; `index.html` is generated from the design source and deployed by Vercel on every commit to `main`.
