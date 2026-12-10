@@ -1669,9 +1669,9 @@ const dy = y - tbY; tbY = y;
 if (y <= 2) { tbReset(); return; }
 if (y >= el.scrollHeight - el.clientHeight - 2) return;
 const off = -(bar.offsetHeight + (parseFloat(getComputedStyle(bar).top) || 12) + 24);
-if (dy <= -1) { tbAcc = 0; if (tbMode !== 'pinned') { if (tbMode === 'away') { tbSet(-6, 0); void bar.offsetHeight; } tbMode = 'pinned'; tbSet(0, 1, TB_SHOW); } d.classList.add('tb-scrolled'); }
+if (dy <= -1) { if (tbMode !== 'pinned' || tbAcc !== 0) { if (tbMode === 'away') { tbSet(-6, 0); void bar.offsetHeight; } tbMode = 'pinned'; tbAcc = 0; tbSet(0, 1, TB_SHOW); } d.classList.add('tb-scrolled'); }
 else if (dy > 0) {
-if (tbMode === 'pinned') { tbAcc += dy; if (tbAcc > 10) { tbMode = 'away'; tbAcc = 0; tbSet(-6, 0, TB_HIDE); d.classList.remove('tb-scrolled'); } }
+if (tbMode === 'pinned') { tbAcc = Math.max(off, tbAcc - dy); if (tbAcc <= off) { tbMode = 'away'; tbAcc = 0; tbSet(off, 0); d.classList.remove('tb-scrolled'); } else tbSet(tbAcc, 1); }
 else if (tbMode !== 'away') { if (-y <= off) { tbMode = 'away'; tbSet(off, 0); } else { tbMode = 'natural'; tbSet(-y, 1); } }
 }
 }, true);
@@ -2254,9 +2254,9 @@ const dy = y - tbY; tbY = y;
 if (y <= 2) { tbReset(); return; }
 if (y >= el.scrollHeight - el.clientHeight - 2) return;
 const off = -(bar.offsetHeight + (parseFloat(getComputedStyle(bar).top) || 12) + 24);
-if (dy <= -1) { tbAcc = 0; if (tbMode !== 'pinned') { if (tbMode === 'away') { tbSet(-6, 0); void bar.offsetHeight; } tbMode = 'pinned'; tbSet(0, 1, TB_SHOW); } d.classList.add('tb-scrolled'); }
+if (dy <= -1) { if (tbMode !== 'pinned' || tbAcc !== 0) { if (tbMode === 'away') { tbSet(-6, 0); void bar.offsetHeight; } tbMode = 'pinned'; tbAcc = 0; tbSet(0, 1, TB_SHOW); } d.classList.add('tb-scrolled'); }
 else if (dy > 0) {
-if (tbMode === 'pinned') { tbAcc += dy; if (tbAcc > 10) { tbMode = 'away'; tbAcc = 0; tbSet(-6, 0, TB_HIDE); d.classList.remove('tb-scrolled'); } }
+if (tbMode === 'pinned') { tbAcc = Math.max(off, tbAcc - dy); if (tbAcc <= off) { tbMode = 'away'; tbAcc = 0; tbSet(off, 0); d.classList.remove('tb-scrolled'); } else tbSet(tbAcc, 1); }
 else if (tbMode !== 'away') { if (-y <= off) { tbMode = 'away'; tbSet(off, 0); } else { tbMode = 'natural'; tbSet(-y, 1); } }
 }
 }, true);
