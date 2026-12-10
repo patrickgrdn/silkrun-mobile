@@ -1657,10 +1657,11 @@ this.setState({ calSel: n, calMove: 'swipe', calSlide: { dir: dir, n: ((st.calSl
 componentDidMount() {
 if (typeof document === 'undefined') return;
 const d = document.documentElement;
-let tbEl = null, tbY = 0, tbMode = 'top', tbAcc = 0;
-const TB_SHOW = 'opacity .34s ease, transform .34s cubic-bezier(.22,1,.36,1)', TB_HIDE = 'opacity .26s ease, transform .26s ease';
-const tbSet = (y, o, tr) => { d.style.setProperty('--tb-y', y + 'px'); d.style.setProperty('--tb-o', String(o)); d.style.setProperty('--tb-pe', o ? 'auto' : 'none'); d.style.setProperty('--tb-tr', tr || 'none'); };
-const tbReset = () => { tbMode = 'top'; tbAcc = 0; tbSet(0, 1); d.classList.remove('tb-scrolled'); };
+let tbEl = null, tbY = 0, tbOff = 0, tbDir = 0, tbShown = false, tbEnd = null;
+const TB_SNAP = 'transform .28s cubic-bezier(.2,.8,.2,1)';
+const tbSet = (y, tr) => { d.style.setProperty('--tb-y', y + 'px'); d.style.setProperty('--tb-o', '1'); d.style.setProperty('--tb-tr', tr || 'none'); };
+const tbBack = (on) => { if (on) d.classList.add('tb-scrolled'); else d.classList.remove('tb-scrolled'); };
+const tbReset = () => { tbOff = 0; tbDir = 0; tbShown = false; clearTimeout(tbEnd); tbSet(0); tbBack(false); };
 document.addEventListener('scroll', (e) => {
 const el = e.target; if (!el || !el.classList || !el.classList.contains('ns')) return;
 const bar = el.querySelector('[data-topbar]'); if (!bar) return;
@@ -1668,12 +1669,20 @@ const y = el.scrollTop; if (el !== tbEl) { tbEl = el; tbY = y; tbReset(); }
 const dy = y - tbY; tbY = y;
 if (y <= 2) { tbReset(); return; }
 if (y >= el.scrollHeight - el.clientHeight - 2) return;
-const off = -(bar.offsetHeight + (parseFloat(getComputedStyle(bar).top) || 12) + 24);
-if (dy <= -1) { if (tbMode !== 'pinned' || tbAcc !== 0) { if (tbMode === 'away') { tbSet(-6, 0); void bar.offsetHeight; } tbMode = 'pinned'; tbAcc = 0; tbSet(0, 1, TB_SHOW); } d.classList.add('tb-scrolled'); }
-else if (dy > 0) {
-if (tbMode === 'pinned') { tbAcc = Math.max(off, tbAcc - dy); if (tbAcc <= off) { tbMode = 'away'; tbAcc = 0; tbSet(off, 0); d.classList.remove('tb-scrolled'); } else tbSet(tbAcc, 1); }
-else if (tbMode !== 'away') { if (-y <= off) { tbMode = 'away'; tbSet(off, 0); } else { tbMode = 'natural'; tbSet(-y, 1); } }
-}
+if (!dy) return;
+const off = -(bar.offsetHeight + (parseFloat(getComputedStyle(bar).top) || 12) + 40);
+const floor = Math.max(off, -y);
+tbDir = dy < 0 ? -1 : 1;
+if (dy < 0) tbShown = true;
+tbOff = Math.min(0, Math.max(floor, tbOff - dy));
+if (tbOff <= off) tbShown = false;
+tbSet(tbOff); tbBack(tbShown);
+clearTimeout(tbEnd);
+tbEnd = setTimeout(() => {
+if (!tbShown || tbOff >= 0 || tbOff <= off) return;
+if (tbDir < 0) { tbOff = 0; tbSet(0, TB_SNAP); }
+else if (el.scrollTop > -off) { tbOff = off; tbShown = false; tbSet(off, TB_SNAP); tbBack(false); }
+}, 140);
 }, true);
 document.addEventListener('click', () => { setTimeout(() => {
 let any = false; const l = document.querySelectorAll('[data-sk-root] .ns'); for (let i = 0; i < l.length; i++) if (l[i].scrollTop > 2 && l[i].querySelector('[data-topbar]') && l[i].offsetParent !== null) any = true;
@@ -2242,10 +2251,11 @@ this.setState({ calSel: n, calMove: 'swipe', calSlide: { dir: dir, n: ((st.calSl
 componentDidMount() {
 if (typeof document === 'undefined') return;
 const d = document.documentElement;
-let tbEl = null, tbY = 0, tbMode = 'top', tbAcc = 0;
-const TB_SHOW = 'opacity .34s ease, transform .34s cubic-bezier(.22,1,.36,1)', TB_HIDE = 'opacity .26s ease, transform .26s ease';
-const tbSet = (y, o, tr) => { d.style.setProperty('--tb-y', y + 'px'); d.style.setProperty('--tb-o', String(o)); d.style.setProperty('--tb-pe', o ? 'auto' : 'none'); d.style.setProperty('--tb-tr', tr || 'none'); };
-const tbReset = () => { tbMode = 'top'; tbAcc = 0; tbSet(0, 1); d.classList.remove('tb-scrolled'); };
+let tbEl = null, tbY = 0, tbOff = 0, tbDir = 0, tbShown = false, tbEnd = null;
+const TB_SNAP = 'transform .28s cubic-bezier(.2,.8,.2,1)';
+const tbSet = (y, tr) => { d.style.setProperty('--tb-y', y + 'px'); d.style.setProperty('--tb-o', '1'); d.style.setProperty('--tb-tr', tr || 'none'); };
+const tbBack = (on) => { if (on) d.classList.add('tb-scrolled'); else d.classList.remove('tb-scrolled'); };
+const tbReset = () => { tbOff = 0; tbDir = 0; tbShown = false; clearTimeout(tbEnd); tbSet(0); tbBack(false); };
 document.addEventListener('scroll', (e) => {
 const el = e.target; if (!el || !el.classList || !el.classList.contains('ns')) return;
 const bar = el.querySelector('[data-topbar]'); if (!bar) return;
@@ -2253,12 +2263,20 @@ const y = el.scrollTop; if (el !== tbEl) { tbEl = el; tbY = y; tbReset(); }
 const dy = y - tbY; tbY = y;
 if (y <= 2) { tbReset(); return; }
 if (y >= el.scrollHeight - el.clientHeight - 2) return;
-const off = -(bar.offsetHeight + (parseFloat(getComputedStyle(bar).top) || 12) + 24);
-if (dy <= -1) { if (tbMode !== 'pinned' || tbAcc !== 0) { if (tbMode === 'away') { tbSet(-6, 0); void bar.offsetHeight; } tbMode = 'pinned'; tbAcc = 0; tbSet(0, 1, TB_SHOW); } d.classList.add('tb-scrolled'); }
-else if (dy > 0) {
-if (tbMode === 'pinned') { tbAcc = Math.max(off, tbAcc - dy); if (tbAcc <= off) { tbMode = 'away'; tbAcc = 0; tbSet(off, 0); d.classList.remove('tb-scrolled'); } else tbSet(tbAcc, 1); }
-else if (tbMode !== 'away') { if (-y <= off) { tbMode = 'away'; tbSet(off, 0); } else { tbMode = 'natural'; tbSet(-y, 1); } }
-}
+if (!dy) return;
+const off = -(bar.offsetHeight + (parseFloat(getComputedStyle(bar).top) || 12) + 40);
+const floor = Math.max(off, -y);
+tbDir = dy < 0 ? -1 : 1;
+if (dy < 0) tbShown = true;
+tbOff = Math.min(0, Math.max(floor, tbOff - dy));
+if (tbOff <= off) tbShown = false;
+tbSet(tbOff); tbBack(tbShown);
+clearTimeout(tbEnd);
+tbEnd = setTimeout(() => {
+if (!tbShown || tbOff >= 0 || tbOff <= off) return;
+if (tbDir < 0) { tbOff = 0; tbSet(0, TB_SNAP); }
+else if (el.scrollTop > -off) { tbOff = off; tbShown = false; tbSet(off, TB_SNAP); tbBack(false); }
+}, 140);
 }, true);
 document.addEventListener('click', () => { setTimeout(() => {
 let any = false; const l = document.querySelectorAll('[data-sk-root] .ns'); for (let i = 0; i < l.length; i++) if (l[i].scrollTop > 2 && l[i].querySelector('[data-topbar]') && l[i].offsetParent !== null) any = true;
