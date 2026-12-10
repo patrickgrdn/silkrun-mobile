@@ -52,10 +52,9 @@ textarea::placeholder{color:#A1A1AA}
 @keyframes sk-dim{from{opacity:1}to{opacity:0}}
 @keyframes sk-shrinkL{from{margin-left:0}to{margin-left:54px}}
 .ns:has(>[data-topbar]){padding-top:0!important}
-[data-topbar]{position:sticky;top:calc(12px + env(safe-area-inset-top, 0px));margin-top:calc(16px + env(safe-area-inset-top, 0px));z-index:4;isolation:isolate;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+[data-topbar]{position:sticky;top:calc(12px + env(safe-area-inset-top, 0px));margin-top:calc(16px + env(safe-area-inset-top, 0px));z-index:4;isolation:isolate;transform:translate3d(0,var(--tb-y,0px),0);transition:var(--tb-tr,none)}
 [data-topbar]::before{content:"";position:absolute;z-index:-1;left:-16px;right:-16px;top:-90px;bottom:-22px;background:#000000;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);opacity:0;transition:opacity .25s ease;pointer-events:none}
 html.tb-scrolled [data-topbar]::before{opacity:.94}
-html.tb-hide [data-topbar]{transform:translate3d(0,-190px,0)}
 @keyframes sk-tab{from{opacity:0}to{opacity:1}}
 @keyframes sk-xin{from{opacity:0;transform:rotate(-90deg) scale(.6)}to{opacity:1;transform:none}}
 @keyframes sk-menu{from{opacity:0;transform:translateY(-36px) scale(.86)}to{opacity:1;transform:none}}
@@ -601,12 +600,33 @@ Search apps
 <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: -10px">
 <div aria-hidden="true" style="width: 96px; height: 96px; box-sizing: border-box; border-radius: 50%; border: 2px solid transparent; background: linear-gradient(170deg, #2E2E2E 0%, #1B1B1D 100%) padding-box, conic-gradient(from var(--sk-a, 0deg), color-mix(in srgb, {{accent}} 30%, transparent) 0%, {{accent}} 16%, color-mix(in srgb, {{accent}} 30%, transparent) 36%, color-mix(in srgb, {{accent}} 30%, transparent) 100%) border-box; box-shadow: 0 0 34px rgba(245,147,59,0.18), 0 16px 32px rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 700; animation: none">PG</div>
 <h1 style="margin: 8px 0 0; font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -0.02em">patrick gordon</h1>
-<div style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #B4B4BC"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: {{ statusColor }}"></span>{{ status }} · Dubsof</div>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #B4B4BC"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: {{ statusColor }}"></span>{{ status }} · {{ spaceName }}</div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
 <sc-for list="{{ statuses }}" as="st" hint-placeholder-count="3">
 <button onClick="{{ st.pick }}" style="height: 44px; padding: 0; border-radius: 22px; border: 1px solid {{ st.border }}; background: {{ st.bg }}; color: #F4F4F5; font-size: 13px; font-weight: 600; white-space: nowrap">{{ st.label }}</button>
 </sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; font-weight: 600; color: #A1A1AA; padding: 0 4px">Space</div>
+<div style="border-radius: 22px; background: linear-gradient(180deg, rgba(255,255,255,0.085), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.11), 0 12px 26px rgba(0,0,0,0.45); padding: 6px; display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{ spaces }}" as="sp" hint-placeholder-count="2">
+<button onClick="{{ sp.pick }}" style="height: 54px; border: 0; border-radius: 16px; background: {{ sp.bg }}; color: #F4F4F5; display: flex; align-items: center; gap: 12px; padding: 0 10px; text-align: left">
+<span aria-hidden="true" style="width: 34px; height: 34px; flex: none; border-radius: 9px; background: {{ sp.tile }}; color: {{ sp.tileColor }}; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{ sp.mark }}</span>
+<span style="flex: 1; min-width: 0; font-size: 16px; font-weight: 600">{{ sp.label }}</span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; opacity: {{ sp.check }}"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+</button>
+</sc-for>
+<button onClick="{{ soon }}" style="height: 50px; border: 0; border-radius: 16px; background: none; color: #F4F4F5; display: flex; align-items: center; gap: 12px; padding: 0 10px; text-align: left; font-size: 16px; font-weight: 600"><span aria-hidden="true" style="width: 34px; height: 34px; flex: none; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Create company</button>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; font-weight: 600; color: #A1A1AA; padding: 0 4px">Colour mode</div>
+<div role="radiogroup" aria-label="Colour mode" style="border-radius: 22px; background: linear-gradient(180deg, rgba(255,255,255,0.085), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.11), 0 12px 26px rgba(0,0,0,0.45); padding: 4px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{ modes }}" as="md" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{ md.on }}" onClick="{{ md.pick }}" style="height: 44px; border: 0; border-radius: 18px; background: {{ md.bg }}; color: {{ md.color }}; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 7px"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{ md.d }}"/></svg>{{ md.label }}</button>
+</sc-for>
+</div>
 </div>
 <div style="border-radius: 22px; background: linear-gradient(180deg, rgba(255,255,255,0.085), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.11), 0 12px 26px rgba(0,0,0,0.45); padding: 2px 16px; display: flex; flex-direction: column">
 <sc-for list="{{ profileRows }}" as="row" hint-placeholder-count="3">
@@ -618,7 +638,7 @@ Search apps
 </button>
 </sc-for>
 </div>
-<button onClick="{{ soon }}" style="height: 54px; flex: none; border-radius: 22px; background: linear-gradient(180deg, rgba(255,255,255,0.085), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.11), 0 12px 26px rgba(0,0,0,0.45); color: #FF8A7A; font-size: 16px; font-weight: 600">Sign out</button>
+<button onClick="{{ soon }}" style="height: 54px; flex: none; border-radius: 22px; background: linear-gradient(180deg, rgba(255,255,255,0.085), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.11), 0 12px 26px rgba(0,0,0,0.45); color: #FF8A7A; font-size: 16px; font-weight: 600">Log out</button>
 </div>
 </sc-if>
 
@@ -684,17 +704,24 @@ function setH() {
 setH();
 window.addEventListener('resize', setH);
 function isField(el) { return el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA'); }
-var tbEl = null, tbY = 0;
+window.SK_DEPLOYED = true; window.SK_THEME = 'dark';
+var tbEl = null, tbY = 0, tbMode = 'top', TBT = 'transform .28s cubic-bezier(.2,.8,.2,1)';
+function tbSet(y, tr) { d.style.setProperty('--tb-y', y + 'px'); d.style.setProperty('--tb-tr', tr || 'none'); }
+function tbReset() { tbMode = 'top'; tbSet(0); d.classList.remove('tb-scrolled'); }
 document.addEventListener('scroll', function (e) {
   var el = e.target; if (!el || !el.classList || !el.classList.contains('ns') || !el.querySelector('[data-topbar]')) return;
-  var y = el.scrollTop; if (el !== tbEl) { tbEl = el; tbY = y; }
-  var dy = y - tbY; d.classList.toggle('tb-scrolled', y > 6);
-  if (y < 70) d.classList.remove('tb-hide'); else if (dy > 6) d.classList.add('tb-hide'); else if (dy < -3) d.classList.remove('tb-hide');
-  if (Math.abs(dy) > 3) tbY = y;
+  var y = el.scrollTop; if (el !== tbEl) { tbEl = el; tbY = y; tbReset(); }
+  var dy = y - tbY; tbY = y;
+  if (y <= 2) { tbReset(); return; }
+  if (dy <= -1) { if (tbMode !== 'pinned') { tbSet(0, tbMode === 'natural' ? 'none' : TBT); tbMode = 'pinned'; } d.classList.add('tb-scrolled'); }
+  else if (dy > 0) {
+    if (tbMode === 'pinned') { tbMode = 'away'; tbSet(-190, TBT); d.classList.remove('tb-scrolled'); }
+    else if (tbMode !== 'away') { if (y > 170) { tbMode = 'away'; tbSet(-190); } else { tbMode = 'natural'; tbSet(-y); } }
+  }
 }, true);
 document.addEventListener('click', function () { setTimeout(function () {
-  var any = false, l = document.querySelectorAll('.ns'); for (var i = 0; i < l.length; i++) if (l[i].scrollTop > 6 && l[i].querySelector('[data-topbar]') && l[i].offsetParent !== null) any = true;
-  if (!any) { d.classList.remove('tb-hide'); d.classList.remove('tb-scrolled'); }
+  var any = false, l = document.querySelectorAll('.ns'); for (var i = 0; i < l.length; i++) if (l[i].scrollTop > 2 && l[i].querySelector('[data-topbar]') && l[i].offsetParent !== null) any = true;
+  if (!any) tbReset();
 }, 60); }, true);
 document.addEventListener('focusin', function (e) { if (isField(e.target)) d.classList.add('typing'); });
 document.addEventListener('focusout', function () { setTimeout(function () { if (!isField(document.activeElement)) d.classList.remove('typing'); }, 60); });
@@ -876,6 +903,10 @@ const kind = (st.screen === 'inbox' && st.mailId && !st.compose) ? 'mail' : (st.
 if (!kind) return;
 this.setState({ leaving: kind }); clearTimeout(this._lt);
 this._lt = setTimeout(() => { if (this.state.leaving === kind) this.setState(kind === 'mail' ? { mailId: null, leaving: null } : { channel: null, leaving: null }); }, 270);
+}
+pickMode(m) {
+if (typeof window !== 'undefined' && window.SK_DEPLOYED) { const cur = window.SK_THEME || 'system'; if (cur === m) return; const file = /index\.html$/.test(location.pathname); const root = location.pathname.replace(/index\.html$/, '').replace(/(light|dark)\/$/, ''); location.href = root + (m === 'system' ? '' : m + '/') + (file ? 'index.html' : ''); return; }
+this.setState({ colorMode: m });
 }
 shutDrawer() { if (this.state.drawer !== true) return; this.setState({ drawer: 'closing' }); clearTimeout(this._dt); this._dt = setTimeout(() => { if (this.state.drawer === 'closing') this.setState({ drawer: false }); }, 270); }
 calSwipe(dir) {
@@ -1098,7 +1129,11 @@ const pool = apps.map((a) => ({ label: a.label, kind: 'App', d: a.d, open: a.ope
 .concat(taskData.map((t) => ({ label: t[1], kind: 'Task', d: I.tasks, open: () => this.go('tasks') })));
 const results = q ? pool.filter((r) => r.label.toLowerCase().indexOf(q) !== -1) : [];
 const suggest = pool.slice(0, 4);
-const profileRows = [['Settings', 'M4 7h10M18 7h2M4 17h2M10 17h10M14 7a2 2 0 104 0 2 2 0 00-4 0zM6 17a2 2 0 104 0 2 2 0 00-4 0z', ''], ['Workspace', I.box, 'Dubsof'], ['Help', 'M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 114 2c-.8.6-1.5 1-1.5 2M12 17h.01', '']].map((t, i) => ({ label: t[0], d: t[1], value: t[2], open: soon, line: i === 2 ? 'transparent' : 'rgba(255,255,255,0.08)' }));
+const profileRows = [['Settings', 'M4 7h10M18 7h2M4 17h2M10 17h10M14 7a2 2 0 104 0 2 2 0 00-4 0zM6 17a2 2 0 104 0 2 2 0 00-4 0z', ''], ['Help', 'M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 114 2c-.8.6-1.5 1-1.5 2M12 17h.01', '']].map((t, i) => ({ label: t[0], d: t[1], value: t[2], open: soon, line: i === 1 ? 'transparent' : 'rgba(255,255,255,0.08)' }));
+const spaceName = s.space || 'Dubsof';
+const spaces = [['Dubsof', 'D', accent, '#0E0E0F'], ['Personal space', 'PS', 'rgba(255,255,255,0.10)', '#F4F4F5']].map((t) => ({ label: t[0], mark: t[1], tile: t[2], tileColor: t[3], bg: spaceName === t[0] ? 'rgba(245,147,59,0.14)' : 'transparent', check: spaceName === t[0] ? 1 : 0, pick: () => this.setState({ space: t[0] }) }));
+const curMode = (typeof window !== 'undefined' && window.SK_THEME) || s.colorMode || 'system';
+const modes = [['system', 'System', 'M4 5h16v11H4zM9 20h6M12 16v4'], ['light', 'Light', 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'], ['dark', 'Dark', 'M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z']].map((t) => ({ label: t[1], d: t[2], on: curMode === t[0] ? 'true' : 'false', bg: curMode === t[0] ? 'rgba(255,255,255,0.16)' : 'transparent', color: curMode === t[0] ? '#F4F4F5' : '#A1A1AA', pick: () => this.pickMode(t[0]) }));
 const notifs = s.notifsRead ? [] : [['Reply to Sam about the Q1 budget', 'Inbox · 11:20', 'inbox', I.inbox], ['Approve 2 expense claims', 'Tasks · Due today', 'tasks', I.tasks], ['Prep notes for 14:00 product sync', 'Calendar · Today, 14:00', 'calendar', I.cal]].map((n) => ({ text: n[0], meta: n[1], d: n[3], open: n[2] === 'inbox' ? () => { this.blur(); this.setState({ screen: 'inbox', morph: null, tabNav: false, origin: '88% 6%', folder: 'inbox', mailFilter: 'all', mailQuery: '', compose: null, drawer: false, sheet: null, channel: null, mailId: 1, mail: this.state.mail.map((x) => x.id === 1 ? Object.assign({}, x, { unread: false, folder: x.folder === 'inbox' || x.folder === 'archive' ? 'inbox' : x.folder }) : x) }); } : n[2] === 'calendar' ? () => { this.go('calendar', '88% 6%'); this.setState({ calSel: [2026, 11, 9], calMove: 'tap' }); } : () => this.go(n[2], '88% 6%') }));
 const statuses = ['Available', 'In a meeting', 'Away'].map((l) => ({ label: l, border: s.status === l ? accent : 'rgba(255,255,255,0.12)', bg: s.status === l ? 'rgba(245,147,59,0.16)' : 'rgba(255,255,255,0.05)', pick: () => this.setState({ status: l }) }));
 const isPing = s.screen === 'ping';
@@ -1192,6 +1227,9 @@ showSuggest: !q,
 showResults: !!q,
 suggest: suggest,
 profileRows: profileRows,
+spaces: spaces,
+spaceName: spaceName,
+modes: modes,
 statusColor: { 'Available': '#4CC38A', 'In a meeting': '#F5B83B', 'Away': '#A1A1AA' }[s.status],
 notifLabel: s.notifsRead ? 'TODAY' : 'TODAY · 3 NEW',
 mailQuery: s.mailQuery,
