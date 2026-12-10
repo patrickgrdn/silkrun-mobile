@@ -746,6 +746,7 @@ document.addEventListener('scroll', function (e) {
   var y = el.scrollTop; if (el !== tbEl) { tbEl = el; tbY = y; tbReset(); }
   var dy = y - tbY; tbY = y;
   if (y <= 2) { tbReset(); return; }
+  if (y >= el.scrollHeight - el.clientHeight - 2) return;
   if (dy <= -1) { if (tbMode !== 'pinned') { tbSet(0, tbMode === 'natural' ? 'none' : TBT); tbMode = 'pinned'; } d.classList.add('tb-scrolled'); }
   else if (dy > 0) {
     if (tbMode === 'pinned') { tbMode = 'away'; tbSet(-190, TBT); d.classList.remove('tb-scrolled'); }
