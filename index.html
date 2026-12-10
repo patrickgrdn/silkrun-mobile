@@ -51,6 +51,10 @@ textarea::placeholder{color:#A1A1AA}
 @keyframes sk-drawerOut{from{transform:none}to{transform:translate3d(-100%,0,0)}}
 @keyframes sk-dim{from{opacity:1}to{opacity:0}}
 @keyframes sk-shrinkL{from{margin-left:0}to{margin-left:54px}}
+[data-topbar]{position:sticky;top:calc(12px + env(safe-area-inset-top, 0px));z-index:4;isolation:isolate;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+[data-topbar]::before{content:"";position:absolute;z-index:-1;left:-16px;right:-16px;top:-90px;bottom:-22px;background:#000000;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);opacity:0;transition:opacity .25s ease;pointer-events:none}
+html.tb-scrolled [data-topbar]::before{opacity:.94}
+html.tb-hide [data-topbar]{transform:translate3d(0,-190px,0)}
 @keyframes sk-tab{from{opacity:0}to{opacity:1}}
 @keyframes sk-xin{from{opacity:0;transform:rotate(-90deg) scale(.6)}to{opacity:1;transform:none}}
 @keyframes sk-menu{from{opacity:0;transform:translateY(-36px) scale(.86)}to{opacity:1;transform:none}}
@@ -83,7 +87,7 @@ textarea::placeholder{color:#A1A1AA}
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
 <div class="ns" data-in="{{ homeIn }}" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; display: flex; flex-direction: column; gap: 18px; overflow-y: auto; pointer-events: {{ homePe }}; animation: {{ homeAnim }}">
 
-<div style="display: flex; align-items: center; gap: 10px">
+<div data-topbar="1" style="display: flex; align-items: center; gap: 10px">
 <button aria-label="Account" onClick="{{ openProfile }}" style="position: relative; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; font-size: 13px; font-weight: 600"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; animation: {{ pgIn }}">PG</span><span aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; animation: {{ pgOut }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button>
 <button onClick="{{ openSearch }}" style="visibility: {{ homeTopVis }}; flex: 1; height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #C8C8CE; font-size: 15px; display: flex; align-items: center; gap: 8px; padding: 0 14px; text-align: left">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -284,7 +288,7 @@ Ask your agent
 
 <sc-if value="{{ isPingList }}" hint-placeholder-val="{{ false }}">
 <div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; transform-origin: {{ origin }}; animation: {{ anim }} both">
-<div class="pg-head" style="display: flex; align-items: center">
+<div class="pg-head" data-topbar="1" style="display: flex; align-items: center">
 <div class="pg-search" style="height: 48px; flex: 1; min-width: 0; box-sizing: border-box; border-radius: 24px; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #A1A1AA; display: flex; align-items: center; gap: 8px; padding: 0 16px">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex: none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 <input aria-label="Search chats" placeholder="Search chats" value="{{ pingQuery }}" onChange="{{ onPingQuery }}" style="flex: 1; min-width: 0; height: 44px; background: none; border: 0; color: #F4F4F5; font-size: 17px">
@@ -371,7 +375,7 @@ Ask your agent
 
 <sc-if value="{{ isInbox }}" hint-placeholder-val="{{ false }}">
 <div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; transform-origin: {{ origin }}; animation: {{ anim }} both">
-<div style="flex: none; display: flex; align-items: center; gap: 10px">
+<div data-topbar="1" style="flex: none; display: flex; align-items: center; gap: 10px">
 <div style="height: 44px; flex: 1; min-width: 0; box-sizing: border-box; border-radius: 22px; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #A1A1AA; display: flex; align-items: center; padding: 0 12px 0 4px">
 <button aria-label="Open folders" onClick="{{ openDrawer }}" style="width: 46px; height: 42px; flex: none; border: 0; background: none; padding: 0; color: #E4E4E7; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <input aria-label="Search in mail" placeholder="Search in mail" value="{{ mailQuery }}" onChange="{{ onMailQuery }}" style="flex: 1; min-width: 0; height: 40px; background: none; border: 0; color: #F4F4F5; font-size: 16px; padding: 0 4px">
@@ -441,7 +445,7 @@ Ask your agent
 
 <sc-if value="{{ isCalendar }}" hint-placeholder-val="{{ false }}">
 <div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; transform-origin: {{ origin }}; animation: {{ anim }} both">
-<div style="height: 44px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 4px">
+<div data-topbar="1" style="height: 44px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 4px">
 <div style="flex: 1; font-size: 22px; font-weight: 700; letter-spacing: -0.01em"><span>{{ calMonthName }}</span><span style="margin-left: 7px; color: #8A8A92; font-weight: 500">{{ calYear }}</span></div>
 <button onClick="{{ soon }}" style="height: 44px; padding: 0 10px; border: 0; background: none; color: {{accent}}; font-size: 15px; font-weight: 600">Create</button>
 <button aria-label="{{ calToggleLabel }}" aria-expanded="{{ calOpenAria }}" onClick="{{ toggleCal }}" style="width: 44px; height: 44px; flex: none; border: 0; background: none; padding: 0; color: {{accent}}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14" style="transform-origin: 12px 12px; transition: transform .3s cubic-bezier(.22,1,.36,1); transform: rotate({{ calRot }}) scaleY({{ calV }})"/><path d="M5 12h14"/></svg></button>
@@ -483,10 +487,12 @@ Ask your agent
 
 <sc-if value="{{ isApps }}" hint-placeholder-val="{{ false }}">
 <div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; transform-origin: {{ origin }}; animation: {{ anim }} both">
-<button onClick="{{ openSearch }}" style="height: 48px; flex: none; border-radius: 24px; border: 1px solid rgba(255,255,255,0.10); background: linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.05)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14); color: #D4D4D8; font-size: 16px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px">
+<div data-topbar="1" style="flex: none; display: flex">
+<button onClick="{{ openSearch }}" style="width: 100%; height: 48px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.10); background: linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.05)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14); color: #D4D4D8; font-size: 16px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 Search apps
 </button>
+</div>
 <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 6px">
 <sc-for list="{{ apps }}" as="app" hint-placeholder-count="12">
 <button onClick="{{ app.open }}" style="background: none; border: 0; padding: 0; min-width: 0; color: #E4E4E7; display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 12px; line-height: 15px; font-weight: 500; text-align: center; animation: none">
@@ -677,6 +683,18 @@ function setH() {
 setH();
 window.addEventListener('resize', setH);
 function isField(el) { return el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA'); }
+var tbEl = null, tbY = 0;
+document.addEventListener('scroll', function (e) {
+  var el = e.target; if (!el || !el.classList || !el.classList.contains('ns') || !el.querySelector('[data-topbar]')) return;
+  var y = el.scrollTop; if (el !== tbEl) { tbEl = el; tbY = y; }
+  var dy = y - tbY; d.classList.toggle('tb-scrolled', y > 6);
+  if (y < 70) d.classList.remove('tb-hide'); else if (dy > 6) d.classList.add('tb-hide'); else if (dy < -3) d.classList.remove('tb-hide');
+  if (Math.abs(dy) > 3) tbY = y;
+}, true);
+document.addEventListener('click', function () { setTimeout(function () {
+  var any = false, l = document.querySelectorAll('.ns'); for (var i = 0; i < l.length; i++) if (l[i].scrollTop > 6 && l[i].querySelector('[data-topbar]') && l[i].offsetParent !== null) any = true;
+  if (!any) { d.classList.remove('tb-hide'); d.classList.remove('tb-scrolled'); }
+}, 60); }, true);
 document.addEventListener('focusin', function (e) { if (isField(e.target)) d.classList.add('typing'); });
 document.addEventListener('focusout', function () { setTimeout(function () { if (!isField(document.activeElement)) d.classList.remove('typing'); }, 60); });
 window.addEventListener('orientationchange', function () { setTimeout(setH, 250); });
