@@ -291,12 +291,19 @@ Ask your agent
 <sc-if value="{{ isPingList }}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{ pingSideShow }}" hint-placeholder-val="{{ false }}">
 <div class="ns" data-swipe="pside" style="position: absolute; top: 0; bottom: 0; left: 0; width: 304px; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom)) 16px; overflow-y: auto; background: #EFEDE9; display: flex; flex-direction: column; gap: 4px; animation: sk-fade .3s ease both">
-<div style="flex: none; display: flex; align-items: center; gap: 12px; padding: 4px 2px 10px">
+<div style="flex: none; position: relative; z-index: 3; display: flex; align-items: center; gap: 12px; padding: 4px 2px 10px">
 <span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: {{accent}}; color: #0E0E0F; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h10v7H8l-4 3zM10 14v2h6l4 3V9h-3"/></svg></span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 18px; font-weight: 700">Ping</span><span style="font-size: 13px; color: #6B6B74">Dubsof</span></span>
-<button onClick="{{ soon }}" style="height: 44px; flex: none; border: 0; background: none; color: #18181B; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; padding: 0 6px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Create</button>
+<button aria-expanded="{{ sideCreateAria }}" onClick="{{ toggleSideCreate }}" style="height: 44px; flex: none; border: 0; background: none; color: #18181B; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; padding: 0 6px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Create</button>
+<sc-if value="{{ sideCreateOpen }}" hint-placeholder-val="{{ false }}">
+<button aria-label="Close create menu" onClick="{{ toggleSideCreate }}" style="position: fixed; inset: 0; z-index: 1; border: 0; padding: 0; background: none"></button>
+<div style="position: absolute; top: 48px; right: 0; z-index: 2; min-width: 208px; display: flex; flex-direction: column; padding: 4px 0; border-radius: 14px; border: 1px solid rgba(0,0,0,0.111); background: #FFFFFF; box-shadow: 0 16px 36px rgba(0,0,0,0.12); transform-origin: 90% 0; animation: sk-pop .22s cubic-bezier(.22,1,.36,1) both">
+<button onClick="{{ sideCreatePick }}" style="height: 48px; border: 0; background: none; color: #18181B; font-size: 16px; display: flex; align-items: center; gap: 12px; padding: 0 14px; text-align: left; white-space: nowrap"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5H5v14h14v-6M18.5 3.5l2 2L12 14l-3 1 1-3z"/></svg>Direct message</button>
+<button onClick="{{ sideCreatePick }}" style="height: 48px; border: 0; background: none; color: #18181B; font-size: 16px; display: flex; align-items: center; gap: 12px; padding: 0 14px; text-align: left; white-space: nowrap"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h10v7H8l-4 3zM10 14v2h6l4 3V9h-3"/></svg>Group</button>
+<button onClick="{{ sideCreatePick }}" style="height: 48px; border: 0; background: none; color: #18181B; font-size: 16px; display: flex; align-items: center; gap: 12px; padding: 0 14px; text-align: left; white-space: nowrap"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></svg>Channel</button>
 </div>
-<button onClick="{{ sideSearch }}" style="height: 44px; flex: none; border-radius: 22px; border: 0; background: rgba(255,255,255,0.94); color: #6B6B74; font-size: 16px; display: flex; align-items: center; gap: 10px; padding: 0 14px; margin-bottom: 8px; text-align: left"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search</button>
+</sc-if>
+</div>
 <sc-for list="{{ sideRows }}" as="sr" hint-placeholder-count="7">
 <button onClick="{{ sr.go }}" style="height: 46px; border: 0; border-radius: 12px; background: none; color: #18181B; display: flex; align-items: center; gap: 14px; padding: 0 10px; text-align: left; font-size: 17px; font-weight: 500; flex: none"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="{{ sr.d }}"/></svg>{{ sr.label }}</button>
 </sc-for>
@@ -320,14 +327,12 @@ Ask your agent
 <button class="pg-btnL" aria-label="Open sidebar" onClick="{{ openPingSide }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(0,0,0,0.111); background: rgba(255,255,255,0.94); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 6px 16px rgba(0,0,0,0.07); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #18181B; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14M5 16h9"/></svg></button>
 <div class="pg-search" style="height: 48px; flex: 1; min-width: 0; box-sizing: border-box; border-radius: 24px; border: 1px solid rgba(0,0,0,0.111); background: rgba(255,255,255,0.94); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 6px 16px rgba(0,0,0,0.07); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #6B6B74; display: flex; align-items: center; gap: 8px; padding: 0 16px">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex: none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-<input aria-label="Search chats" placeholder="Search chats" value="{{ pingQuery }}" onChange="{{ onPingQuery }}" style="flex: 1; min-width: 0; height: 44px; background: none; border: 0; color: #18181B; font-size: 17px">
+<input aria-label="Search chats" placeholder="{{ pingPh }}" value="{{ pingQuery }}" onChange="{{ onPingQuery }}" style="flex: 1; min-width: 0; height: 44px; background: none; border: 0; color: #18181B; font-size: 17px">
+<sc-if value="{{ pingFiltered }}" hint-placeholder-val="{{ false }}">
+<button aria-label="Show all chats" onClick="{{ pingClearF }}" style="width: 32px; height: 32px; flex: none; margin-right: -8px; border-radius: 50%; border: 0; padding: 0; background: rgba(255,255,255,0.94); color: #18181B; display: flex; align-items: center; justify-content: center; animation: sk-fade .2s ease both"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</sc-if>
 </div>
 <button class="pg-btn" aria-label="New message" onClick="{{ soon }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 0; background: {{accent}}; color: #0E0E0F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
-</div>
-<div class="ns" style="display: flex; gap: 8px; overflow-x: auto; flex: none">
-<sc-for list="{{ pingChips }}" as="c" hint-placeholder-count="5">
-<button onClick="{{ c.pick }}" style="height: 40px; flex: none; padding: 0 16px; border-radius: 20px; border: 1px solid {{ c.border }}; background: {{ c.bg }}; color: #18181B; font-size: 13px; font-weight: 600; white-space: nowrap">{{ c.label }}</button>
-</sc-for>
 </div>
 <div style="display: flex; flex-direction: column">
 <sc-for list="{{ convs }}" as="cv" hint-placeholder-count="6">
@@ -1206,7 +1211,14 @@ pingSideOn: sideOn,
 pingShift: sideOn ? '304px' : '0px',
 pingRadius: sideOn ? '36px' : '0px',
 pingShadow: sideOn ? '-18px 0 50px rgba(0,0,0,0.55)' : 'none',
-openPingSide: () => { this.blur(); clearTimeout(this._pt); this.setState({ pingSide: true }); },
+openPingSide: () => { this.blur(); clearTimeout(this._pt); this.setState({ pingSide: true, sideCreate: false }); },
+sideCreateOpen: !!s.sideCreate,
+sideCreateAria: s.sideCreate ? 'true' : 'false',
+toggleSideCreate: () => this.setState({ sideCreate: !this.state.sideCreate }),
+sideCreatePick: () => { this.setState({ sideCreate: false }); soon(); },
+pingPh: ({ all: 'Search chats', unread: 'Search unreads', dms: 'Search DMs', channels: 'Search channels', threads: 'Search threads' })[pf] || 'Search chats',
+pingFiltered: pf !== 'all',
+pingClearF: () => this.setState({ pingFilter: 'all' }),
 closePingSide: () => this.shutPingSide(),
 sideSearch: () => this.setState({ pingSide: false, pingFilter: 'all' }),
 sideProfile: () => this.setState({ pingSide: false, sheet: 'profile', closed: null, profFrom: 'home' }),
