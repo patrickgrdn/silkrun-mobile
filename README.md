@@ -6,13 +6,12 @@ This is a design prototype: the people, messages, emails and events in it are sa
 
 ## Live versions
 
-| Version | Link |
+| Mode | Link |
 | --- | --- |
-| Main (black with orange glow) | https://silkrun-mobile.vercel.app/ |
+| Dark (default) | https://silkrun-mobile.vercel.app/ |
 | Light | https://silkrun-mobile.vercel.app/light/ |
-| Black | https://silkrun-mobile.vercel.app/dark/ |
 
-Colour mode in the profile view switches between these three.
+Colour mode in the profile view switches between the two.
 
 ## What is in it
 
@@ -27,9 +26,7 @@ Colour mode in the profile view switches between these three.
 
 | Path | Contents |
 | --- | --- |
-| `index.html` | Main version (single self-contained file) |
-| `light/` | Light version |
-| `dark/` | Black version |
-| `v2/`, `v3/`, `lab/` | Earlier explorations, kept for reference |
+| `index.html` | Dark mode (single self-contained file) |
+| `light/` | Light mode |
 
-Each version is one self-contained `index.html` with its web app manifest and icons. There is no build step in this repository; the files are generated from the design source and deployed by Vercel on every commit to `main`.
+Each mode is one self-contained `index.html` with its web app manifest and icons. There is no build step in this repository; the files are generated from the design source and deployed by Vercel on every commit to `main`.
