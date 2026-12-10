@@ -549,7 +549,8 @@ Search apps
 </sc-if>
 
 <sc-if value="{{ isSearch }}" hint-placeholder-val="{{ false }}">
-<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; background: radial-gradient(120% 50% at 50% 16%, #1C1C1E 0%, #080808 55%, #000000 100%); animation: {{ searchAnim }}">
+<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; isolation: isolate; animation: {{ searchAnim }}">
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; background: radial-gradient(120% 50% at 50% 16%, #1C1C1E 0%, #080808 55%, #000000 100%); animation: {{ searchBgAnim }}"></div>
 <div style="display: flex; align-items: center; gap: 10px">
 <div style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; border-radius: 22px; border: 1px solid rgba(255,255,255,0.12); background: #2A2A2D; box-shadow: inset 0 1px 0 rgba(255,255,255,0.10); color: #F4F4F5; display: flex; align-items: center; gap: 10px; overflow: hidden; white-space: nowrap; padding: 0 16px; animation: {{ searchBarAnim }}">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex: none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -558,7 +559,7 @@ Search apps
 <button aria-label="Close" onClick="{{ closeSheet }}" style="position: relative; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12); background: #2A2A2D; color: #F4F4F5; display: flex; align-items: center; justify-content: center"><span aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; animation: {{ sBellAnim }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 21h4"/></svg></span><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; animation: {{ sXAnim }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button>
 </div>
 <sc-if value="{{ showSuggest }}" hint-placeholder-val="{{ true }}">
-<div style="border-radius: 28px; background: linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.05)); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); animation: sk-open .4s cubic-bezier(.2,.8,.2,1) .1s both; padding: 18px 10px 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<div style="border-radius: 28px; background: linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.05)); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); animation: {{ searchBodyAnim }}; padding: 18px 10px 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
 <sc-for list="{{ suggest }}" as="q" hint-placeholder-count="4">
 <button onClick="{{ q.open }}" style="background: none; border: 0; padding: 0; min-width: 0; color: #F4F4F5; display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 13px; font-weight: 500">
 <span style="width: 64px; height: 64px; border-radius: 20px; background: linear-gradient(155deg, #4A4A51 0%, #2C2C31 60%, #232327 100%); border: 1px solid rgba(255,255,255,0.10); box-shadow: inset 0 1px 0 rgba(255,255,255,0.2); color: #F4F4F5; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ q.d }}"/></svg></span>
@@ -568,7 +569,7 @@ Search apps
 </div>
 </sc-if>
 <sc-if value="{{ showResults }}" hint-placeholder-val="{{ false }}">
-<div style="border-radius: 28px; background: linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.05)); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); animation: sk-open .4s cubic-bezier(.2,.8,.2,1) .1s both; padding: 6px 16px; display: flex; flex-direction: column">
+<div style="border-radius: 28px; background: linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.05)); border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); animation: {{ searchBodyAnim }}; padding: 6px 16px; display: flex; flex-direction: column">
 <sc-for list="{{ results }}" as="r" hint-placeholder-count="3">
 <button onClick="{{ r.open }}" style="min-height: 52px; border: 0; border-bottom: 1px solid rgba(255,255,255,0.07); background: none; color: #F4F4F5; font-size: 15px; display: flex; align-items: center; gap: 12px; padding: 6px 0; text-align: left">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="{{ r.d }}"/></svg>
@@ -1128,11 +1129,13 @@ openSearch: () => this.setState({ sheet: 'search', query: '', closed: null, sear
 openProfile: () => { this.blur(); this.setState({ sheet: 'profile', closed: null, profFrom: this.state.screen }); },
 profSide: s.profFrom === 'inbox' ? 'flex-end' : 'flex-start',
 openNotifs: () => { this.blur(); this.setState({ sheet: 'notifs', closed: null }); },
-closeSheet: () => { this.blur(); if (this.state.sheet === 'search' && !this.state.searchClosing) { this.setState({ searchClosing: true }); clearTimeout(this._st); this._st = setTimeout(() => { if (this.state.searchClosing) this.setState({ sheet: null, closed: 'search', searchClosing: false, query: '' }); }, 270); return; } this.setState({ closed: this.state.sheet, sheet: null, searchClosing: false }); },
-searchAnim: s.searchClosing ? 'sk-dim .27s ease both' : 'sk-fade .24s ease both',
-searchBarAnim: s.searchClosing ? 'sk-shrinkL .27s cubic-bezier(.4,0,.2,1) both' : 'sk-growL .45s cubic-bezier(.2,.8,.2,1) both',
-sXAnim: s.searchClosing ? 'sk-icoOut .26s ease both' : 'sk-icoIn .42s cubic-bezier(.2,.8,.2,1) both',
-sBellAnim: s.searchClosing ? 'sk-icoIn .26s ease both' : 'sk-icoOut .42s cubic-bezier(.2,.8,.2,1) both',
+closeSheet: () => { this.blur(); if (this.state.sheet === 'search' && !this.state.searchClosing) { this.setState({ searchClosing: true }); clearTimeout(this._st); this._st = setTimeout(() => { if (this.state.searchClosing) this.setState({ sheet: null, closed: 'search', searchClosing: false, query: '' }); }, 440); return; } this.setState({ closed: this.state.sheet, sheet: null, searchClosing: false }); },
+searchAnim: s.searchClosing ? 'none' : 'sk-fade .24s ease both',
+searchBgAnim: s.searchClosing ? 'sk-dim .42s ease both' : 'none',
+searchBodyAnim: s.searchClosing ? 'sk-dim .2s ease both' : 'sk-open .4s cubic-bezier(.2,.8,.2,1) .1s both',
+searchBarAnim: s.searchClosing ? 'sk-shrinkL .42s cubic-bezier(.2,.8,.2,1) both' : 'sk-growL .45s cubic-bezier(.2,.8,.2,1) both',
+sXAnim: s.searchClosing ? 'sk-icoOut .42s cubic-bezier(.2,.8,.2,1) both' : 'sk-icoIn .42s cubic-bezier(.2,.8,.2,1) both',
+sBellAnim: s.searchClosing ? 'sk-icoIn .42s cubic-bezier(.2,.8,.2,1) both' : 'sk-icoOut .42s cubic-bezier(.2,.8,.2,1) both',
 pgIn: s.closed === 'profile' ? 'sk-icoIn .42s cubic-bezier(.2,.8,.2,1) both' : 'none',
 pgOut: s.closed === 'profile' ? 'sk-icoOut .42s cubic-bezier(.2,.8,.2,1) both' : 'none',
 bellIn: (s.closed === 'notifs') ? 'sk-icoIn .42s cubic-bezier(.2,.8,.2,1) both' : 'none',
