@@ -19,6 +19,7 @@
 html,body{margin:0;height:100vh;background:#000000;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 body{position:fixed;inset:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #root{position:fixed;top:0;left:0;right:0;height:100vh;height:calc(var(--app-h,100dvh) - var(--sab,max(0px,calc(env(safe-area-inset-bottom) - 28px))));max-width:430px;margin:0 auto}
+@media (min-width:700px){#root{max-width:none}}
 button{-webkit-appearance:none;appearance:none;touch-action:manipulation}
 input,textarea{-webkit-user-select:text;user-select:text;border-radius:0}
 html.kb nav,html.typing nav{display:none!important}
@@ -38,6 +39,34 @@ textarea::placeholder{color:#A1A1AA}
 .pg-btn{margin-left:10px;transition:width .34s cubic-bezier(.22,1,.36,1),margin .34s cubic-bezier(.22,1,.36,1),opacity .2s ease,transform .34s cubic-bezier(.22,1,.36,1);overflow:hidden}
 .pg-search{transition:height .34s cubic-bezier(.22,1,.36,1),border-color .25s ease,border-radius .34s ease}
 html.typing nav[data-sk-nav]{display:none!important}
+.hm-cols,.hm-g{display:contents}
+[data-layout="tablet"] .hm,[data-layout="desktop"] .hm{padding-left:28px!important;padding-right:28px!important}
+[data-layout="desktop"] .hm{padding-left:44px!important;padding-right:44px!important}
+[data-layout="tablet"] .hm-cols,[data-layout="desktop"] .hm-cols{display:grid;gap:20px;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-layout="desktop"] .hm-cols{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr)}
+[data-layout="tablet"] .hm-g,[data-layout="desktop"] .hm-g{display:flex;flex-direction:column;gap:18px;min-width:0}
+[data-layout="tablet"] .hm-g1{grid-column:1;grid-row:1}
+[data-layout="tablet"] .hm-g2{grid-column:2;grid-row:1 / span 2}
+[data-layout="tablet"] .hm-g3{grid-column:1;grid-row:2}
+[data-layout="tablet"] [data-pg="side"],[data-layout="desktop"] [data-pg="side"]{width:320px!important;animation:none!important;border-right:1px solid rgba(255,255,255,0.08);padding-bottom:110px!important}
+[data-layout="tablet"] [data-pg="list"],[data-layout="desktop"] [data-pg="list"]{transform:none!important;border-radius:0!important;box-shadow:none!important;background:none!important}
+[data-layout="tablet"] [data-pg="chat"],[data-layout="desktop"] [data-pg="chat"]{animation:none!important;background:none!important;padding-bottom:92px}
+[data-layout="tablet"][data-side="1"] [data-pg="list"],[data-layout="desktop"][data-side="1"] [data-pg="list"],[data-layout="tablet"][data-side="1"] [data-pg="chat"],[data-layout="desktop"][data-side="1"] [data-pg="chat"]{left:320px!important}
+[data-layout="tablet"] [data-pg="dim"],[data-layout="desktop"] [data-pg="dim"],[data-layout="tablet"] [data-pg="back"],[data-layout="desktop"] [data-pg="back"]{display:none!important}
+[data-layout="tablet"] [data-pg="sideclose"],[data-layout="desktop"] [data-pg="sideclose"]{display:flex!important}
+[data-layout="tablet"][data-side="0"] [data-pg="sideopen"],[data-layout="desktop"][data-side="0"] [data-pg="sideopen"]{display:flex!important}
+[data-layout="tablet"][data-side="1"] .pg-btnL,[data-layout="desktop"][data-side="1"] .pg-btnL{display:none!important}
+[data-layout="tablet"] [data-mb="side"],[data-layout="desktop"] [data-mb="side"]{width:300px!important;animation:none!important;box-shadow:none!important;padding-bottom:110px!important}
+[data-layout="tablet"] [data-mb="dim"],[data-layout="desktop"] [data-mb="dim"]{display:none!important}
+[data-layout="tablet"][data-mside="1"] [data-mb="list"],[data-layout="desktop"][data-mside="1"] [data-mb="list"],[data-layout="tablet"][data-mside="1"] [data-mb="mail"],[data-layout="desktop"][data-mside="1"] [data-mb="mail"]{left:300px!important}
+[data-layout="tablet"] [data-mb="mail"],[data-layout="desktop"] [data-mb="mail"]{animation:none!important;padding-left:max(28px,calc(50% - 440px))!important;padding-right:max(28px,calc(50% - 440px))!important}
+[data-layout="tablet"] [data-mb="list"] [data-sel="1"],[data-layout="desktop"] [data-mb="list"] [data-sel="1"]{background:rgba(255,255,255,0.07)!important;border-radius:16px}
+[data-ssel="1"]{background:rgba(255,255,255,0.10)!important}
+[data-layout="tablet"] [data-cap],[data-layout="desktop"] [data-cap]{padding-left:max(24px,calc(50% - 420px))!important;padding-right:max(24px,calc(50% - 420px))!important}
+[data-layout="tablet"] [data-ag],[data-layout="desktop"] [data-ag]{padding-left:max(0px,calc(50% - 420px));padding-right:max(0px,calc(50% - 420px));box-sizing:border-box}
+[data-layout="tablet"] .ap-grid,[data-layout="desktop"] .ap-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+[data-layout="tablet"] nav[data-sk-nav]{left:50%!important;right:auto!important;width:600px;margin-left:-300px;grid-template-columns:repeat(7,minmax(0,1fr))!important}
+[data-layout="desktop"] nav[data-sk-nav]{left:50%!important;right:auto!important;width:768px;margin-left:-384px;grid-template-columns:repeat(9,minmax(0,1fr))!important}
 .pg-head{height:48px;flex:none}
 .pg-x{width:0!important;margin-right:0!important;opacity:0;visibility:hidden;transform:scale(.6);transition:opacity .2s ease,transform .25s cubic-bezier(.22,1,.36,1),width .25s ease,margin .25s ease,visibility 0s .3s}
 .pg-head:has(input:focus) .pg-x,.pg-x[data-on="1"]{width:32px!important;margin-right:-8px!important;opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .25s cubic-bezier(.22,1,.36,1),width .25s ease,margin .25s ease}
@@ -107,6 +136,34 @@ textarea::placeholder{color:#6E6E73}
 .pg-btn{margin-left:10px;transition:width .34s cubic-bezier(.22,1,.36,1),margin .34s cubic-bezier(.22,1,.36,1),opacity .2s ease,transform .34s cubic-bezier(.22,1,.36,1);overflow:hidden}
 .pg-search{transition:height .34s cubic-bezier(.22,1,.36,1),border-color .25s ease,border-radius .34s ease}
 html.typing nav[data-sk-nav]{display:none!important}
+.hm-cols,.hm-g{display:contents}
+[data-layout="tablet"] .hm,[data-layout="desktop"] .hm{padding-left:28px!important;padding-right:28px!important}
+[data-layout="desktop"] .hm{padding-left:44px!important;padding-right:44px!important}
+[data-layout="tablet"] .hm-cols,[data-layout="desktop"] .hm-cols{display:grid;gap:20px;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-layout="desktop"] .hm-cols{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr)}
+[data-layout="tablet"] .hm-g,[data-layout="desktop"] .hm-g{display:flex;flex-direction:column;gap:18px;min-width:0}
+[data-layout="tablet"] .hm-g1{grid-column:1;grid-row:1}
+[data-layout="tablet"] .hm-g2{grid-column:2;grid-row:1 / span 2}
+[data-layout="tablet"] .hm-g3{grid-column:1;grid-row:2}
+[data-layout="tablet"] [data-pg="side"],[data-layout="desktop"] [data-pg="side"]{width:320px!important;animation:none!important;border-right:1px solid rgba(255,255,255,0.08);padding-bottom:110px!important}
+[data-layout="tablet"] [data-pg="list"],[data-layout="desktop"] [data-pg="list"]{transform:none!important;border-radius:0!important;box-shadow:none!important;background:none!important}
+[data-layout="tablet"] [data-pg="chat"],[data-layout="desktop"] [data-pg="chat"]{animation:none!important;background:none!important;padding-bottom:92px}
+[data-layout="tablet"][data-side="1"] [data-pg="list"],[data-layout="desktop"][data-side="1"] [data-pg="list"],[data-layout="tablet"][data-side="1"] [data-pg="chat"],[data-layout="desktop"][data-side="1"] [data-pg="chat"]{left:320px!important}
+[data-layout="tablet"] [data-pg="dim"],[data-layout="desktop"] [data-pg="dim"],[data-layout="tablet"] [data-pg="back"],[data-layout="desktop"] [data-pg="back"]{display:none!important}
+[data-layout="tablet"] [data-pg="sideclose"],[data-layout="desktop"] [data-pg="sideclose"]{display:flex!important}
+[data-layout="tablet"][data-side="0"] [data-pg="sideopen"],[data-layout="desktop"][data-side="0"] [data-pg="sideopen"]{display:flex!important}
+[data-layout="tablet"][data-side="1"] .pg-btnL,[data-layout="desktop"][data-side="1"] .pg-btnL{display:none!important}
+[data-layout="tablet"] [data-mb="side"],[data-layout="desktop"] [data-mb="side"]{width:300px!important;animation:none!important;box-shadow:none!important;padding-bottom:110px!important}
+[data-layout="tablet"] [data-mb="dim"],[data-layout="desktop"] [data-mb="dim"]{display:none!important}
+[data-layout="tablet"][data-mside="1"] [data-mb="list"],[data-layout="desktop"][data-mside="1"] [data-mb="list"],[data-layout="tablet"][data-mside="1"] [data-mb="mail"],[data-layout="desktop"][data-mside="1"] [data-mb="mail"]{left:300px!important}
+[data-layout="tablet"] [data-mb="mail"],[data-layout="desktop"] [data-mb="mail"]{animation:none!important;padding-left:max(28px,calc(50% - 440px))!important;padding-right:max(28px,calc(50% - 440px))!important}
+[data-layout="tablet"] [data-mb="list"] [data-sel="1"],[data-layout="desktop"] [data-mb="list"] [data-sel="1"]{background:rgba(255,255,255,0.07)!important;border-radius:16px}
+[data-ssel="1"]{background:rgba(255,255,255,0.10)!important}
+[data-layout="tablet"] [data-cap],[data-layout="desktop"] [data-cap]{padding-left:max(24px,calc(50% - 420px))!important;padding-right:max(24px,calc(50% - 420px))!important}
+[data-layout="tablet"] [data-ag],[data-layout="desktop"] [data-ag]{padding-left:max(0px,calc(50% - 420px));padding-right:max(0px,calc(50% - 420px));box-sizing:border-box}
+[data-layout="tablet"] .ap-grid,[data-layout="desktop"] .ap-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+[data-layout="tablet"] nav[data-sk-nav]{left:50%!important;right:auto!important;width:600px;margin-left:-300px;grid-template-columns:repeat(7,minmax(0,1fr))!important}
+[data-layout="desktop"] nav[data-sk-nav]{left:50%!important;right:auto!important;width:768px;margin-left:-384px;grid-template-columns:repeat(9,minmax(0,1fr))!important}
 .pg-head{height:48px;flex:none}
 .pg-x{width:0!important;margin-right:0!important;opacity:0;visibility:hidden;transform:scale(.6);transition:opacity .2s ease,transform .25s cubic-bezier(.22,1,.36,1),width .25s ease,margin .25s ease,visibility 0s .3s}
 .pg-head:has(input:focus) .pg-x,.pg-x[data-on="1"]{width:32px!important;margin-right:-8px!important;opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .25s cubic-bezier(.22,1,.36,1),width .25s ease,margin .25s ease}
@@ -166,10 +223,10 @@ html.tb-scrolled [data-topbar]::before{opacity:.94}
 <body>
 <div id="root"></div>
 <template id="tpl">
-<div data-sk-root="1" style="position: absolute; inset: 0; background: radial-gradient(90% 46% at 96% 0%, rgba(245,147,59,0.26) 0%, rgba(245,147,59,0.07) 40%, rgba(0,0,0,0) 68%), #000000; color: #F4F4F5; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+<div data-sk-root="1" data-layout="{{ layout }}" data-side="{{ sideAttr }}" data-mside="{{ msideAttr }}" style="position: absolute; inset: 0; background: radial-gradient(90% 46% at 96% 0%, rgba(245,147,59,0.26) 0%, rgba(245,147,59,0.07) 40%, rgba(0,0,0,0) 68%), #000000; color: #F4F4F5; font-family: Inter, system-ui, sans-serif; overflow: hidden">
 
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
-<div class="ns" data-in="{{ homeIn }}" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; display: flex; flex-direction: column; gap: 18px; overflow-y: auto; pointer-events: {{ homePe }}; animation: {{ homeAnim }}">
+<div class="ns hm" data-in="{{ homeIn }}" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; display: flex; flex-direction: column; gap: 18px; overflow-y: auto; pointer-events: {{ homePe }}; animation: {{ homeAnim }}">
 
 <div data-topbar="1" style="display: flex; align-items: center; gap: 10px">
 <button data-tb-side="1" aria-label="Account" onClick="{{ openProfile }}" style="position: relative; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; font-size: 13px; font-weight: 600"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; animation: {{ pgIn }}">PG</span><span aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; animation: {{ pgOut }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button>
@@ -185,6 +242,8 @@ Search
 </button>
 </div>
 
+<div class="hm-cols">
+<div class="hm-g hm-g1">
 <div style="position: relative; flex: none; border-radius: 24px; padding: 1.5px; overflow: hidden; background: color-mix(in srgb, {{accent}} 30%, #0A0A0A); box-shadow: 0 0 34px rgba(245,147,59,0.16), 0 22px 44px rgba(0,0,0,0.6); transform: translateZ(0)">
 <div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 150vmax; height: 150vmax; margin: -75vmax 0 0 -75vmax; background: conic-gradient(from 0deg, transparent 0%, {{accent}} 9%, transparent 26%, transparent 100%); animation: sk-turn 9s linear infinite; will-change: transform"></div>
 <div style="position: relative; border-radius: 22.5px; background: linear-gradient(170deg, #2B2019 0%, #12100F 42%, #050505 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14); padding: 24px 20px; display: flex; flex-direction: column; gap: 18px">
@@ -252,6 +311,8 @@ Ask your agent
 </div>
 </div>
 
+</div>
+<div class="hm-g hm-g2">
 <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 6px">
 <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px">
 <h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #A1A1AA; text-transform: uppercase">Up next</h2>
@@ -290,6 +351,8 @@ Ask your agent
 </div>
 </div>
 
+</div>
+<div class="hm-g hm-g3">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px">
 <h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #A1A1AA; text-transform: uppercase">Latest mail</h2>
@@ -324,10 +387,12 @@ Ask your agent
 </div>
 </div>
 </div>
+</div>
+</div>
 </sc-if>
 
 <sc-if value="{{ isAgent }}" hint-placeholder-val="{{ false }}">
-<div data-via="{{ agentVia }}" style="position: absolute; inset: 0; display: flex; flex-direction: column; isolation: isolate; transform-origin: {{ origin }}; animation: {{ agentAnim }} both">
+<div data-ag="1" data-via="{{ agentVia }}" style="position: absolute; inset: 0; display: flex; flex-direction: column; isolation: isolate; transform-origin: {{ origin }}; animation: {{ agentAnim }} both">
 <div data-panel="1" aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: -1; display: {{ panelShow }}; box-sizing: border-box; overflow: hidden; border: 1.5px solid rgba(245,147,59,0); background: linear-gradient(170deg, #2B2019 0%, #12100F 42%, #050505 100%); box-shadow: 0 0 40px rgba(245,147,59,0.14); animation: {{ panelAnim }}"><div style="position: absolute; inset: 0; background: radial-gradient(90% 46% at 96% 0%, rgba(245,147,59,0.26) 0%, rgba(245,147,59,0.07) 40%, rgba(0,0,0,0) 68%), #000000; animation: sk-pagein .62s ease both"></div></div>
 <div style="padding: calc(16px + env(safe-area-inset-top)) 16px 10px; display: flex; align-items: center; gap: 10px">
 <button aria-label="Back to home" onClick="{{ goHome }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; display: flex; align-items: center; justify-content: center">
@@ -370,10 +435,11 @@ Ask your agent
 </div>
 </sc-if>
 
-<sc-if value="{{ isPingList }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ isPingArea }}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{ pingSideShow }}" hint-placeholder-val="{{ false }}">
-<div class="ns" data-swipe="pside" style="position: absolute; top: 0; bottom: 0; left: 0; width: 304px; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom)) 16px; overflow-y: auto; background: #000000; display: flex; flex-direction: column; gap: 4px; animation: sk-fade .3s ease both">
+<div class="ns" data-pg="side" data-swipe="pside" style="position: absolute; top: 0; bottom: 0; left: 0; width: 304px; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom)) 16px; overflow-y: auto; background: #000000; display: flex; flex-direction: column; gap: 4px; animation: sk-fade .3s ease both">
 <div style="flex: none; position: relative; z-index: 3; display: flex; align-items: center; gap: 12px; padding: 4px 2px 10px">
+<button data-pg="sideclose" aria-label="Close sidebar" onClick="{{ openPingSide }}" style="display: none; width: 40px; height: 40px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); color: #F4F4F5; padding: 0; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
 <span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: {{accent}}; color: #0E0E0F; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h10v7H8l-4 3zM10 14v2h6l4 3V9h-3"/></svg></span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 18px; font-weight: 700">Ping</span><span style="font-size: 13px; color: #A1A1AA">Dubsof</span></span>
 <button aria-expanded="{{ sideCreateAria }}" onClick="{{ toggleSideCreate }}" style="height: 44px; flex: none; border: 0; background: none; color: #F4F4F5; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; padding: 0 6px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Create</button>
@@ -394,7 +460,7 @@ Ask your agent
 <div style="flex: none; display: flex; flex-direction: column; gap: 2px; margin-top: 14px">
 <div style="height: 36px; display: flex; align-items: center; gap: 14px; padding: 0 10px; color: #A1A1AA; font-size: 15px; font-weight: 600"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="{{ sg.d }}"/></svg><span style="flex: 1">{{ sg.title }}</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="opacity: {{ sg.plus }}"><path d="M12 5v14M5 12h14"/></svg></div>
 <sc-for list="{{ sg.items }}" as="si" hint-placeholder-count="2">
-<button class="sd-row" onClick="{{ si.open }}" style="height: 44px; border: 0; border-radius: 12px; background: none; color: {{ si.color }}; font-weight: {{ si.weight }}; display: flex; align-items: center; gap: 12px; padding: 0 10px 0 30px; text-align: left; font-size: 16px"><span aria-hidden="true" style="width: 24px; height: 24px; flex: none; border-radius: {{ si.r }}; background: {{ si.bg }}; color: {{ si.fg }}; font-size: {{ si.fs }}; font-weight: 600; display: flex; align-items: center; justify-content: center">{{ si.mark }}</span><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ si.label }}</span></button>
+<button class="sd-row" data-ssel="{{ si.sel }}" onClick="{{ si.open }}" style="height: 44px; border: 0; border-radius: 12px; background: none; color: {{ si.color }}; font-weight: {{ si.weight }}; display: flex; align-items: center; gap: 12px; padding: 0 10px 0 30px; text-align: left; font-size: 16px"><span aria-hidden="true" style="width: 24px; height: 24px; flex: none; border-radius: {{ si.r }}; background: {{ si.bg }}; color: {{ si.fg }}; font-size: {{ si.fs }}; font-weight: 600; display: flex; align-items: center; justify-content: center">{{ si.mark }}</span><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ si.label }}</span></button>
 </sc-for>
 </div>
 </sc-for>
@@ -404,7 +470,8 @@ Ask your agent
 </button>
 </div>
 </sc-if>
-<div data-swipe="pingopen" style="position: absolute; inset: 0; overflow: hidden; background: radial-gradient(90% 46% at 96% 0%, rgba(245,147,59,0.26) 0%, rgba(245,147,59,0.07) 40%, rgba(0,0,0,0) 68%), #000000; transform: translate3d({{ pingShift }}, 0, 0); border-radius: {{ pingRadius }}; box-shadow: {{ pingShadow }}; transition: transform .42s cubic-bezier(.2,.8,.2,1), border-radius .42s cubic-bezier(.2,.8,.2,1)">
+<sc-if value="{{ isPingList }}" hint-placeholder-val="{{ false }}">
+<div data-pg="list" data-swipe="pingopen" style="position: absolute; inset: 0; overflow: hidden; background: radial-gradient(90% 46% at 96% 0%, rgba(245,147,59,0.26) 0%, rgba(245,147,59,0.07) 40%, rgba(0,0,0,0) 68%), #000000; transform: translate3d({{ pingShift }}, 0, 0); border-radius: {{ pingRadius }}; box-shadow: {{ pingShadow }}; transition: transform .42s cubic-bezier(.2,.8,.2,1), border-radius .42s cubic-bezier(.2,.8,.2,1)">
 <div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; transform-origin: {{ origin }}; animation: {{ anim }} both">
 <div class="pg-head" data-topbar="1" style="display: flex; align-items: center">
 <button class="pg-btnL" data-tb-side="1" aria-label="Open sidebar" onClick="{{ openPingSide }}" style="position: relative; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14M5 16h9"/></svg></button>
@@ -417,7 +484,7 @@ Ask your agent
 </div>
 <div style="display: flex; flex-direction: column">
 <sc-for list="{{ convs }}" as="cv" hint-placeholder-count="6">
-<button onClick="{{ cv.open }}" style="min-height: 72px; border: 0; border-bottom: 1px solid rgba(255,255,255,0.08); background: none; color: #F4F4F5; display: flex; align-items: center; gap: 12px; padding: 10px 0; text-align: left">
+<button data-sel="{{ cv.sel }}" onClick="{{ cv.open }}" style="min-height: 72px; border: 0; border-bottom: 1px solid rgba(255,255,255,0.08); background: none; color: #F4F4F5; display: flex; align-items: center; gap: 12px; padding: 10px 0; text-align: left">
 <span aria-hidden="true" style="width: 48px; height: 48px; flex: none; border-radius: 50%; background: {{ cv.avatar }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600">{{ cv.initial }}</span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <span style="display: flex; align-items: center; gap: 8px"><span style="min-width: 0; font-size: 16px; font-weight: {{ cv.weight }}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ cv.name }}</span><span style="flex: none; display: {{ cv.tagShow }}; font-size: 11px; line-height: 16px; color: #A1A1AA; border: 1px solid rgba(255,255,255,0.13); border-radius: 6px; padding: 0 6px">{{ cv.tag }}</span><span style="flex: 1"></span><span style="flex: none; font-size: 12px; color: {{ cv.timeColor }}">{{ cv.time }}</span></span>
@@ -431,15 +498,17 @@ Ask your agent
 </div>
 </div>
 <sc-if value="{{ pingSideOn }}" hint-placeholder-val="{{ false }}">
-<button aria-label="Close sidebar" data-swipe="pside" onClick="{{ closePingSide }}" style="position: absolute; inset: 0; z-index: 6; border: 0; padding: 0; background: rgba(0,0,0,0.55); animation: sk-fade .3s ease both"></button>
+<button data-pg="dim" aria-label="Close sidebar" data-swipe="pside" onClick="{{ closePingSide }}" style="position: absolute; inset: 0; z-index: 6; border: 0; padding: 0; background: rgba(0,0,0,0.55); animation: sk-fade .3s ease both"></button>
 </sc-if>
 </div>
 </sc-if>
+</sc-if>
 
 <sc-if value="{{ isPingChat }}" hint-placeholder-val="{{ false }}">
-<div data-swipe="back" style="position: absolute; inset: 0; display: flex; flex-direction: column; background: radial-gradient(90% 46% at 96% 0%, rgba(245,147,59,0.26) 0%, rgba(245,147,59,0.07) 40%, rgba(0,0,0,0) 68%), #000000; animation: {{ chatAnim }}">
+<div data-pg="chat" data-swipe="back" style="position: absolute; inset: 0; display: flex; flex-direction: column; background: radial-gradient(90% 46% at 96% 0%, rgba(245,147,59,0.26) 0%, rgba(245,147,59,0.07) 40%, rgba(0,0,0,0) 68%), #000000; animation: {{ chatAnim }}">
 <div style="padding: calc(16px + env(safe-area-inset-top)) 16px 12px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.08)">
-<button aria-label="Back to channels" onClick="{{ closeChannel }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; display: flex; align-items: center; justify-content: center">
+<button data-pg="sideopen" aria-label="Open sidebar" onClick="{{ openPingSide }}" style="display: none; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); color: #F4F4F5; padding: 0; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 9h10M7 15h6"/></svg></button>
+<button data-pg="back" aria-label="Back to channels" onClick="{{ closeChannel }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; display: flex; align-items: center; justify-content: center">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
 </button>
 <span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: {{ channelAvatar }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600">{{ channelInitial }}</span>
@@ -493,7 +562,7 @@ Ask your agent
 </sc-if>
 
 <sc-if value="{{ isInbox }}" hint-placeholder-val="{{ false }}">
-<div class="ns" data-swipe="mailopen" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; transform-origin: {{ origin }}; animation: {{ anim }} both">
+<div class="ns" data-mb="list" data-swipe="mailopen" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; transform-origin: {{ origin }}; animation: {{ anim }} both">
 <div data-topbar="1" style="flex: none; display: flex; align-items: center; gap: 10px">
 <div data-tb-main="1" style="height: 44px; flex: 1; min-width: 0; box-sizing: border-box; border-radius: 22px; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #A1A1AA; display: flex; align-items: center; padding: 0 12px 0 4px">
 <button aria-label="Open folders" onClick="{{ openDrawer }}" style="width: 46px; height: 42px; flex: none; border: 0; background: none; padding: 0; color: #E4E4E7; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -505,7 +574,7 @@ Ask your agent
 <div style="display: flex; flex-direction: column; gap: 3px; border-radius: 22px; overflow: hidden; flex: none">
 <sc-for list="{{ mails }}" as="mail" hint-placeholder-count="6">
 <div style="position: relative; background: rgba(255,255,255,0.055)">
-<button onClick="{{ mail.open }}" style="width: 100%; border: 0; background: none; color: #F4F4F5; padding: 12px 14px; display: flex; gap: 12px; text-align: left">
+<button data-sel="{{ mail.sel }}" onClick="{{ mail.open }}" style="width: 100%; border: 0; background: none; color: #F4F4F5; padding: 12px 14px; display: flex; gap: 12px; text-align: left">
 <span aria-hidden="true" style="width: 42px; height: 42px; flex: none; border-radius: 50%; background: {{ mail.avatar }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600">{{ mail.initial }}</span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
 <span style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; min-width: 0; font-size: 16px; font-weight: {{ mail.weight }}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ mail.who }}</span><span style="font-size: 12px; font-weight: {{ mail.weight }}; color: {{ mail.timeTone }}; flex: none">{{ mail.time }}</span><span aria-hidden="true" style="width: 8px; height: 8px; flex: none; border-radius: 50%; background: {{accent}}; opacity: {{ mail.dot }}"></span></span>
@@ -527,7 +596,7 @@ Ask your agent
 </sc-if>
 
 <sc-if value="{{ isMail }}" hint-placeholder-val="{{ false }}">
-<div class="ns" data-swipe="back" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; background: radial-gradient(90% 46% at 96% 0%, rgba(245,147,59,0.26) 0%, rgba(245,147,59,0.07) 40%, rgba(0,0,0,0) 68%), #000000; animation: {{ mailAnim }}">
+<div class="ns" data-mb="mail" data-swipe="back" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; background: radial-gradient(90% 46% at 96% 0%, rgba(245,147,59,0.26) 0%, rgba(245,147,59,0.07) 40%, rgba(0,0,0,0) 68%), #000000; animation: {{ mailAnim }}">
 <div style="display: flex; align-items: center; gap: 8px">
 <button aria-label="Back to mail" onClick="{{ closeMail }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
 <span style="flex: 1"></span>
@@ -563,7 +632,7 @@ Ask your agent
 </sc-if>
 
 <sc-if value="{{ isCalendar }}" hint-placeholder-val="{{ false }}">
-<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; transform-origin: {{ origin }}; animation: {{ anim }} both">
+<div class="ns" data-cap="1" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; transform-origin: {{ origin }}; animation: {{ anim }} both">
 <div data-topbar="1" style="height: 44px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 4px">
 <div style="flex: 1; font-size: 22px; font-weight: 700; letter-spacing: -0.01em"><span>{{ calMonthName }}</span><span style="margin-left: 7px; color: #8A8A92; font-weight: 500">{{ calYear }}</span></div>
 <button onClick="{{ soon }}" style="height: 44px; padding: 0 10px; border: 0; background: none; color: {{accent}}; font-size: 15px; font-weight: 600">Create</button>
@@ -605,14 +674,14 @@ Ask your agent
 </sc-if>
 
 <sc-if value="{{ isApps }}" hint-placeholder-val="{{ false }}">
-<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; transform-origin: {{ origin }}; animation: {{ anim }} both">
+<div class="ns" data-cap="1" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; transform-origin: {{ origin }}; animation: {{ anim }} both">
 <div data-topbar="1" style="flex: none; display: flex">
 <button data-tb-main="1" onClick="{{ openSearch }}" style="width: 100%; height: 48px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.10); background: linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.05)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14); color: #D4D4D8; font-size: 16px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 Search apps
 </button>
 </div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 6px">
+<div class="ap-grid" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 6px">
 <sc-for list="{{ apps }}" as="app" hint-placeholder-count="12">
 <button onClick="{{ app.open }}" style="background: none; border: 0; padding: 0; min-width: 0; color: #E4E4E7; display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 12px; line-height: 15px; font-weight: 500; text-align: center; animation: none">
 <span style="width: 64px; height: 64px; flex: none; border-radius: 20px; background: linear-gradient(155deg, #45454C 0%, #232327 55%, #17171A 100%); border: 1px solid rgba(255,255,255,0.10); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 6px 14px rgba(0,0,0,0.45); color: #F4F4F5; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{ app.d }}"/></svg></span>
@@ -624,7 +693,7 @@ Search apps
 </sc-if>
 
 <sc-if value="{{ isTasks }}" hint-placeholder-val="{{ false }}">
-<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; transform-origin: {{ origin }}; animation: {{ anim }} both">
+<div class="ns" data-cap="1" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; transform-origin: {{ origin }}; animation: {{ anim }} both">
 <div>
 <h1 style="margin: 0; font-size: 28px; line-height: 44px; font-weight: 700; letter-spacing: -0.02em">Tasks</h1>
 <div style="font-size: 14px; color: #A1A1AA">{{ todoLabel }}</div>
@@ -642,7 +711,7 @@ Search apps
 
 <sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
 <nav aria-label="Primary" data-sk-nav="1" style="animation: {{ navAnim }}; transform: translate3d(0, {{ navDrop }}, 0); transition: transform .42s cubic-bezier(.2,.8,.2,1); position: absolute; left: 16px; right: 16px; bottom: 16px; height: 64px; border-radius: 32px; background: rgba(14,14,16,0.80); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); border: 1px solid rgba(255,255,255,0.13); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 16px 36px rgba(0,0,0,0.65); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; padding: 0 6px; box-sizing: border-box">
-<span aria-hidden="true" style="position: absolute; top: 5px; bottom: 5px; left: {{ pillLeft }}; width: calc((100% - 12px) / 5); border-radius: 26px; background: rgba(255,255,255,0.13); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); opacity: {{ pillOpacity }}; transition: left .3s cubic-bezier(.3,.75,.2,1), opacity .2s"></span>
+<span aria-hidden="true" style="position: absolute; top: 5px; bottom: 5px; left: {{ pillLeft }}; width: {{ pillW }}; border-radius: 26px; background: rgba(255,255,255,0.13); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); opacity: {{ pillOpacity }}; transition: left .3s cubic-bezier(.3,.75,.2,1), opacity .2s"></span>
 <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="5">
 <button onClick="{{ tab.go }}" style="height: 52px; position: relative; border-radius: 26px; border: 0; background: none; color: {{ tab.color }}; transition: color .2s; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ tab.d }}"/></svg>
@@ -655,10 +724,10 @@ Search apps
 </sc-if>
 
 <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
-<button aria-label="Close folders" onClick="{{ closeDrawer }}" style="position: absolute; inset: 0; border: 0; background: rgba(0,0,0,0.62); animation: {{ dimAnim }}"></button>
+<button data-mb="dim" aria-label="Close folders" onClick="{{ closeDrawer }}" style="position: absolute; inset: 0; border: 0; background: rgba(0,0,0,0.62); animation: {{ dimAnim }}"></button>
 </sc-if>
 <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
-<div class="ns" data-swipe="drawer" style="position: absolute; top: 0; bottom: 0; left: 0; width: 300px; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; background: linear-gradient(180deg, #17120F 0%, #000000 60%); border-right: 1px solid rgba(255,255,255,0.10); box-shadow: 24px 0 48px rgba(0,0,0,0.55); animation: {{ drawerAnim }}">
+<div class="ns" data-mb="side" data-swipe="drawer" style="position: absolute; top: 0; bottom: 0; left: 0; width: 300px; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; background: linear-gradient(180deg, #17120F 0%, #000000 60%); border-right: 1px solid rgba(255,255,255,0.10); box-shadow: 24px 0 48px rgba(0,0,0,0.55); animation: {{ drawerAnim }}">
 <div style="padding: 8px 10px 14px">
 <div style="font-size: 22px; font-weight: 700">Mail</div>
 <div style="font-size: 13px; color: #A1A1AA">patrick gordon · Dubsof</div>
@@ -807,10 +876,10 @@ Search apps
 </div>
 </template>
 <template id="tpl-light">
-<div data-sk-root="1" style="position: absolute; inset: 0; background: radial-gradient(90% 46% at 96% 0%, rgba(207,86,27,0.18) 0%, rgba(207,86,27,0.054) 40%, rgba(240,240,242,0) 68%), #F0F0F2; color: #1A1A1A; font-family: Inter, system-ui, sans-serif; overflow: hidden">
+<div data-sk-root="1" data-layout="{{ layout }}" data-side="{{ sideAttr }}" data-mside="{{ msideAttr }}" style="position: absolute; inset: 0; background: radial-gradient(90% 46% at 96% 0%, rgba(207,86,27,0.18) 0%, rgba(207,86,27,0.054) 40%, rgba(240,240,242,0) 68%), #F0F0F2; color: #1A1A1A; font-family: Inter, system-ui, sans-serif; overflow: hidden">
 
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
-<div class="ns" data-in="{{ homeIn }}" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; display: flex; flex-direction: column; gap: 18px; overflow-y: auto; pointer-events: {{ homePe }}; animation: {{ homeAnim }}">
+<div class="ns hm" data-in="{{ homeIn }}" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; display: flex; flex-direction: column; gap: 18px; overflow-y: auto; pointer-events: {{ homePe }}; animation: {{ homeAnim }}">
 
 <div data-topbar="1" style="display: flex; align-items: center; gap: 10px">
 <button data-tb-side="1" aria-label="Account" onClick="{{ openProfile }}" style="position: relative; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(0,0,0,0.111); background: rgba(255,255,255,1); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 6px 16px rgba(0,0,0,0.084), 0 1px 2px rgba(0,0,0,0.08); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #1A1A1A; font-size: 13px; font-weight: 600"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; animation: {{ pgIn }}">PG</span><span aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; animation: {{ pgOut }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button>
@@ -826,6 +895,8 @@ Search
 </button>
 </div>
 
+<div class="hm-cols">
+<div class="hm-g hm-g1">
 <div style="position: relative; flex: none; border-radius: 24px; padding: 1.5px; overflow: hidden; background: color-mix(in srgb, {{accent}} 30%, #FFFFFF); box-shadow: 0 0 34px rgba(207,86,27,0.16), 0 22px 44px rgba(0,0,0,0.144), 0 1px 2px rgba(0,0,0,0.08); transform: translateZ(0)">
 <div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 150vmax; height: 150vmax; margin: -75vmax 0 0 -75vmax; background: conic-gradient(from 0deg, transparent 0%, {{accent}} 9%, transparent 26%, transparent 100%); animation: sk-turn 9s linear infinite; will-change: transform"></div>
 <div style="position: relative; border-radius: 22.5px; background: linear-gradient(170deg, #FFFFFF 0%, #FFF8F3 42%, #FCE9DA 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9); padding: 24px 20px; display: flex; flex-direction: column; gap: 18px">
@@ -893,6 +964,8 @@ Ask your agent
 </div>
 </div>
 
+</div>
+<div class="hm-g hm-g2">
 <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 6px">
 <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px">
 <h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #6E6E73; text-transform: uppercase">Up next</h2>
@@ -931,6 +1004,8 @@ Ask your agent
 </div>
 </div>
 
+</div>
+<div class="hm-g hm-g3">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px">
 <h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #6E6E73; text-transform: uppercase">Latest mail</h2>
@@ -965,10 +1040,12 @@ Ask your agent
 </div>
 </div>
 </div>
+</div>
+</div>
 </sc-if>
 
 <sc-if value="{{ isAgent }}" hint-placeholder-val="{{ false }}">
-<div data-via="{{ agentVia }}" style="position: absolute; inset: 0; display: flex; flex-direction: column; isolation: isolate; transform-origin: {{ origin }}; animation: {{ agentAnim }} both">
+<div data-ag="1" data-via="{{ agentVia }}" style="position: absolute; inset: 0; display: flex; flex-direction: column; isolation: isolate; transform-origin: {{ origin }}; animation: {{ agentAnim }} both">
 <div data-panel="1" aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: -1; display: {{ panelShow }}; box-sizing: border-box; overflow: hidden; border: 1.5px solid rgba(207,86,27,0); background: linear-gradient(170deg, #FFFFFF 0%, #FFF8F3 42%, #FCE9DA 100%); box-shadow: 0 0 40px rgba(207,86,27,0.14); animation: {{ panelAnim }}"><div style="position: absolute; inset: 0; background: radial-gradient(90% 46% at 96% 0%, rgba(207,86,27,0.18) 0%, rgba(207,86,27,0.054) 40%, rgba(240,240,242,0) 68%), #F0F0F2; animation: sk-pagein .62s ease both"></div></div>
 <div style="padding: calc(16px + env(safe-area-inset-top)) 16px 10px; display: flex; align-items: center; gap: 10px">
 <button aria-label="Back to home" onClick="{{ goHome }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(0,0,0,0.111); background: rgba(255,255,255,1); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 6px 16px rgba(0,0,0,0.084), 0 1px 2px rgba(0,0,0,0.08); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #1A1A1A; display: flex; align-items: center; justify-content: center">
@@ -1011,10 +1088,11 @@ Ask your agent
 </div>
 </sc-if>
 
-<sc-if value="{{ isPingList }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ isPingArea }}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{ pingSideShow }}" hint-placeholder-val="{{ false }}">
-<div class="ns" data-swipe="pside" style="position: absolute; top: 0; bottom: 0; left: 0; width: 304px; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom)) 16px; overflow-y: auto; background: #F0F0F2; display: flex; flex-direction: column; gap: 4px; animation: sk-fade .3s ease both">
+<div class="ns" data-pg="side" data-swipe="pside" style="position: absolute; top: 0; bottom: 0; left: 0; width: 304px; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom)) 16px; overflow-y: auto; background: #F0F0F2; display: flex; flex-direction: column; gap: 4px; animation: sk-fade .3s ease both">
 <div style="flex: none; position: relative; z-index: 3; display: flex; align-items: center; gap: 12px; padding: 4px 2px 10px">
+<button data-pg="sideclose" aria-label="Close sidebar" onClick="{{ openPingSide }}" style="display: none; width: 40px; height: 40px; flex: none; border-radius: 50%; border: 1px solid rgba(0,0,0,0.111); background: rgba(255,255,255,1); color: #1A1A1A; padding: 0; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
 <span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: {{accent}}; color: #0E0E0F; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h10v7H8l-4 3zM10 14v2h6l4 3V9h-3"/></svg></span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 18px; font-weight: 700">Ping</span><span style="font-size: 13px; color: #6E6E73">Dubsof</span></span>
 <button aria-expanded="{{ sideCreateAria }}" onClick="{{ toggleSideCreate }}" style="height: 44px; flex: none; border: 0; background: none; color: #1A1A1A; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; padding: 0 6px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Create</button>
@@ -1035,7 +1113,7 @@ Ask your agent
 <div style="flex: none; display: flex; flex-direction: column; gap: 2px; margin-top: 14px">
 <div style="height: 36px; display: flex; align-items: center; gap: 14px; padding: 0 10px; color: #6E6E73; font-size: 15px; font-weight: 600"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="{{ sg.d }}"/></svg><span style="flex: 1">{{ sg.title }}</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="opacity: {{ sg.plus }}"><path d="M12 5v14M5 12h14"/></svg></div>
 <sc-for list="{{ sg.items }}" as="si" hint-placeholder-count="2">
-<button class="sd-row" onClick="{{ si.open }}" style="height: 44px; border: 0; border-radius: 12px; background: none; color: {{ si.color }}; font-weight: {{ si.weight }}; display: flex; align-items: center; gap: 12px; padding: 0 10px 0 30px; text-align: left; font-size: 16px"><span aria-hidden="true" style="width: 24px; height: 24px; flex: none; border-radius: {{ si.r }}; background: {{ si.bg }}; color: {{ si.fg }}; font-size: {{ si.fs }}; font-weight: 600; display: flex; align-items: center; justify-content: center">{{ si.mark }}</span><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ si.label }}</span></button>
+<button class="sd-row" data-ssel="{{ si.sel }}" onClick="{{ si.open }}" style="height: 44px; border: 0; border-radius: 12px; background: none; color: {{ si.color }}; font-weight: {{ si.weight }}; display: flex; align-items: center; gap: 12px; padding: 0 10px 0 30px; text-align: left; font-size: 16px"><span aria-hidden="true" style="width: 24px; height: 24px; flex: none; border-radius: {{ si.r }}; background: {{ si.bg }}; color: {{ si.fg }}; font-size: {{ si.fs }}; font-weight: 600; display: flex; align-items: center; justify-content: center">{{ si.mark }}</span><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ si.label }}</span></button>
 </sc-for>
 </div>
 </sc-for>
@@ -1045,7 +1123,8 @@ Ask your agent
 </button>
 </div>
 </sc-if>
-<div data-swipe="pingopen" style="position: absolute; inset: 0; overflow: hidden; background: radial-gradient(90% 46% at 96% 0%, rgba(207,86,27,0.18) 0%, rgba(207,86,27,0.054) 40%, rgba(240,240,242,0) 68%), #F0F0F2; transform: translate3d({{ pingShift }}, 0, 0); border-radius: {{ pingRadius }}; box-shadow: {{ pingShadow }}; transition: transform .42s cubic-bezier(.2,.8,.2,1), border-radius .42s cubic-bezier(.2,.8,.2,1)">
+<sc-if value="{{ isPingList }}" hint-placeholder-val="{{ false }}">
+<div data-pg="list" data-swipe="pingopen" style="position: absolute; inset: 0; overflow: hidden; background: radial-gradient(90% 46% at 96% 0%, rgba(207,86,27,0.18) 0%, rgba(207,86,27,0.054) 40%, rgba(240,240,242,0) 68%), #F0F0F2; transform: translate3d({{ pingShift }}, 0, 0); border-radius: {{ pingRadius }}; box-shadow: {{ pingShadow }}; transition: transform .42s cubic-bezier(.2,.8,.2,1), border-radius .42s cubic-bezier(.2,.8,.2,1)">
 <div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; transform-origin: {{ origin }}; animation: {{ anim }} both">
 <div class="pg-head" data-topbar="1" style="display: flex; align-items: center">
 <button class="pg-btnL" data-tb-side="1" aria-label="Open sidebar" onClick="{{ openPingSide }}" style="position: relative; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(0,0,0,0.111); background: rgba(255,255,255,1); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 6px 16px rgba(0,0,0,0.084), 0 1px 2px rgba(0,0,0,0.08); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #1A1A1A; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14M5 16h9"/></svg></button>
@@ -1058,7 +1137,7 @@ Ask your agent
 </div>
 <div style="display: flex; flex-direction: column">
 <sc-for list="{{ convs }}" as="cv" hint-placeholder-count="6">
-<button onClick="{{ cv.open }}" style="min-height: 72px; border: 0; border-bottom: 1px solid rgba(0,0,0,0.068); background: none; color: #1A1A1A; display: flex; align-items: center; gap: 12px; padding: 10px 0; text-align: left">
+<button data-sel="{{ cv.sel }}" onClick="{{ cv.open }}" style="min-height: 72px; border: 0; border-bottom: 1px solid rgba(0,0,0,0.068); background: none; color: #1A1A1A; display: flex; align-items: center; gap: 12px; padding: 10px 0; text-align: left">
 <span aria-hidden="true" style="width: 48px; height: 48px; flex: none; border-radius: 50%; background: {{ cv.avatar }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600">{{ cv.initial }}</span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <span style="display: flex; align-items: center; gap: 8px"><span style="min-width: 0; font-size: 16px; font-weight: {{ cv.weight }}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ cv.name }}</span><span style="flex: none; display: {{ cv.tagShow }}; font-size: 11px; line-height: 16px; color: #6E6E73; border: 1px solid rgba(0,0,0,0.111); border-radius: 6px; padding: 0 6px">{{ cv.tag }}</span><span style="flex: 1"></span><span style="flex: none; font-size: 12px; color: {{ cv.timeColor }}">{{ cv.time }}</span></span>
@@ -1072,15 +1151,17 @@ Ask your agent
 </div>
 </div>
 <sc-if value="{{ pingSideOn }}" hint-placeholder-val="{{ false }}">
-<button aria-label="Close sidebar" data-swipe="pside" onClick="{{ closePingSide }}" style="position: absolute; inset: 0; z-index: 6; border: 0; padding: 0; background: rgba(0,0,0,0.275); animation: sk-fade .3s ease both"></button>
+<button data-pg="dim" aria-label="Close sidebar" data-swipe="pside" onClick="{{ closePingSide }}" style="position: absolute; inset: 0; z-index: 6; border: 0; padding: 0; background: rgba(0,0,0,0.275); animation: sk-fade .3s ease both"></button>
 </sc-if>
 </div>
 </sc-if>
+</sc-if>
 
 <sc-if value="{{ isPingChat }}" hint-placeholder-val="{{ false }}">
-<div data-swipe="back" style="position: absolute; inset: 0; display: flex; flex-direction: column; background: radial-gradient(90% 46% at 96% 0%, rgba(207,86,27,0.18) 0%, rgba(207,86,27,0.054) 40%, rgba(240,240,242,0) 68%), #F0F0F2; animation: {{ chatAnim }}">
+<div data-pg="chat" data-swipe="back" style="position: absolute; inset: 0; display: flex; flex-direction: column; background: radial-gradient(90% 46% at 96% 0%, rgba(207,86,27,0.18) 0%, rgba(207,86,27,0.054) 40%, rgba(240,240,242,0) 68%), #F0F0F2; animation: {{ chatAnim }}">
 <div style="padding: calc(16px + env(safe-area-inset-top)) 16px 12px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(0,0,0,0.068)">
-<button aria-label="Back to channels" onClick="{{ closeChannel }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(0,0,0,0.111); background: rgba(255,255,255,1); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 6px 16px rgba(0,0,0,0.084), 0 1px 2px rgba(0,0,0,0.08); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #1A1A1A; display: flex; align-items: center; justify-content: center">
+<button data-pg="sideopen" aria-label="Open sidebar" onClick="{{ openPingSide }}" style="display: none; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(0,0,0,0.111); background: rgba(255,255,255,1); color: #1A1A1A; padding: 0; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 9h10M7 15h6"/></svg></button>
+<button data-pg="back" aria-label="Back to channels" onClick="{{ closeChannel }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(0,0,0,0.111); background: rgba(255,255,255,1); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 6px 16px rgba(0,0,0,0.084), 0 1px 2px rgba(0,0,0,0.08); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #1A1A1A; display: flex; align-items: center; justify-content: center">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
 </button>
 <span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: {{ channelAvatar }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600">{{ channelInitial }}</span>
@@ -1134,7 +1215,7 @@ Ask your agent
 </sc-if>
 
 <sc-if value="{{ isInbox }}" hint-placeholder-val="{{ false }}">
-<div class="ns" data-swipe="mailopen" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; transform-origin: {{ origin }}; animation: {{ anim }} both">
+<div class="ns" data-mb="list" data-swipe="mailopen" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; transform-origin: {{ origin }}; animation: {{ anim }} both">
 <div data-topbar="1" style="flex: none; display: flex; align-items: center; gap: 10px">
 <div data-tb-main="1" style="height: 44px; flex: 1; min-width: 0; box-sizing: border-box; border-radius: 22px; border: 1px solid rgba(0,0,0,0.111); background: rgba(255,255,255,1); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 6px 16px rgba(0,0,0,0.084), 0 1px 2px rgba(0,0,0,0.08); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #6E6E73; display: flex; align-items: center; padding: 0 12px 0 4px">
 <button aria-label="Open folders" onClick="{{ openDrawer }}" style="width: 46px; height: 42px; flex: none; border: 0; background: none; padding: 0; color: #27272A; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1146,7 +1227,7 @@ Ask your agent
 <div style="display: flex; flex-direction: column; gap: 3px; border-radius: 22px; overflow: hidden; flex: none">
 <sc-for list="{{ mails }}" as="mail" hint-placeholder-count="6">
 <div style="position: relative; background: rgba(255,255,255,1)">
-<button onClick="{{ mail.open }}" style="width: 100%; border: 0; background: none; color: #1A1A1A; padding: 12px 14px; display: flex; gap: 12px; text-align: left">
+<button data-sel="{{ mail.sel }}" onClick="{{ mail.open }}" style="width: 100%; border: 0; background: none; color: #1A1A1A; padding: 12px 14px; display: flex; gap: 12px; text-align: left">
 <span aria-hidden="true" style="width: 42px; height: 42px; flex: none; border-radius: 50%; background: {{ mail.avatar }}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 600">{{ mail.initial }}</span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
 <span style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; min-width: 0; font-size: 16px; font-weight: {{ mail.weight }}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ mail.who }}</span><span style="font-size: 12px; font-weight: {{ mail.weight }}; color: {{ mail.timeTone }}; flex: none">{{ mail.time }}</span><span aria-hidden="true" style="width: 8px; height: 8px; flex: none; border-radius: 50%; background: {{accent}}; opacity: {{ mail.dot }}"></span></span>
@@ -1168,7 +1249,7 @@ Ask your agent
 </sc-if>
 
 <sc-if value="{{ isMail }}" hint-placeholder-val="{{ false }}">
-<div class="ns" data-swipe="back" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; background: radial-gradient(90% 46% at 96% 0%, rgba(207,86,27,0.18) 0%, rgba(207,86,27,0.054) 40%, rgba(240,240,242,0) 68%), #F0F0F2; animation: {{ mailAnim }}">
+<div class="ns" data-mb="mail" data-swipe="back" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; background: radial-gradient(90% 46% at 96% 0%, rgba(207,86,27,0.18) 0%, rgba(207,86,27,0.054) 40%, rgba(240,240,242,0) 68%), #F0F0F2; animation: {{ mailAnim }}">
 <div style="display: flex; align-items: center; gap: 8px">
 <button aria-label="Back to mail" onClick="{{ closeMail }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(0,0,0,0.111); background: rgba(255,255,255,1); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 6px 16px rgba(0,0,0,0.084), 0 1px 2px rgba(0,0,0,0.08); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #1A1A1A; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
 <span style="flex: 1"></span>
@@ -1204,7 +1285,7 @@ Ask your agent
 </sc-if>
 
 <sc-if value="{{ isCalendar }}" hint-placeholder-val="{{ false }}">
-<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; transform-origin: {{ origin }}; animation: {{ anim }} both">
+<div class="ns" data-cap="1" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; transform-origin: {{ origin }}; animation: {{ anim }} both">
 <div data-topbar="1" style="height: 44px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 4px">
 <div style="flex: 1; font-size: 22px; font-weight: 700; letter-spacing: -0.01em"><span>{{ calMonthName }}</span><span style="margin-left: 7px; color: #8A8A92; font-weight: 500">{{ calYear }}</span></div>
 <button onClick="{{ soon }}" style="height: 44px; padding: 0 10px; border: 0; background: none; color: {{accent}}; font-size: 15px; font-weight: 600">Create</button>
@@ -1246,14 +1327,14 @@ Ask your agent
 </sc-if>
 
 <sc-if value="{{ isApps }}" hint-placeholder-val="{{ false }}">
-<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; transform-origin: {{ origin }}; animation: {{ anim }} both">
+<div class="ns" data-cap="1" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; transform-origin: {{ origin }}; animation: {{ anim }} both">
 <div data-topbar="1" style="flex: none; display: flex">
 <button data-tb-main="1" onClick="{{ openSearch }}" style="width: 100%; height: 48px; border-radius: 24px; border: 1px solid rgba(0,0,0,0.085); background: linear-gradient(180deg, rgba(255,255,255,1), rgba(255,255,255,1)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9); color: #3F3F46; font-size: 16px; font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 Search apps
 </button>
 </div>
-<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 6px">
+<div class="ap-grid" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 6px">
 <sc-for list="{{ apps }}" as="app" hint-placeholder-count="12">
 <button onClick="{{ app.open }}" style="background: none; border: 0; padding: 0; min-width: 0; color: #27272A; display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 12px; line-height: 15px; font-weight: 500; text-align: center; animation: none">
 <span style="width: 64px; height: 64px; flex: none; border-radius: 20px; background: linear-gradient(155deg, #B4B4BB 0%, #FFFFFF 55%, #FFFFFF 100%); border: 1px solid rgba(0,0,0,0.085); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 6px 14px rgba(0,0,0,0.108), 0 1px 2px rgba(0,0,0,0.08); color: #1A1A1A; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{{ app.d }}"/></svg></span>
@@ -1265,7 +1346,7 @@ Search apps
 </sc-if>
 
 <sc-if value="{{ isTasks }}" hint-placeholder-val="{{ false }}">
-<div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; transform-origin: {{ origin }}; animation: {{ anim }} both">
+<div class="ns" data-cap="1" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; transform-origin: {{ origin }}; animation: {{ anim }} both">
 <div>
 <h1 style="margin: 0; font-size: 28px; line-height: 44px; font-weight: 700; letter-spacing: -0.02em">Tasks</h1>
 <div style="font-size: 14px; color: #6E6E73">{{ todoLabel }}</div>
@@ -1283,7 +1364,7 @@ Search apps
 
 <sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
 <nav aria-label="Primary" data-sk-nav="1" style="animation: {{ navAnim }}; transform: translate3d(0, {{ navDrop }}, 0); transition: transform .42s cubic-bezier(.2,.8,.2,1); position: absolute; left: 16px; right: 16px; bottom: 16px; height: 64px; border-radius: 32px; background: rgba(255,255,255,0.93); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); border: 1px solid rgba(0,0,0,0.111); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 16px 36px rgba(0,0,0,0.156), 0 1px 2px rgba(0,0,0,0.08); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; padding: 0 6px; box-sizing: border-box">
-<span aria-hidden="true" style="position: absolute; top: 5px; bottom: 5px; left: {{ pillLeft }}; width: calc((100% - 12px) / 5); border-radius: 26px; background: rgba(0,0,0,0.05); box-shadow: none; opacity: {{ pillOpacity }}; transition: left .3s cubic-bezier(.3,.75,.2,1), opacity .2s"></span>
+<span aria-hidden="true" style="position: absolute; top: 5px; bottom: 5px; left: {{ pillLeft }}; width: {{ pillW }}; border-radius: 26px; background: rgba(0,0,0,0.05); box-shadow: none; opacity: {{ pillOpacity }}; transition: left .3s cubic-bezier(.3,.75,.2,1), opacity .2s"></span>
 <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="5">
 <button onClick="{{ tab.go }}" style="height: 52px; position: relative; border-radius: 26px; border: 0; background: none; color: {{ tab.color }}; transition: color .2s; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ tab.d }}"/></svg>
@@ -1296,10 +1377,10 @@ Search apps
 </sc-if>
 
 <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
-<button aria-label="Close folders" onClick="{{ closeDrawer }}" style="position: absolute; inset: 0; border: 0; background: rgba(0,0,0,0.31); animation: {{ dimAnim }}"></button>
+<button data-mb="dim" aria-label="Close folders" onClick="{{ closeDrawer }}" style="position: absolute; inset: 0; border: 0; background: rgba(0,0,0,0.31); animation: {{ dimAnim }}"></button>
 </sc-if>
 <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
-<div class="ns" data-swipe="drawer" style="position: absolute; top: 0; bottom: 0; left: 0; width: 300px; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; background: linear-gradient(180deg, #FFF1E3 0%, #F0F0F2 60%); border-right: 1px solid rgba(0,0,0,0.085); box-shadow: 24px 0 48px rgba(0,0,0,0.132), 0 1px 2px rgba(0,0,0,0.08); animation: {{ drawerAnim }}">
+<div class="ns" data-mb="side" data-swipe="drawer" style="position: absolute; top: 0; bottom: 0; left: 0; width: 300px; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; background: linear-gradient(180deg, #FFF1E3 0%, #F0F0F2 60%); border-right: 1px solid rgba(0,0,0,0.085); box-shadow: 24px 0 48px rgba(0,0,0,0.132), 0 1px 2px rgba(0,0,0,0.08); animation: {{ drawerAnim }}">
 <div style="padding: 8px 10px 14px">
 <div style="font-size: 22px; font-weight: 700">Mail</div>
 <div style="font-size: 13px; color: #6E6E73">patrick gordon · Dubsof</div>
@@ -1709,6 +1790,7 @@ const isField = (n) => n && (n.tagName === 'INPUT' || n.tagName === 'TEXTAREA') 
 document.addEventListener('focusin', (e) => { if (isField(e.target)) d.classList.add('typing'); });
 document.addEventListener('focusout', () => { setTimeout(() => { if (!isField(document.activeElement)) d.classList.remove('typing'); }, 60); });
 }
+if (window.SK_DEPLOYED) { let lw = this.skLayout(); window.addEventListener('resize', () => { const n = this.skLayout(); if (n !== lw) { lw = n; this.setState({}); } }); }
 if (!window.SK_setTheme && this.skTheme) { let m = null; try { m = localStorage.getItem('sk-mode'); } catch (e) {} if (m && m !== 'dark') { this.skTheme(m); this.setState({}); } }
 let sx = 0, sy = 0, on = false, kind = '';
 document.addEventListener('touchstart', (e) => { const t = e.target && e.target.closest ? (this.state.drawer === true ? document.querySelector('[data-swipe="drawer"]') : e.target.closest('[data-swipe]')) : null; on = !!t; if (on) { kind = t.getAttribute('data-swipe'); sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
@@ -1726,7 +1808,8 @@ m = { name: name }; } catch (e) {}
 this.blur();
 this.setState({ screen: 'agent', morph: focus ? null : m, compose: null, drawer: false, tabNav: false, agentFocus: !!focus, origin: '50% 30%', mailId: null, channel: null, sheet: null, query: '' });
 }
-go(screen, origin, focus, tab) { this.blur(); this.setState({ screen: screen, morph: null, leaving: null, pingSide: false, compose: null, drawer: false, tabNav: !!tab, agentFocus: !!focus, origin: origin || '50% 50%', mailId: null, channel: null, sheet: null, query: '' }); }
+skLayout() { const p = this.props && this.props.layout; if (p === 'tablet' || p === 'desktop' || p === 'phone') return p; if (typeof window !== 'undefined' && window.SK_DEPLOYED) { const w = window.innerWidth; return w >= 1280 ? 'desktop' : w >= 700 ? 'tablet' : 'phone'; } return 'phone'; }
+go(screen, origin, focus, tab) { this.blur(); const w = this.skLayout() !== 'phone'; const ch = w && screen === 'ping' ? (this._lastChan || 'silkrun-issues') : null; this.setState({ screen: screen, morph: null, leaving: null, pingSide: false, compose: null, drawer: false, tabNav: !!tab, agentFocus: !!focus, origin: origin || '50% 50%', mailId: null, channel: ch, pingDraft: '', pingRead: ch ? Object.assign({}, this.state.pingRead, { [ch]: true }) : this.state.pingRead, sheet: null, query: '' }); }
 renderVals() {
 const accent = this.props.accent ?? '#F5933B';
 const s = this.state;
@@ -1762,8 +1845,10 @@ phone: 'M7 3h10a1 1 0 011 1v16a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1zM11 18h
 clock: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2'
 };
 const soon = () => { this.setState({ toast: 'Not part of this demo yet' }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: null }), 1600); };
-const tabs = [['home', 'Home', I.home], ['ping', 'Ping', I.chat], ['inbox', 'Inbox', I.inbox], ['calendar', 'Calendar', I.cal], ['apps', 'Apps', I.grid]].map((t, i) => ({
-label: t[1], d: t[2], go: () => this.go(t[0], null, false, true),
+const layout = this.skLayout(); const wide = layout !== 'phone';
+const tabDefs = [['home', 'Home', I.home], ['ping', 'Ping', I.chat], ['inbox', 'Inbox', I.inbox], ['calendar', 'Calendar', I.cal]].concat(wide ? [['tasks', 'Tasks', I.tasks], ['drive', 'Drive', I.folder, 1]] : []).concat(layout === 'desktop' ? [['docs', 'Docs', I.doc, 1], ['files', 'Files', I.files, 1]] : []).concat([['apps', 'Apps', I.grid]]);
+const tabs = tabDefs.map((t, i) => ({
+label: t[1], d: t[2], go: t[3] ? soon : () => this.go(t[0], null, false, true),
 bg: s.screen === t[0] ? '#2A2A2E' : 'transparent',
 color: s.screen === t[0] ? accent : '#C8C8CE'
 }));
@@ -1806,7 +1891,7 @@ const convs = convData.filter((c) => pf === 'unread' ? unreadOf(c) > 0 : pf === 
 const mine = s.sent[c.id] || [];
 const u = unreadOf(c);
 const showDraft = !!c.draft && mine.length === 0;
-return { name: c.type === 'channel' ? c.name : c.name, initial: c.type === 'channel' ? '#' : c.name.charAt(0), avatar: c.type === 'channel' ? 'rgba(255,255,255,0.10)' : dmTint[c.id], tag: c.tag, tagShow: c.tag ? 'inline-block' : 'none', preview: mine.length ? 'You: ' + mine[mine.length - 1].text : showDraft ? c.draft : c.preview, draftShow: showDraft ? 'inline' : 'none', time: mine.length ? 'now' : c.time, timeColor: u ? accent : '#A1A1AA', badge: String(u), badgeOn: u ? 1 : 0, weight: u ? 700 : 600,
+return { sel: s.channel === c.id ? '1' : '0', name: c.type === 'channel' ? c.name : c.name, initial: c.type === 'channel' ? '#' : c.name.charAt(0), avatar: c.type === 'channel' ? 'rgba(255,255,255,0.10)' : dmTint[c.id], tag: c.tag, tagShow: c.tag ? 'inline-block' : 'none', preview: mine.length ? 'You: ' + mine[mine.length - 1].text : showDraft ? c.draft : c.preview, draftShow: showDraft ? 'inline' : 'none', time: mine.length ? 'now' : c.time, timeColor: u ? accent : '#A1A1AA', badge: String(u), badgeOn: u ? 1 : 0, weight: u ? 700 : 600,
 open: () => this.setState({ channel: c.id, pingDraft: showDraft ? c.draft : '', pingRead: Object.assign({}, this.state.pingRead, { [c.id]: true }) }) };
 });
 const pingChips = [['all', 'All'], ['unread', 'Unread'], ['dms', 'DMs'], ['channels', 'Channels'], ['threads', 'Threads']].map((c) => ({ label: c[1], border: pf === c[0] ? accent : 'rgba(255,255,255,0.12)', bg: pf === c[0] ? 'rgba(245,147,59,0.16)' : 'rgba(255,255,255,0.04)', pick: () => this.setState({ pingFilter: c[0] }) }));
@@ -1842,13 +1927,13 @@ const inFolder = (m, f) => f === 'starred' ? (m.starred && m.folder !== 'bin' &&
 const folders = folderDefs.map((f) => {
 const n = f[0] === 'inbox' ? mailData.filter((m) => m.folder === 'inbox' && m.unread).length : (f[0] === 'drafts' || f[0] === 'spam') ? mailData.filter((m) => m.folder === f[0]).length : 0;
 const on = s.folder === f[0];
-return { label: f[1], d: f[2], count: n ? String(n) : '', bg: on ? 'rgba(245,147,59,0.18)' : 'transparent', color: on ? accent : '#E4E4E7', pick: () => { this.shutDrawer(); this.setState({ folder: f[0], mailFilter: 'all', mailQuery: '' }); } };
+return { label: f[1], d: f[2], count: n ? String(n) : '', bg: on ? 'rgba(245,147,59,0.18)' : 'transparent', color: on ? accent : '#E4E4E7', pick: () => { this.shutDrawer(); this.setState(this.skLayout() !== 'phone' ? { folder: f[0], mailFilter: 'all', mailQuery: '', mailId: null, leaving: null } : { folder: f[0], mailFilter: 'all', mailQuery: '' }); } };
 });
 const mq = s.mailQuery.trim().toLowerCase();
 const view = (m) => {
 const sentLike = m.folder === 'sent' || m.folder === 'drafts';
 const name = sentLike ? (m.to || '?') : m.from;
-return { who: sentLike ? 'To: ' + (m.to || '(no recipient)') : m.from, from: m.from === 'Me' ? 'patrick gordon' : m.from, initial: name.charAt(0).toUpperCase(), avatar: tint(name), subject: m.subject, body: m.body, snippet: m.body.replace(/\s+/g, ' '), time: m.time, weight: m.unread ? 700 : 500, dot: m.unread ? 1 : 0, timeTone: m.unread ? '#F4F4F5' : '#A1A1AA', timeColor: m.unread ? accent : '#A1A1AA', toLine: sentLike ? 'to ' + (m.to || 'nobody yet') : 'to me', starFill: m.starred ? '#F5B83B' : 'none', starStroke: m.starred ? '#F5B83B' : '#8A8A92', starLabel: m.starred ? 'Remove star' : 'Add star', toggleStar: () => setMail(m.id, { starred: !m.starred }),
+return { sel: s.mailId === m.id ? '1' : '0', who: sentLike ? 'To: ' + (m.to || '(no recipient)') : m.from, from: m.from === 'Me' ? 'patrick gordon' : m.from, initial: name.charAt(0).toUpperCase(), avatar: tint(name), subject: m.subject, body: m.body, snippet: m.body.replace(/\s+/g, ' '), time: m.time, weight: m.unread ? 700 : 500, dot: m.unread ? 1 : 0, timeTone: m.unread ? '#F4F4F5' : '#A1A1AA', timeColor: m.unread ? accent : '#A1A1AA', toLine: sentLike ? 'to ' + (m.to || 'nobody yet') : 'to me', starFill: m.starred ? '#F5B83B' : 'none', starStroke: m.starred ? '#F5B83B' : '#8A8A92', starLabel: m.starred ? 'Remove star' : 'Add star', toggleStar: () => setMail(m.id, { starred: !m.starred }),
 open: () => this.setState({ mailId: m.id, mail: this.state.mail.map((x) => x.id === m.id ? Object.assign({}, x, { unread: false }) : x) }) };
 };
 const mails = mailData.filter((m) => inFolder(m, s.folder)).filter((m) => s.mailFilter === 'unread' ? m.unread : s.mailFilter === 'starred' ? m.starred : true).filter((m) => (m.from + ' ' + (m.to || '') + ' ' + m.subject).toLowerCase().indexOf(mq) !== -1).map(view);
@@ -1912,10 +1997,12 @@ const homeChats = convData.slice(0, 3).map((c, i) => { const u = unreadOf(c); re
 const inboxMail = mailData.filter((m) => m.folder === 'inbox');
 const homeMail = (inboxMail.filter((m) => m.unread).length ? inboxMail.filter((m) => m.unread) : inboxMail).slice(0, 3).map((m, i) => Object.assign({}, view(m), { line: hl(i), open: () => this.setState({ screen: 'inbox', tabNav: false, origin: '50% 80%', folder: 'inbox', mailFilter: 'all', mailQuery: '', compose: null, drawer: false, sheet: null, mailId: m.id, mail: this.state.mail.map((x) => x.id === m.id ? Object.assign({}, x, { unread: false }) : x) }) }));
 const homePins = ['Tasks', 'Drive', 'Docs', 'Files'].map((n) => apps.filter((a) => a.label === n)[0]);
-const sideOn = s.pingSide === true && s.screen === 'ping' && !s.channel;
-const setF = (f) => () => this.setState({ pingFilter: f, pingQuery: '', pingSide: false });
+const sideWide = wide && s.screen === 'ping' && (s.sideWide === undefined ? true : !!s.sideWide);
+if (s.channel) this._lastChan = s.channel; if (s.mailId) this._lastMail = s.mailId;
+const sideOn = !wide && s.pingSide === true && s.screen === 'ping' && !s.channel;
+const setF = (f) => () => this.setState(this.skLayout() !== 'phone' ? { pingFilter: f, pingQuery: '', pingSide: false, channel: null, leaving: null } : { pingFilter: f, pingQuery: '', pingSide: false });
 const sideRows = [['Threads', 'M4 5h10v7H8l-4 3zM10 14v2h6l4 3V9h-3', setF('threads')], ['DMs', I.chat, setF('dms')], ['Activity', 'M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 21h4', soon], ['Later', 'M7 4h10v16l-5-4-5 4z', soon], ['Drafts & sent', 'M4 20l1-4L16 5l3 3L8 19z', soon], ['Unreads', I.inbox, setF('unread')], ['Browse Channels', 'M5 3h14v18H5zM12 8a2 2 0 100 4 2 2 0 000-4zM9 15a3 3 0 016 0', setF('channels')]].map((t) => ({ label: t[0], d: t[1], go: t[2], bg: ({ Threads: 'threads', DMs: 'dms', Unreads: 'unread', 'Browse Channels': 'channels' })[t[0]] === pf ? 'rgba(255,255,255,0.10)' : 'transparent' }));
-const sideItem = (c) => { const u = unreadOf(c); const dm = c.type === 'dm'; return { label: c.name, mark: dm ? c.name.charAt(0) : '#', r: dm ? '50%' : '0', bg: dm ? dmTint[c.id] : 'transparent', fg: dm ? '#FFFFFF' : '#A1A1AA', fs: dm ? '12px' : '19px', badge: String(u), badgeOn: u ? 1 : 0, color: u ? '#F4F4F5' : '#A1A1AA', weight: u ? 700 : 400, open: () => this.setState({ pingSide: false, channel: c.id, pingDraft: c.draft || '', sheet: null, pingRead: Object.assign({}, this.state.pingRead, { [c.id]: true }) }) }; };
+const sideItem = (c) => { const u = unreadOf(c); const dm = c.type === 'dm'; return { sel: s.channel === c.id ? '1' : '0', label: c.name, mark: dm ? c.name.charAt(0) : '#', r: dm ? '50%' : '0', bg: dm ? dmTint[c.id] : 'transparent', fg: dm ? '#FFFFFF' : '#A1A1AA', fs: dm ? '12px' : '19px', badge: String(u), badgeOn: u ? 1 : 0, color: u ? '#F4F4F5' : '#A1A1AA', weight: u ? 700 : 400, open: () => this.setState({ pingSide: false, channel: c.id, pingDraft: c.draft || '', sheet: null, pingRead: Object.assign({}, this.state.pingRead, { [c.id]: true }) }) }; };
 const FOLD = 'M3 7h6l2 2h10v10H3z';
 const sideFold = { 'general_venturecraft': 1, 'silkrun-issues': 1 };
 const sideGroups = [
@@ -1926,7 +2013,7 @@ const sideGroups = [
 ];
 const pingUn = convData.reduce((n, c) => n + unreadOf(c), 0);
 const mailUn = mailData.filter((m) => m.folder === 'inbox' && m.unread).length;
-tabs.forEach((t, i) => { const n = i === 1 ? pingUn : i === 2 ? mailUn : 0; t.badge = String(n); t.badgeOn = n ? 1 : 0; });
+tabs.forEach((t, i) => { const n = t.label === 'Ping' ? pingUn : t.label === 'Inbox' ? mailUn : 0; t.badge = String(n); t.badgeOn = n ? 1 : 0; });
 const q = s.query.trim().toLowerCase();
 const pool = apps.map((a) => ({ label: a.label, kind: 'App', d: a.d, open: a.open }))
 .concat([['general_venturecraft'], ['silkrun-issues'], ['general']].map((c) => ({ label: '# ' + c[0], kind: 'Channel', d: I.chat, open: () => this.setState({ screen: 'ping', channel: c[0], pingDraft: '', origin: '50% 50%', sheet: null, query: '' }) })))
@@ -1949,24 +2036,27 @@ accent: accent,
 isHome: s.screen === 'home' || via,
 homePe: via ? 'none' : 'auto',
 isAgent: s.screen === 'agent',
-isPingList: isPing && (!s.channel || s.leaving === 'chat'),
+isPingList: isPing && (!s.channel || (!wide && s.leaving === 'chat')),
+isPingArea: isPing && (wide || !s.channel || s.leaving === 'chat'),
 isPingChat: isPing && !!s.channel,
 isInbox: isInboxScreen && (!s.mailId || s.leaving === 'mail') && !s.compose,
+msideAttr: wide && isInboxScreen && s.mailSide !== false ? '1' : '0',
+layout: layout, sideAttr: sideWide ? '1' : '0', rootW: layout === 'desktop' ? '1440px' : layout === 'tablet' ? '1194px' : '390px', rootH: layout === 'desktop' ? '900px' : layout === 'tablet' ? '834px' : '844px',
 isMail: isInboxScreen && !!s.mailId && !s.compose,
 isCompose: isInboxScreen && !!s.compose,
 isCalendar: s.screen === 'calendar',
 isApps: s.screen === 'apps',
-showNav: !(s.screen === 'agent' || (isPing && !!s.channel) || (isInboxScreen && (!!s.mailId || !!s.compose))),
+showNav: wide ? !(s.screen === 'agent' || (isInboxScreen && !!s.compose)) : !(s.screen === 'agent' || (isPing && !!s.channel) || (isInboxScreen && (!!s.mailId || !!s.compose))),
 tabs: tabs,
 sideRows: sideRows,
 sideGroups: sideGroups,
-pingSideShow: s.screen === 'ping' && !s.channel && !!s.pingSide,
+pingSideShow: wide ? sideWide : (s.screen === 'ping' && !s.channel && !!s.pingSide),
 pingSideOn: sideOn,
 pingShift: sideOn ? '304px' : '0px',
 navDrop: sideOn ? '140px' : '0px',
 pingRadius: sideOn ? '36px' : '0px',
 pingShadow: sideOn ? '-18px 0 50px rgba(0,0,0,0.55)' : 'none',
-openPingSide: () => { this.blur(); clearTimeout(this._pt); this.setState({ pingSide: true, sideCreate: false }); },
+openPingSide: () => { this.blur(); clearTimeout(this._pt); if (this.skLayout() !== 'phone') { const cur = this.state.sideWide === undefined ? true : !!this.state.sideWide; this.setState({ sideWide: !cur, sideCreate: false }); return; } this.setState({ pingSide: true, sideCreate: false }); },
 sideCreateOpen: !!s.sideCreate,
 sideCreateAria: s.sideCreate ? 'true' : 'false',
 toggleSideCreate: () => this.setState({ sideCreate: !this.state.sideCreate }),
@@ -1995,8 +2085,9 @@ navAnim: first ? 'sk-fade .6s ease .5s both' : 'none',
 cardIn: '',
 splash: !!s.splash,
 greeting: new Date().getHours() < 12 ? 'Good morning' : new Date().getHours() < 18 ? 'Good afternoon' : 'Good evening',
-pillLeft: 'calc(6px + ' + Math.max(0, ['home', 'ping', 'inbox', 'calendar', 'apps'].indexOf(s.screen)) + ' * (100% - 12px) / 5)',
-pillOpacity: ['home', 'ping', 'inbox', 'calendar', 'apps'].indexOf(s.screen) === -1 ? 0 : 1,
+pillLeft: 'calc(6px + ' + Math.max(0, tabDefs.map((t) => t[0]).indexOf(s.screen)) + ' * (100% - 12px) / ' + tabDefs.length + ')',
+pillW: 'calc((100% - 12px) / ' + tabDefs.length + ')',
+pillOpacity: tabDefs.map((t) => t[0]).indexOf(s.screen) === -1 ? 0 : 1,
 anim: s.tabNav ? 'sk-tab .18s ease-out' : 'sk-open .32s cubic-bezier(.2,.8,.2,1)',
 goHome: () => this.go('home'),
 goCalendar: () => this.go('calendar', '50% 60%'),
@@ -2115,8 +2206,8 @@ folderTitle: folderTitle,
 folderCount: mails.length + (mails.length === 1 ? ' message' : ' messages'),
 emptyMail: 'Nothing in ' + folderTitle,
 mailChips: mailChips,
-drawerOpen: isInboxScreen && !!s.drawer,
-openDrawer: () => { this.blur(); this.setState({ drawer: true }); },
+drawerOpen: wide ? (isInboxScreen && s.mailSide !== false && !s.compose) : (isInboxScreen && !!s.drawer),
+openDrawer: () => { this.blur(); if (this.skLayout() !== 'phone') { this.setState({ mailSide: this.state.mailSide === false }); return; } this.setState({ drawer: true }); },
 closeDrawer: () => this.shutDrawer(),
 drawerAnim: s.drawer === 'closing' ? 'sk-drawerOut .26s cubic-bezier(.4,0,.6,1) both' : 'sk-drawer .32s cubic-bezier(.2,.8,.2,1) both',
 dimAnim: s.drawer === 'closing' ? 'sk-dim .26s ease both' : 'sk-fade .24s ease both',
@@ -2308,6 +2399,7 @@ const isField = (n) => n && (n.tagName === 'INPUT' || n.tagName === 'TEXTAREA') 
 document.addEventListener('focusin', (e) => { if (isField(e.target)) d.classList.add('typing'); });
 document.addEventListener('focusout', () => { setTimeout(() => { if (!isField(document.activeElement)) d.classList.remove('typing'); }, 60); });
 }
+if (window.SK_DEPLOYED) { let lw = this.skLayout(); window.addEventListener('resize', () => { const n = this.skLayout(); if (n !== lw) { lw = n; this.setState({}); } }); }
 if (!window.SK_setTheme && this.skTheme) { let m = null; try { m = localStorage.getItem('sk-mode'); } catch (e) {} if (m && m !== 'dark') { this.skTheme(m); this.setState({}); } }
 let sx = 0, sy = 0, on = false, kind = '';
 document.addEventListener('touchstart', (e) => { const t = e.target && e.target.closest ? (this.state.drawer === true ? document.querySelector('[data-swipe="drawer"]') : e.target.closest('[data-swipe]')) : null; on = !!t; if (on) { kind = t.getAttribute('data-swipe'); sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
@@ -2325,7 +2417,8 @@ m = { name: name }; } catch (e) {}
 this.blur();
 this.setState({ screen: 'agent', morph: focus ? null : m, compose: null, drawer: false, tabNav: false, agentFocus: !!focus, origin: '50% 30%', mailId: null, channel: null, sheet: null, query: '' });
 }
-go(screen, origin, focus, tab) { this.blur(); this.setState({ screen: screen, morph: null, leaving: null, pingSide: false, compose: null, drawer: false, tabNav: !!tab, agentFocus: !!focus, origin: origin || '50% 50%', mailId: null, channel: null, sheet: null, query: '' }); }
+skLayout() { const p = this.props && this.props.layout; if (p === 'tablet' || p === 'desktop' || p === 'phone') return p; if (typeof window !== 'undefined' && window.SK_DEPLOYED) { const w = window.innerWidth; return w >= 1280 ? 'desktop' : w >= 700 ? 'tablet' : 'phone'; } return 'phone'; }
+go(screen, origin, focus, tab) { this.blur(); const w = this.skLayout() !== 'phone'; const ch = w && screen === 'ping' ? (this._lastChan || 'silkrun-issues') : null; this.setState({ screen: screen, morph: null, leaving: null, pingSide: false, compose: null, drawer: false, tabNav: !!tab, agentFocus: !!focus, origin: origin || '50% 50%', mailId: null, channel: ch, pingDraft: '', pingRead: ch ? Object.assign({}, this.state.pingRead, { [ch]: true }) : this.state.pingRead, sheet: null, query: '' }); }
 renderVals() {
 const accent = this.props.accent ?? '#CF561B';
 const s = this.state;
@@ -2361,8 +2454,10 @@ phone: 'M7 3h10a1 1 0 011 1v16a1 1 0 01-1 1H7a1 1 0 01-1-1V4a1 1 0 011-1zM11 18h
 clock: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2'
 };
 const soon = () => { this.setState({ toast: 'Not part of this demo yet' }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: null }), 1600); };
-const tabs = [['home', 'Home', I.home], ['ping', 'Ping', I.chat], ['inbox', 'Inbox', I.inbox], ['calendar', 'Calendar', I.cal], ['apps', 'Apps', I.grid]].map((t, i) => ({
-label: t[1], d: t[2], go: () => this.go(t[0], null, false, true),
+const layout = this.skLayout(); const wide = layout !== 'phone';
+const tabDefs = [['home', 'Home', I.home], ['ping', 'Ping', I.chat], ['inbox', 'Inbox', I.inbox], ['calendar', 'Calendar', I.cal]].concat(wide ? [['tasks', 'Tasks', I.tasks], ['drive', 'Drive', I.folder, 1]] : []).concat(layout === 'desktop' ? [['docs', 'Docs', I.doc, 1], ['files', 'Files', I.files, 1]] : []).concat([['apps', 'Apps', I.grid]]);
+const tabs = tabDefs.map((t, i) => ({
+label: t[1], d: t[2], go: t[3] ? soon : () => this.go(t[0], null, false, true),
 bg: s.screen === t[0] ? '#1B1B1F' : 'transparent',
 color: s.screen === t[0] ? accent : '#3F3F46'
 }));
@@ -2405,7 +2500,7 @@ const convs = convData.filter((c) => pf === 'unread' ? unreadOf(c) > 0 : pf === 
 const mine = s.sent[c.id] || [];
 const u = unreadOf(c);
 const showDraft = !!c.draft && mine.length === 0;
-return { name: c.type === 'channel' ? c.name : c.name, initial: c.type === 'channel' ? '#' : c.name.charAt(0), avatar: c.type === 'channel' ? '#8E8E93' : dmTint[c.id], tag: c.tag, tagShow: c.tag ? 'inline-block' : 'none', preview: mine.length ? 'You: ' + mine[mine.length - 1].text : showDraft ? c.draft : c.preview, draftShow: showDraft ? 'inline' : 'none', time: mine.length ? 'now' : c.time, timeColor: u ? accent : '#6E6E73', badge: String(u), badgeOn: u ? 1 : 0, weight: u ? 700 : 600,
+return { sel: s.channel === c.id ? '1' : '0', name: c.type === 'channel' ? c.name : c.name, initial: c.type === 'channel' ? '#' : c.name.charAt(0), avatar: c.type === 'channel' ? '#8E8E93' : dmTint[c.id], tag: c.tag, tagShow: c.tag ? 'inline-block' : 'none', preview: mine.length ? 'You: ' + mine[mine.length - 1].text : showDraft ? c.draft : c.preview, draftShow: showDraft ? 'inline' : 'none', time: mine.length ? 'now' : c.time, timeColor: u ? accent : '#6E6E73', badge: String(u), badgeOn: u ? 1 : 0, weight: u ? 700 : 600,
 open: () => this.setState({ channel: c.id, pingDraft: showDraft ? c.draft : '', pingRead: Object.assign({}, this.state.pingRead, { [c.id]: true }) }) };
 });
 const pingChips = [['all', 'All'], ['unread', 'Unread'], ['dms', 'DMs'], ['channels', 'Channels'], ['threads', 'Threads']].map((c) => ({ label: c[1], border: pf === c[0] ? accent : 'rgba(0,0,0,0.096)', bg: pf === c[0] ? 'rgba(207,86,27,0.16)' : 'rgba(0,0,0,0.032)', pick: () => this.setState({ pingFilter: c[0] }) }));
@@ -2441,13 +2536,13 @@ const inFolder = (m, f) => f === 'starred' ? (m.starred && m.folder !== 'bin' &&
 const folders = folderDefs.map((f) => {
 const n = f[0] === 'inbox' ? mailData.filter((m) => m.folder === 'inbox' && m.unread).length : (f[0] === 'drafts' || f[0] === 'spam') ? mailData.filter((m) => m.folder === f[0]).length : 0;
 const on = s.folder === f[0];
-return { label: f[1], d: f[2], count: n ? String(n) : '', bg: on ? 'rgba(207,86,27,0.18)' : 'transparent', color: on ? accent : '#27272A', pick: () => { this.shutDrawer(); this.setState({ folder: f[0], mailFilter: 'all', mailQuery: '' }); } };
+return { label: f[1], d: f[2], count: n ? String(n) : '', bg: on ? 'rgba(207,86,27,0.18)' : 'transparent', color: on ? accent : '#27272A', pick: () => { this.shutDrawer(); this.setState(this.skLayout() !== 'phone' ? { folder: f[0], mailFilter: 'all', mailQuery: '', mailId: null, leaving: null } : { folder: f[0], mailFilter: 'all', mailQuery: '' }); } };
 });
 const mq = s.mailQuery.trim().toLowerCase();
 const view = (m) => {
 const sentLike = m.folder === 'sent' || m.folder === 'drafts';
 const name = sentLike ? (m.to || '?') : m.from;
-return { who: sentLike ? 'To: ' + (m.to || '(no recipient)') : m.from, from: m.from === 'Me' ? 'patrick gordon' : m.from, initial: name.charAt(0).toUpperCase(), avatar: tint(name), subject: m.subject, body: m.body, snippet: m.body.replace(/\s+/g, ' '), time: m.time, weight: m.unread ? 700 : 500, dot: m.unread ? 1 : 0, timeTone: m.unread ? '#1A1A1A' : '#6E6E73', timeColor: m.unread ? accent : '#6E6E73', toLine: sentLike ? 'to ' + (m.to || 'nobody yet') : 'to me', starFill: m.starred ? '#F5B83B' : 'none', starStroke: m.starred ? '#F5B83B' : '#8A8A92', starLabel: m.starred ? 'Remove star' : 'Add star', toggleStar: () => setMail(m.id, { starred: !m.starred }),
+return { sel: s.mailId === m.id ? '1' : '0', who: sentLike ? 'To: ' + (m.to || '(no recipient)') : m.from, from: m.from === 'Me' ? 'patrick gordon' : m.from, initial: name.charAt(0).toUpperCase(), avatar: tint(name), subject: m.subject, body: m.body, snippet: m.body.replace(/\s+/g, ' '), time: m.time, weight: m.unread ? 700 : 500, dot: m.unread ? 1 : 0, timeTone: m.unread ? '#1A1A1A' : '#6E6E73', timeColor: m.unread ? accent : '#6E6E73', toLine: sentLike ? 'to ' + (m.to || 'nobody yet') : 'to me', starFill: m.starred ? '#F5B83B' : 'none', starStroke: m.starred ? '#F5B83B' : '#8A8A92', starLabel: m.starred ? 'Remove star' : 'Add star', toggleStar: () => setMail(m.id, { starred: !m.starred }),
 open: () => this.setState({ mailId: m.id, mail: this.state.mail.map((x) => x.id === m.id ? Object.assign({}, x, { unread: false }) : x) }) };
 };
 const mails = mailData.filter((m) => inFolder(m, s.folder)).filter((m) => s.mailFilter === 'unread' ? m.unread : s.mailFilter === 'starred' ? m.starred : true).filter((m) => (m.from + ' ' + (m.to || '') + ' ' + m.subject).toLowerCase().indexOf(mq) !== -1).map(view);
@@ -2511,10 +2606,12 @@ const homeChats = convData.slice(0, 3).map((c, i) => { const u = unreadOf(c); re
 const inboxMail = mailData.filter((m) => m.folder === 'inbox');
 const homeMail = (inboxMail.filter((m) => m.unread).length ? inboxMail.filter((m) => m.unread) : inboxMail).slice(0, 3).map((m, i) => Object.assign({}, view(m), { line: hl(i), open: () => this.setState({ screen: 'inbox', tabNav: false, origin: '50% 80%', folder: 'inbox', mailFilter: 'all', mailQuery: '', compose: null, drawer: false, sheet: null, mailId: m.id, mail: this.state.mail.map((x) => x.id === m.id ? Object.assign({}, x, { unread: false }) : x) }) }));
 const homePins = ['Tasks', 'Drive', 'Docs', 'Files'].map((n) => apps.filter((a) => a.label === n)[0]);
-const sideOn = s.pingSide === true && s.screen === 'ping' && !s.channel;
-const setF = (f) => () => this.setState({ pingFilter: f, pingQuery: '', pingSide: false });
+const sideWide = wide && s.screen === 'ping' && (s.sideWide === undefined ? true : !!s.sideWide);
+if (s.channel) this._lastChan = s.channel; if (s.mailId) this._lastMail = s.mailId;
+const sideOn = !wide && s.pingSide === true && s.screen === 'ping' && !s.channel;
+const setF = (f) => () => this.setState(this.skLayout() !== 'phone' ? { pingFilter: f, pingQuery: '', pingSide: false, channel: null, leaving: null } : { pingFilter: f, pingQuery: '', pingSide: false });
 const sideRows = [['Threads', 'M4 5h10v7H8l-4 3zM10 14v2h6l4 3V9h-3', setF('threads')], ['DMs', I.chat, setF('dms')], ['Activity', 'M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 21h4', soon], ['Later', 'M7 4h10v16l-5-4-5 4z', soon], ['Drafts & sent', 'M4 20l1-4L16 5l3 3L8 19z', soon], ['Unreads', I.inbox, setF('unread')], ['Browse Channels', 'M5 3h14v18H5zM12 8a2 2 0 100 4 2 2 0 000-4zM9 15a3 3 0 016 0', setF('channels')]].map((t) => ({ label: t[0], d: t[1], go: t[2], bg: ({ Threads: 'threads', DMs: 'dms', Unreads: 'unread', 'Browse Channels': 'channels' })[t[0]] === pf ? 'rgba(0,0,0,0.08)' : 'transparent' }));
-const sideItem = (c) => { const u = unreadOf(c); const dm = c.type === 'dm'; return { label: c.name, mark: dm ? c.name.charAt(0) : '#', r: dm ? '50%' : '0', bg: dm ? dmTint[c.id] : 'transparent', fg: dm ? '#18181B' : '#6E6E73', fs: dm ? '12px' : '19px', badge: String(u), badgeOn: u ? 1 : 0, color: u ? '#1A1A1A' : '#6E6E73', weight: u ? 700 : 400, open: () => this.setState({ pingSide: false, channel: c.id, pingDraft: c.draft || '', sheet: null, pingRead: Object.assign({}, this.state.pingRead, { [c.id]: true }) }) }; };
+const sideItem = (c) => { const u = unreadOf(c); const dm = c.type === 'dm'; return { sel: s.channel === c.id ? '1' : '0', label: c.name, mark: dm ? c.name.charAt(0) : '#', r: dm ? '50%' : '0', bg: dm ? dmTint[c.id] : 'transparent', fg: dm ? '#18181B' : '#6E6E73', fs: dm ? '12px' : '19px', badge: String(u), badgeOn: u ? 1 : 0, color: u ? '#1A1A1A' : '#6E6E73', weight: u ? 700 : 400, open: () => this.setState({ pingSide: false, channel: c.id, pingDraft: c.draft || '', sheet: null, pingRead: Object.assign({}, this.state.pingRead, { [c.id]: true }) }) }; };
 const FOLD = 'M3 7h6l2 2h10v10H3z';
 const sideFold = { 'general_venturecraft': 1, 'silkrun-issues': 1 };
 const sideGroups = [
@@ -2525,7 +2622,7 @@ const sideGroups = [
 ];
 const pingUn = convData.reduce((n, c) => n + unreadOf(c), 0);
 const mailUn = mailData.filter((m) => m.folder === 'inbox' && m.unread).length;
-tabs.forEach((t, i) => { const n = i === 1 ? pingUn : i === 2 ? mailUn : 0; t.badge = String(n); t.badgeOn = n ? 1 : 0; });
+tabs.forEach((t, i) => { const n = t.label === 'Ping' ? pingUn : t.label === 'Inbox' ? mailUn : 0; t.badge = String(n); t.badgeOn = n ? 1 : 0; });
 const q = s.query.trim().toLowerCase();
 const pool = apps.map((a) => ({ label: a.label, kind: 'App', d: a.d, open: a.open }))
 .concat([['general_venturecraft'], ['silkrun-issues'], ['general']].map((c) => ({ label: '# ' + c[0], kind: 'Channel', d: I.chat, open: () => this.setState({ screen: 'ping', channel: c[0], pingDraft: '', origin: '50% 50%', sheet: null, query: '' }) })))
@@ -2548,24 +2645,27 @@ accent: accent,
 isHome: s.screen === 'home' || via,
 homePe: via ? 'none' : 'auto',
 isAgent: s.screen === 'agent',
-isPingList: isPing && (!s.channel || s.leaving === 'chat'),
+isPingList: isPing && (!s.channel || (!wide && s.leaving === 'chat')),
+isPingArea: isPing && (wide || !s.channel || s.leaving === 'chat'),
 isPingChat: isPing && !!s.channel,
 isInbox: isInboxScreen && (!s.mailId || s.leaving === 'mail') && !s.compose,
+msideAttr: wide && isInboxScreen && s.mailSide !== false ? '1' : '0',
+layout: layout, sideAttr: sideWide ? '1' : '0', rootW: layout === 'desktop' ? '1440px' : layout === 'tablet' ? '1194px' : '390px', rootH: layout === 'desktop' ? '900px' : layout === 'tablet' ? '834px' : '844px',
 isMail: isInboxScreen && !!s.mailId && !s.compose,
 isCompose: isInboxScreen && !!s.compose,
 isCalendar: s.screen === 'calendar',
 isApps: s.screen === 'apps',
-showNav: !(s.screen === 'agent' || (isPing && !!s.channel) || (isInboxScreen && (!!s.mailId || !!s.compose))),
+showNav: wide ? !(s.screen === 'agent' || (isInboxScreen && !!s.compose)) : !(s.screen === 'agent' || (isPing && !!s.channel) || (isInboxScreen && (!!s.mailId || !!s.compose))),
 tabs: tabs,
 sideRows: sideRows,
 sideGroups: sideGroups,
-pingSideShow: s.screen === 'ping' && !s.channel && !!s.pingSide,
+pingSideShow: wide ? sideWide : (s.screen === 'ping' && !s.channel && !!s.pingSide),
 pingSideOn: sideOn,
 pingShift: sideOn ? '304px' : '0px',
 navDrop: sideOn ? '140px' : '0px',
 pingRadius: sideOn ? '36px' : '0px',
 pingShadow: sideOn ? '-18px 0 50px rgba(0,0,0,0.55)' : 'none',
-openPingSide: () => { this.blur(); clearTimeout(this._pt); this.setState({ pingSide: true, sideCreate: false }); },
+openPingSide: () => { this.blur(); clearTimeout(this._pt); if (this.skLayout() !== 'phone') { const cur = this.state.sideWide === undefined ? true : !!this.state.sideWide; this.setState({ sideWide: !cur, sideCreate: false }); return; } this.setState({ pingSide: true, sideCreate: false }); },
 sideCreateOpen: !!s.sideCreate,
 sideCreateAria: s.sideCreate ? 'true' : 'false',
 toggleSideCreate: () => this.setState({ sideCreate: !this.state.sideCreate }),
@@ -2594,8 +2694,9 @@ navAnim: first ? 'sk-fade .6s ease .5s both' : 'none',
 cardIn: '',
 splash: !!s.splash,
 greeting: new Date().getHours() < 12 ? 'Good morning' : new Date().getHours() < 18 ? 'Good afternoon' : 'Good evening',
-pillLeft: 'calc(6px + ' + Math.max(0, ['home', 'ping', 'inbox', 'calendar', 'apps'].indexOf(s.screen)) + ' * (100% - 12px) / 5)',
-pillOpacity: ['home', 'ping', 'inbox', 'calendar', 'apps'].indexOf(s.screen) === -1 ? 0 : 1,
+pillLeft: 'calc(6px + ' + Math.max(0, tabDefs.map((t) => t[0]).indexOf(s.screen)) + ' * (100% - 12px) / ' + tabDefs.length + ')',
+pillW: 'calc((100% - 12px) / ' + tabDefs.length + ')',
+pillOpacity: tabDefs.map((t) => t[0]).indexOf(s.screen) === -1 ? 0 : 1,
 anim: s.tabNav ? 'sk-tab .18s ease-out' : 'sk-open .32s cubic-bezier(.2,.8,.2,1)',
 goHome: () => this.go('home'),
 goCalendar: () => this.go('calendar', '50% 60%'),
@@ -2714,8 +2815,8 @@ folderTitle: folderTitle,
 folderCount: mails.length + (mails.length === 1 ? ' message' : ' messages'),
 emptyMail: 'Nothing in ' + folderTitle,
 mailChips: mailChips,
-drawerOpen: isInboxScreen && !!s.drawer,
-openDrawer: () => { this.blur(); this.setState({ drawer: true }); },
+drawerOpen: wide ? (isInboxScreen && s.mailSide !== false && !s.compose) : (isInboxScreen && !!s.drawer),
+openDrawer: () => { this.blur(); if (this.skLayout() !== 'phone') { this.setState({ mailSide: this.state.mailSide === false }); return; } this.setState({ drawer: true }); },
 closeDrawer: () => this.shutDrawer(),
 drawerAnim: s.drawer === 'closing' ? 'sk-drawerOut .26s cubic-bezier(.4,0,.6,1) both' : 'sk-drawer .32s cubic-bezier(.2,.8,.2,1) both',
 dimAnim: s.drawer === 'closing' ? 'sk-dim .26s ease both' : 'sk-fade .24s ease both',
