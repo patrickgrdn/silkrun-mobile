@@ -35,6 +35,9 @@ textarea::placeholder{color:#A1A1AA}
 .pg-btn{margin-left:10px;transition:width .34s cubic-bezier(.22,1,.36,1),margin .34s cubic-bezier(.22,1,.36,1),opacity .2s ease,transform .34s cubic-bezier(.22,1,.36,1);overflow:hidden}
 .pg-search{transition:height .34s cubic-bezier(.22,1,.36,1),border-color .25s ease,border-radius .34s ease}
 .pg-head{height:48px;flex:none}
+.pg-x{width:0!important;margin-right:0!important;opacity:0;visibility:hidden;transform:scale(.6);transition:opacity .2s ease,transform .25s cubic-bezier(.22,1,.36,1),width .25s ease,margin .25s ease,visibility 0s .3s}
+.pg-head:has(input:focus) .pg-x,.pg-x[data-on="1"]{width:32px!important;margin-right:-8px!important;opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .25s cubic-bezier(.22,1,.36,1),width .25s ease,margin .25s ease}
+.sd-row{transition:background .15s ease}.sd-row:active{background:rgba(255,255,255,0.10)!important}
 .pg-btnL{margin-right:10px;overflow:hidden;transition:width .34s cubic-bezier(.22,1,.36,1),margin .34s cubic-bezier(.22,1,.36,1),opacity .2s ease,transform .34s cubic-bezier(.22,1,.36,1)}
 .pg-head:has(input:focus) .pg-btnL{width:0!important;min-width:0;padding:0!important;margin-right:0;opacity:0!important;transform:scale(.6);border-width:0!important;pointer-events:none}
 .pg-head:has(input:focus) .pg-btn{width:0!important;min-width:0;padding:0!important;margin-left:0;opacity:0!important;transform:scale(.6);border-width:0!important;pointer-events:none}
@@ -305,13 +308,14 @@ Ask your agent
 </sc-if>
 </div>
 <sc-for list="{{ sideRows }}" as="sr" hint-placeholder-count="7">
-<button onClick="{{ sr.go }}" style="height: 46px; border: 0; border-radius: 12px; background: none; color: #F4F4F5; display: flex; align-items: center; gap: 14px; padding: 0 10px; text-align: left; font-size: 17px; font-weight: 500; flex: none"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="{{ sr.d }}"/></svg>{{ sr.label }}</button>
+<button class="sd-row" onClick="{{ sr.go }}" style="height: 48px; border: 0; border-radius: 14px; background: {{ sr.bg }}; color: #F4F4F5; display: flex; align-items: center; gap: 14px; padding: 0 10px; text-align: left; font-size: 17px; font-weight: 500; flex: none"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="{{ sr.d }}"/></svg>{{ sr.label }}</button>
 </sc-for>
+<div aria-hidden="true" style="flex: none; height: 1px; margin: 12px 6px 0; background: rgba(255,255,255,0.10)"></div>
 <sc-for list="{{ sideGroups }}" as="sg" hint-placeholder-count="4">
 <div style="flex: none; display: flex; flex-direction: column; gap: 2px; margin-top: 14px">
 <div style="height: 36px; display: flex; align-items: center; gap: 14px; padding: 0 10px; color: #A1A1AA; font-size: 15px; font-weight: 600"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="{{ sg.d }}"/></svg><span style="flex: 1">{{ sg.title }}</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="opacity: {{ sg.plus }}"><path d="M12 5v14M5 12h14"/></svg></div>
 <sc-for list="{{ sg.items }}" as="si" hint-placeholder-count="2">
-<button onClick="{{ si.open }}" style="height: 44px; border: 0; border-radius: 12px; background: none; color: #C8C8CE; display: flex; align-items: center; gap: 12px; padding: 0 10px 0 30px; text-align: left; font-size: 16px"><span aria-hidden="true" style="width: 24px; height: 24px; flex: none; border-radius: {{ si.r }}; background: {{ si.bg }}; color: {{ si.fg }}; font-size: {{ si.fs }}; font-weight: 600; display: flex; align-items: center; justify-content: center">{{ si.mark }}</span><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ si.label }}</span><span aria-hidden="true" style="min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 5px; border-radius: 9px; background: {{accent}}; color: #0E0E0F; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; opacity: {{ si.badgeOn }}">{{ si.badge }}</span></button>
+<button class="sd-row" onClick="{{ si.open }}" style="height: 44px; border: 0; border-radius: 12px; background: none; color: #C8C8CE; display: flex; align-items: center; gap: 12px; padding: 0 10px 0 30px; text-align: left; font-size: 16px"><span aria-hidden="true" style="width: 24px; height: 24px; flex: none; border-radius: {{ si.r }}; background: {{ si.bg }}; color: {{ si.fg }}; font-size: {{ si.fs }}; font-weight: 600; display: flex; align-items: center; justify-content: center">{{ si.mark }}</span><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ si.label }}</span><span aria-hidden="true" style="width: 10px; height: 10px; flex: none; margin-right: 4px; border-radius: 50%; background: {{accent}}; opacity: {{ si.badgeOn }}"></span></button>
 </sc-for>
 </div>
 </sc-for>
@@ -324,13 +328,11 @@ Ask your agent
 <div data-swipe="pingopen" style="position: absolute; inset: 0; overflow: hidden; background: #000000; transform: translate3d({{ pingShift }}, 0, 0); border-radius: {{ pingRadius }}; box-shadow: {{ pingShadow }}; transition: transform .42s cubic-bezier(.2,.8,.2,1), border-radius .42s cubic-bezier(.2,.8,.2,1)">
 <div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; transform-origin: {{ origin }}; animation: {{ anim }} both">
 <div class="pg-head" data-topbar="1" style="display: flex; align-items: center">
-<button class="pg-btnL" aria-label="Open sidebar" onClick="{{ openPingSide }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14M5 16h9"/></svg></button>
+<button class="pg-btnL" aria-label="Open sidebar" onClick="{{ openPingSide }}" style="position: relative; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14M5 16h9"/></svg><span aria-hidden="true" style="position: absolute; top: 9px; right: 9px; width: 9px; height: 9px; border-radius: 50%; background: {{accent}}; opacity: {{ pingDot }}"></span></button>
 <div class="pg-search" style="height: 48px; flex: 1; min-width: 0; box-sizing: border-box; border-radius: 24px; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #A1A1AA; display: flex; align-items: center; gap: 8px; padding: 0 16px">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex: none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 <input aria-label="Search chats" placeholder="{{ pingPh }}" value="{{ pingQuery }}" onChange="{{ onPingQuery }}" style="flex: 1; min-width: 0; height: 44px; background: none; border: 0; color: #F4F4F5; font-size: 17px">
-<sc-if value="{{ pingFiltered }}" hint-placeholder-val="{{ false }}">
-<button aria-label="Show all chats" onClick="{{ pingClearF }}" style="width: 32px; height: 32px; flex: none; margin-right: -8px; border-radius: 50%; border: 0; padding: 0; background: rgba(255,255,255,0.12); color: #F4F4F5; display: flex; align-items: center; justify-content: center; animation: sk-fade .2s ease both"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-</sc-if>
+<button class="pg-x" data-on="{{ pingXOn }}" aria-label="Close chat search" onClick="{{ pingX }}" style="width: 32px; height: 32px; flex: none; margin-right: -8px; border-radius: 50%; border: 0; padding: 0; background: rgba(255,255,255,0.12); color: #F4F4F5; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div>
 <button class="pg-btn" aria-label="New message" onClick="{{ soon }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 0; background: {{accent}}; color: #0E0E0F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
 </div>
@@ -560,7 +562,7 @@ Search apps
 </sc-if>
 
 <sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
-<nav aria-label="Primary" style="animation: {{ navAnim }}; transform: translate3d({{ pingShift }}, 0, 0); transition: transform .42s cubic-bezier(.2,.8,.2,1); position: absolute; left: 16px; right: 16px; bottom: 16px; height: 64px; border-radius: 32px; background: rgba(14,14,16,0.80); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); border: 1px solid rgba(255,255,255,0.13); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 16px 36px rgba(0,0,0,0.65); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; padding: 0 6px; box-sizing: border-box">
+<nav aria-label="Primary" style="animation: {{ navAnim }}; transform: translate3d(0, {{ navDrop }}, 0); transition: transform .42s cubic-bezier(.2,.8,.2,1); position: absolute; left: 16px; right: 16px; bottom: 16px; height: 64px; border-radius: 32px; background: rgba(14,14,16,0.80); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); border: 1px solid rgba(255,255,255,0.13); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 16px 36px rgba(0,0,0,0.65); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; padding: 0 6px; box-sizing: border-box">
 <span aria-hidden="true" style="position: absolute; top: 5px; bottom: 5px; left: {{ pillLeft }}; width: calc((100% - 12px) / 5); border-radius: 26px; background: rgba(255,255,255,0.13); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); opacity: {{ pillOpacity }}; transition: left .3s cubic-bezier(.3,.75,.2,1), opacity .2s"></span>
 <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="5">
 <button onClick="{{ tab.go }}" style="height: 52px; position: relative; border-radius: 26px; border: 0; background: none; color: {{ tab.color }}; transition: color .2s; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600">
@@ -1161,7 +1163,7 @@ const homeMail = (inboxMail.filter((m) => m.unread).length ? inboxMail.filter((m
 const homePins = ['Tasks', 'Drive', 'Docs', 'Files'].map((n) => apps.filter((a) => a.label === n)[0]);
 const sideOn = s.pingSide === true && s.screen === 'ping' && !s.channel;
 const setF = (f) => () => this.setState({ pingFilter: f, pingQuery: '', pingSide: false });
-const sideRows = [['Threads', 'M4 5h10v7H8l-4 3zM10 14v2h6l4 3V9h-3', setF('threads')], ['DMs', I.chat, setF('dms')], ['Activity', 'M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 21h4', soon], ['Later', 'M7 4h10v16l-5-4-5 4z', soon], ['Drafts & sent', 'M4 20l1-4L16 5l3 3L8 19z', soon], ['Unreads', I.inbox, setF('unread')], ['Browse Channels', 'M5 3h14v18H5zM12 8a2 2 0 100 4 2 2 0 000-4zM9 15a3 3 0 016 0', setF('channels')]].map((t) => ({ label: t[0], d: t[1], go: t[2] }));
+const sideRows = [['Threads', 'M4 5h10v7H8l-4 3zM10 14v2h6l4 3V9h-3', setF('threads')], ['DMs', I.chat, setF('dms')], ['Activity', 'M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 21h4', soon], ['Later', 'M7 4h10v16l-5-4-5 4z', soon], ['Drafts & sent', 'M4 20l1-4L16 5l3 3L8 19z', soon], ['Unreads', I.inbox, setF('unread')], ['Browse Channels', 'M5 3h14v18H5zM12 8a2 2 0 100 4 2 2 0 000-4zM9 15a3 3 0 016 0', setF('channels')]].map((t) => ({ label: t[0], d: t[1], go: t[2], bg: ({ Threads: 'threads', DMs: 'dms', Unreads: 'unread', 'Browse Channels': 'channels' })[t[0]] === pf ? 'rgba(255,255,255,0.10)' : 'transparent' }));
 const sideItem = (c) => { const u = unreadOf(c); const dm = c.type === 'dm'; return { label: c.name, mark: dm ? c.name.charAt(0) : '#', r: dm ? '50%' : '0', bg: dm ? dmTint[c.id] : 'transparent', fg: dm ? '#FFFFFF' : '#A1A1AA', fs: dm ? '12px' : '19px', badge: String(u), badgeOn: u ? 1 : 0, open: () => this.setState({ pingSide: false, channel: c.id, pingDraft: c.draft || '', sheet: null, pingRead: Object.assign({}, this.state.pingRead, { [c.id]: true }) }) }; };
 const FOLD = 'M3 7h6l2 2h10v10H3z';
 const sideFold = { 'general_venturecraft': 1, 'silkrun-issues': 1 };
@@ -1209,6 +1211,7 @@ sideGroups: sideGroups,
 pingSideShow: s.screen === 'ping' && !s.channel && !!s.pingSide,
 pingSideOn: sideOn,
 pingShift: sideOn ? '304px' : '0px',
+navDrop: sideOn ? '140px' : '0px',
 pingRadius: sideOn ? '36px' : '0px',
 pingShadow: sideOn ? '-18px 0 50px rgba(0,0,0,0.55)' : 'none',
 openPingSide: () => { this.blur(); clearTimeout(this._pt); this.setState({ pingSide: true, sideCreate: false }); },
@@ -1218,7 +1221,9 @@ toggleSideCreate: () => this.setState({ sideCreate: !this.state.sideCreate }),
 sideCreatePick: () => { this.setState({ sideCreate: false }); soon(); },
 pingPh: ({ all: 'Search chats', unread: 'Search unreads', dms: 'Search DMs', channels: 'Search channels', threads: 'Search threads' })[pf] || 'Search chats',
 pingFiltered: pf !== 'all',
-pingClearF: () => this.setState({ pingFilter: 'all' }),
+pingXOn: (pf !== 'all' || s.pingQuery) ? '1' : '0',
+pingX: () => { this.blur(); this.setState({ pingFilter: 'all', pingQuery: '' }); },
+pingDot: convData.some((c) => unreadOf(c) > 0) ? 1 : 0,
 closePingSide: () => this.shutPingSide(),
 sideSearch: () => this.setState({ pingSide: false, pingFilter: 'all' }),
 sideProfile: () => this.setState({ pingSide: false, sheet: 'profile', closed: null, profFrom: 'home' }),
