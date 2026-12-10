@@ -35,6 +35,8 @@ textarea::placeholder{color:#A1A1AA}
 .pg-btn{margin-left:10px;transition:width .34s cubic-bezier(.22,1,.36,1),margin .34s cubic-bezier(.22,1,.36,1),opacity .2s ease,transform .34s cubic-bezier(.22,1,.36,1);overflow:hidden}
 .pg-search{transition:height .34s cubic-bezier(.22,1,.36,1),border-color .25s ease,border-radius .34s ease}
 .pg-head{height:48px;flex:none}
+.pg-btnL{margin-right:10px;overflow:hidden;transition:width .34s cubic-bezier(.22,1,.36,1),margin .34s cubic-bezier(.22,1,.36,1),opacity .2s ease,transform .34s cubic-bezier(.22,1,.36,1)}
+.pg-head:has(input:focus) .pg-btnL{width:0!important;min-width:0;padding:0!important;margin-right:0;opacity:0!important;transform:scale(.6);border-width:0!important;pointer-events:none}
 .pg-head:has(input:focus) .pg-btn{width:0!important;min-width:0;padding:0!important;margin-left:0;opacity:0!important;transform:scale(.6);border-width:0!important;pointer-events:none}
 .pg-head:has(input:focus) .pg-search{border-color:rgba(245,147,59,0.55)!important}
 @keyframes sk-sl1{from{opacity:0;transform:translate3d(46px,0,0)}to{opacity:1;transform:none}}
@@ -287,8 +289,35 @@ Ask your agent
 </sc-if>
 
 <sc-if value="{{ isPingList }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ pingSideShow }}" hint-placeholder-val="{{ false }}">
+<div class="ns" data-swipe="pside" style="position: absolute; top: 0; bottom: 0; left: 0; width: 304px; box-sizing: border-box; padding: 16px 12px 24px 16px; overflow-y: auto; background: #000000; display: flex; flex-direction: column; gap: 4px; animation: sk-fade .3s ease both">
+<div style="flex: none; display: flex; align-items: center; gap: 12px; padding: 4px 2px 10px">
+<span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: {{accent}}; color: #0E0E0F; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h10v7H8l-4 3zM10 14v2h6l4 3V9h-3"/></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 18px; font-weight: 700">Ping</span><span style="font-size: 13px; color: #A1A1AA">Dubsof</span></span>
+<button onClick="{{ soon }}" style="height: 44px; flex: none; border: 0; background: none; color: #F4F4F5; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; padding: 0 6px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Create</button>
+</div>
+<button onClick="{{ sideSearch }}" style="height: 44px; flex: none; border-radius: 22px; border: 0; background: rgba(255,255,255,0.09); color: #A1A1AA; font-size: 16px; display: flex; align-items: center; gap: 10px; padding: 0 14px; margin-bottom: 8px; text-align: left"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search</button>
+<sc-for list="{{ sideRows }}" as="sr" hint-placeholder-count="7">
+<button onClick="{{ sr.go }}" style="height: 46px; border: 0; border-radius: 12px; background: none; color: #F4F4F5; display: flex; align-items: center; gap: 14px; padding: 0 10px; text-align: left; font-size: 17px; font-weight: 500; flex: none"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="{{ sr.d }}"/></svg>{{ sr.label }}</button>
+</sc-for>
+<sc-for list="{{ sideGroups }}" as="sg" hint-placeholder-count="4">
+<div style="flex: none; display: flex; flex-direction: column; gap: 2px; margin-top: 14px">
+<div style="height: 36px; display: flex; align-items: center; gap: 14px; padding: 0 10px; color: #A1A1AA; font-size: 15px; font-weight: 600"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="{{ sg.d }}"/></svg><span style="flex: 1">{{ sg.title }}</span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="opacity: {{ sg.plus }}"><path d="M12 5v14M5 12h14"/></svg></div>
+<sc-for list="{{ sg.items }}" as="si" hint-placeholder-count="2">
+<button onClick="{{ si.open }}" style="height: 44px; border: 0; border-radius: 12px; background: none; color: #C8C8CE; display: flex; align-items: center; gap: 12px; padding: 0 10px 0 30px; text-align: left; font-size: 16px"><span aria-hidden="true" style="width: 24px; height: 24px; flex: none; border-radius: {{ si.r }}; background: {{ si.bg }}; color: {{ si.fg }}; font-size: {{ si.fs }}; font-weight: 600; display: flex; align-items: center; justify-content: center">{{ si.mark }}</span><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ si.label }}</span><span aria-hidden="true" style="min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 5px; border-radius: 9px; background: {{accent}}; color: #0E0E0F; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; opacity: {{ si.badgeOn }}">{{ si.badge }}</span></button>
+</sc-for>
+</div>
+</sc-for>
+<button onClick="{{ sideProfile }}" style="flex: none; margin-top: 18px; min-height: 60px; border: 0; border-top: 1px solid rgba(255,255,255,0.10); background: none; color: #F4F4F5; display: flex; align-items: center; gap: 12px; padding: 12px 4px 0; text-align: left">
+<span aria-hidden="true" style="position: relative; width: 40px; height: 40px; flex: none; border-radius: 12px; background: rgba(255,255,255,0.10); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center">PG<span style="position: absolute; right: -3px; bottom: -3px; width: 10px; height: 10px; border-radius: 50%; background: {{ statusColor }}; border: 2px solid #000000"></span></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">patrick gordon</span><span style="font-size: 13px; color: #A1A1AA">{{ status }}</span></span>
+</button>
+</div>
+</sc-if>
+<div data-swipe="pingopen" style="position: absolute; inset: 0; overflow: hidden; background: #000000; transform: translate3d({{ pingShift }}, 0, 0); border-radius: {{ pingRadius }}; box-shadow: {{ pingShadow }}; transition: transform .42s cubic-bezier(.2,.8,.2,1), border-radius .42s cubic-bezier(.2,.8,.2,1)">
 <div class="ns" style="position: absolute; inset: 0; box-sizing: border-box; padding: calc(16px + env(safe-area-inset-top)) 16px 96px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; transform-origin: {{ origin }}; animation: {{ anim }} both">
 <div class="pg-head" data-topbar="1" style="display: flex; align-items: center">
+<button class="pg-btnL" aria-label="Open sidebar" onClick="{{ openPingSide }}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #F4F4F5; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 8h14M5 16h9"/></svg></button>
 <div class="pg-search" style="height: 48px; flex: 1; min-width: 0; box-sizing: border-box; border-radius: 24px; border: 1px solid rgba(255,255,255,0.13); background: rgba(255,255,255,0.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 16px rgba(0,0,0,0.35); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: #A1A1AA; display: flex; align-items: center; gap: 8px; padding: 0 16px">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="flex: none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
 <input aria-label="Search chats" placeholder="Search chats" value="{{ pingQuery }}" onChange="{{ onPingQuery }}" style="flex: 1; min-width: 0; height: 44px; background: none; border: 0; color: #F4F4F5; font-size: 17px">
@@ -314,6 +343,10 @@ Ask your agent
 <div style="padding: 48px 0; text-align: center; font-size: 15px; color: #A1A1AA">No chats here</div>
 </sc-if>
 </div>
+</div>
+<sc-if value="{{ pingSideOn }}" hint-placeholder-val="{{ false }}">
+<button aria-label="Close sidebar" data-swipe="pside" onClick="{{ closePingSide }}" style="position: absolute; inset: 0; z-index: 6; border: 0; padding: 0; background: rgba(0,0,0,0.55); animation: sk-fade .3s ease both"></button>
+</sc-if>
 </div>
 </sc-if>
 
@@ -522,7 +555,7 @@ Search apps
 </sc-if>
 
 <sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
-<nav aria-label="Primary" style="animation: {{ navAnim }}; position: absolute; left: 16px; right: 16px; bottom: 16px; height: 64px; border-radius: 32px; background: rgba(14,14,16,0.80); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); border: 1px solid rgba(255,255,255,0.13); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 16px 36px rgba(0,0,0,0.65); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; padding: 0 6px; box-sizing: border-box">
+<nav aria-label="Primary" style="animation: {{ navAnim }}; transform: translate3d({{ pingShift }}, 0, 0); transition: transform .42s cubic-bezier(.2,.8,.2,1); position: absolute; left: 16px; right: 16px; bottom: 16px; height: 64px; border-radius: 32px; background: rgba(14,14,16,0.80); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5); border: 1px solid rgba(255,255,255,0.13); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 16px 36px rgba(0,0,0,0.65); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: center; padding: 0 6px; box-sizing: border-box">
 <span aria-hidden="true" style="position: absolute; top: 5px; bottom: 5px; left: {{ pillLeft }}; width: calc((100% - 12px) / 5); border-radius: 26px; background: rgba(255,255,255,0.13); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); opacity: {{ pillOpacity }}; transition: left .3s cubic-bezier(.3,.75,.2,1), opacity .2s"></span>
 <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="5">
 <button onClick="{{ tab.go }}" style="height: 52px; position: relative; border-radius: 26px; border: 0; background: none; color: {{ tab.color }}; transition: color .2s; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600">
@@ -908,6 +941,7 @@ pickMode(m) {
 if (typeof window !== 'undefined' && window.SK_DEPLOYED) { const cur = window.SK_THEME || 'system'; if (cur === m) return; const file = /index\.html$/.test(location.pathname); const root = location.pathname.replace(/index\.html$/, '').replace(/(light|dark)\/$/, ''); location.href = root + (m === 'system' ? '' : m + '/') + (file ? 'index.html' : ''); return; }
 this.setState({ colorMode: m });
 }
+shutPingSide() { if (this.state.pingSide !== true) return; this.setState({ pingSide: 'closing' }); clearTimeout(this._pt); this._pt = setTimeout(() => { if (this.state.pingSide === 'closing') this.setState({ pingSide: false }); }, 440); }
 shutDrawer() { if (this.state.drawer !== true) return; this.setState({ drawer: 'closing' }); clearTimeout(this._dt); this._dt = setTimeout(() => { if (this.state.drawer === 'closing') this.setState({ drawer: false }); }, 270); }
 calSwipe(dir) {
 const st = this.state; const c = st.calSel || [2026, 11, 9]; let n;
@@ -919,7 +953,7 @@ componentDidMount() {
 if (typeof document === 'undefined') return;
 let sx = 0, sy = 0, on = false, kind = '';
 document.addEventListener('touchstart', (e) => { const t = e.target && e.target.closest ? (this.state.drawer === true ? document.querySelector('[data-swipe="drawer"]') : e.target.closest('[data-swipe]')) : null; on = !!t; if (on) { kind = t.getAttribute('data-swipe'); sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
-document.addEventListener('touchend', (e) => { if (!on) return; on = false; const c = e.changedTouches[0]; const dx = c.clientX - sx, dy = c.clientY - sy; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) { if (kind === 'drawer') { if (dx < 0) this.shutDrawer(); } else if (kind === 'back') { if (dx > 0) this.leaveDetail(); } else this.calSwipe(dx < 0 ? 1 : -1); } }, { passive: true });
+document.addEventListener('touchend', (e) => { if (!on) return; on = false; const c = e.changedTouches[0]; const dx = c.clientX - sx, dy = c.clientY - sy; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) { if (kind === 'drawer') { if (dx < 0) this.shutDrawer(); } else if (kind === 'back') { if (dx > 0) this.leaveDetail(); } else if (kind === 'pside') { if (dx < 0) this.shutPingSide(); } else if (kind === 'pingopen') { if (dx > 0 && this.state.pingSide !== true) { clearTimeout(this._pt); this.setState({ pingSide: true }); } } else this.calSwipe(dx < 0 ? 1 : -1); } }, { passive: true });
 }
 componentWillUnmount() { clearTimeout(this._splash); clearTimeout(this._t); }
 blur() { const a = document.activeElement; if (a && a.blur && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) a.blur(); }
@@ -933,7 +967,7 @@ m = { name: name }; } catch (e) {}
 this.blur();
 this.setState({ screen: 'agent', morph: focus ? null : m, compose: null, drawer: false, tabNav: false, agentFocus: !!focus, origin: '50% 30%', mailId: null, channel: null, sheet: null, query: '' });
 }
-go(screen, origin, focus, tab) { this.blur(); this.setState({ screen: screen, morph: null, leaving: null, compose: null, drawer: false, tabNav: !!tab, agentFocus: !!focus, origin: origin || '50% 50%', mailId: null, channel: null, sheet: null, query: '' }); }
+go(screen, origin, focus, tab) { this.blur(); this.setState({ screen: screen, morph: null, leaving: null, pingSide: false, compose: null, drawer: false, tabNav: !!tab, agentFocus: !!focus, origin: origin || '50% 50%', mailId: null, channel: null, sheet: null, query: '' }); }
 renderVals() {
 const accent = this.props.accent ?? '#F5933B';
 const s = this.state;
@@ -1119,6 +1153,18 @@ const homeChats = convData.slice(0, 3).map((c, i) => { const u = unreadOf(c); re
 const inboxMail = mailData.filter((m) => m.folder === 'inbox');
 const homeMail = (inboxMail.filter((m) => m.unread).length ? inboxMail.filter((m) => m.unread) : inboxMail).slice(0, 3).map((m, i) => Object.assign({}, view(m), { line: hl(i), open: () => this.setState({ screen: 'inbox', tabNav: false, origin: '50% 80%', folder: 'inbox', mailFilter: 'all', mailQuery: '', compose: null, drawer: false, sheet: null, mailId: m.id, mail: this.state.mail.map((x) => x.id === m.id ? Object.assign({}, x, { unread: false }) : x) }) }));
 const homePins = ['Tasks', 'Drive', 'Docs', 'Files'].map((n) => apps.filter((a) => a.label === n)[0]);
+const sideOn = s.pingSide === true && s.screen === 'ping' && !s.channel;
+const setF = (f) => () => this.setState({ pingFilter: f, pingQuery: '', pingSide: false });
+const sideRows = [['Threads', 'M4 5h10v7H8l-4 3zM10 14v2h6l4 3V9h-3', setF('threads')], ['DMs', I.chat, setF('dms')], ['Activity', 'M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 21h4', soon], ['Later', 'M7 4h10v16l-5-4-5 4z', soon], ['Drafts & sent', 'M4 20l1-4L16 5l3 3L8 19z', soon], ['Unreads', I.inbox, setF('unread')], ['Browse Channels', 'M5 3h14v18H5zM12 8a2 2 0 100 4 2 2 0 000-4zM9 15a3 3 0 016 0', setF('channels')]].map((t) => ({ label: t[0], d: t[1], go: t[2] }));
+const sideItem = (c) => { const u = unreadOf(c); const dm = c.type === 'dm'; return { label: c.name, mark: dm ? c.name.charAt(0) : '#', r: dm ? '50%' : '0', bg: dm ? dmTint[c.id] : 'transparent', fg: dm ? '#FFFFFF' : '#A1A1AA', fs: dm ? '12px' : '19px', badge: String(u), badgeOn: u ? 1 : 0, open: () => this.setState({ pingSide: false, channel: c.id, pingDraft: c.draft || '', sheet: null, pingRead: Object.assign({}, this.state.pingRead, { [c.id]: true }) }) }; };
+const FOLD = 'M3 7h6l2 2h10v10H3z';
+const sideFold = { 'general_venturecraft': 1, 'silkrun-issues': 1 };
+const sideGroups = [
+{ title: 'Venturecraft', d: FOLD, plus: 0, items: convData.filter((c) => c.id === 'general_venturecraft').map(sideItem) },
+{ title: 'engineering', d: FOLD, plus: 0, items: convData.filter((c) => c.id === 'silkrun-issues').map(sideItem) },
+{ title: 'Channels', d: 'M9 4L7 20M17 4l-2 16M4 9h16M3 15h16', plus: 1, items: convData.filter((c) => c.type === 'channel' && !sideFold[c.id]).map(sideItem) },
+{ title: 'Direct messages', d: 'M4 5h10v7H8l-4 3zM10 14v2h6l4 3V9h-3', plus: 1, items: convData.filter((c) => c.type === 'dm').map(sideItem) }
+];
 const pingUn = convData.reduce((n, c) => n + unreadOf(c), 0);
 const mailUn = mailData.filter((m) => m.folder === 'inbox' && m.unread).length;
 tabs.forEach((t, i) => { const n = i === 1 ? pingUn : i === 2 ? mailUn : 0; t.badge = String(n); t.badgeOn = n ? 1 : 0; });
@@ -1152,6 +1198,17 @@ isCalendar: s.screen === 'calendar',
 isApps: s.screen === 'apps',
 showNav: !(s.screen === 'agent' || (isPing && !!s.channel) || (isInboxScreen && (!!s.mailId || !!s.compose))),
 tabs: tabs,
+sideRows: sideRows,
+sideGroups: sideGroups,
+pingSideShow: s.screen === 'ping' && !s.channel && !!s.pingSide,
+pingSideOn: sideOn,
+pingShift: sideOn ? '304px' : '0px',
+pingRadius: sideOn ? '36px' : '0px',
+pingShadow: sideOn ? '-18px 0 50px rgba(0,0,0,0.55)' : 'none',
+openPingSide: () => { this.blur(); clearTimeout(this._pt); this.setState({ pingSide: true }); },
+closePingSide: () => this.shutPingSide(),
+sideSearch: () => this.setState({ pingSide: false, pingFilter: 'all' }),
+sideProfile: () => this.setState({ pingSide: false, sheet: 'profile', closed: null, profFrom: 'home' }),
 unreadTotal: String(pingUn + mailUn),
 unreadSub: pingUn + ' from Ping',
 goAgent: () => this.openAgent(false),
