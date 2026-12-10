@@ -62,11 +62,12 @@ html.typing nav[data-sk-nav]{display:none!important}
 @keyframes sk-dim{from{opacity:1}to{opacity:0}}
 @keyframes sk-shrinkL{from{margin-left:0}to{margin-left:54px}}
 .ns:has(>[data-topbar]){padding-top:0!important}
-[data-topbar]{position:sticky;top:calc(12px + env(safe-area-inset-top, 0px));margin-top:calc(16px + env(safe-area-inset-top, 0px));z-index:4;isolation:isolate;transform-origin:50% 0;transition:transform .46s cubic-bezier(.3,1.2,.5,1),opacity .24s ease,padding .46s cubic-bezier(.3,1.1,.5,1);will-change:transform,opacity}
+[data-topbar]{position:sticky;top:calc(12px + env(safe-area-inset-top, 0px));margin-top:calc(16px + env(safe-area-inset-top, 0px));z-index:4;isolation:isolate;transform:translate3d(0,var(--tb-y,0px),0);transform-origin:50% 0;transition:transform .46s cubic-bezier(.3,1.2,.5,1),opacity .24s ease,padding .46s cubic-bezier(.3,1.1,.5,1);will-change:transform,opacity}
 [data-topbar] [data-tb-side]{transition:opacity .26s ease,transform .4s cubic-bezier(.3,1.25,.5,1)}
 html.tb-compact [data-topbar]{transform:translate3d(0,-4px,0) scale(.6);padding-left:34px!important;padding-right:34px!important;opacity:0;pointer-events:none;transition:transform .38s cubic-bezier(.4,0,.2,1),opacity .26s ease .1s,padding .38s cubic-bezier(.4,0,.2,1)}
 html.tb-compact [data-topbar] [data-tb-side]{opacity:0!important;transform:scale(.5);pointer-events:none}
 html.tb-compact [data-topbar]::before{opacity:0!important}
+html.tb-nat [data-topbar],html.tb-nat [data-topbar] [data-tb-side]{transition:none!important}
 [data-topbar]::before{content:"";position:absolute;z-index:-1;left:-16px;right:-16px;top:-90px;bottom:-22px;background:#000000;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);opacity:0;transition:opacity .4s ease;pointer-events:none}
 html.tb-scrolled [data-topbar]::before{opacity:.94}
 @keyframes sk-tab{from{opacity:0}to{opacity:1}}
@@ -129,11 +130,12 @@ html.typing nav[data-sk-nav]{display:none!important}
 @keyframes sk-dim{from{opacity:1}to{opacity:0}}
 @keyframes sk-shrinkL{from{margin-left:0}to{margin-left:54px}}
 .ns:has(>[data-topbar]){padding-top:0!important}
-[data-topbar]{position:sticky;top:calc(12px + env(safe-area-inset-top, 0px));margin-top:calc(16px + env(safe-area-inset-top, 0px));z-index:4;isolation:isolate;transform-origin:50% 0;transition:transform .46s cubic-bezier(.3,1.2,.5,1),opacity .24s ease,padding .46s cubic-bezier(.3,1.1,.5,1);will-change:transform,opacity}
+[data-topbar]{position:sticky;top:calc(12px + env(safe-area-inset-top, 0px));margin-top:calc(16px + env(safe-area-inset-top, 0px));z-index:4;isolation:isolate;transform:translate3d(0,var(--tb-y,0px),0);transform-origin:50% 0;transition:transform .46s cubic-bezier(.3,1.2,.5,1),opacity .24s ease,padding .46s cubic-bezier(.3,1.1,.5,1);will-change:transform,opacity}
 [data-topbar] [data-tb-side]{transition:opacity .26s ease,transform .4s cubic-bezier(.3,1.25,.5,1)}
 html.tb-compact [data-topbar]{transform:translate3d(0,-4px,0) scale(.6);padding-left:34px!important;padding-right:34px!important;opacity:0;pointer-events:none;transition:transform .38s cubic-bezier(.4,0,.2,1),opacity .26s ease .1s,padding .38s cubic-bezier(.4,0,.2,1)}
 html.tb-compact [data-topbar] [data-tb-side]{opacity:0!important;transform:scale(.5);pointer-events:none}
 html.tb-compact [data-topbar]::before{opacity:0!important}
+html.tb-nat [data-topbar],html.tb-nat [data-topbar] [data-tb-side]{transition:none!important}
 [data-topbar]::before{content:"";position:absolute;z-index:-1;left:-16px;right:-16px;top:-90px;bottom:-22px;background:#EFEDE9;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);opacity:0;transition:opacity .4s ease;pointer-events:none}
 html.tb-scrolled [data-topbar]::before{opacity:.94}
 @keyframes sk-tab{from{opacity:0}to{opacity:1}}
@@ -1665,17 +1667,27 @@ this.setState({ calSel: n, calMove: 'swipe', calSlide: { dir: dir, n: ((st.calSl
 componentDidMount() {
 if (typeof document === 'undefined') return;
 const d = document.documentElement;
-let tbEl = null, tbY = 0, tbAcc = 0;
-const tbCompact = (on) => { if (on) { d.classList.add('tb-compact'); d.classList.remove('tb-scrolled'); } else d.classList.remove('tb-compact'); };
-const tbReset = () => { tbAcc = 0; d.classList.remove('tb-compact'); d.classList.remove('tb-scrolled'); };
+let tbEl = null, tbY = 0, tbAcc = 0, tbMode = 'top';
+const tbY0 = (v) => d.style.setProperty('--tb-y', v + 'px');
+const tbReset = () => { tbAcc = 0; tbMode = 'top'; tbY0(0); d.classList.remove('tb-compact'); d.classList.remove('tb-scrolled'); d.classList.remove('tb-nat'); };
 document.addEventListener('scroll', (e) => {
-const el = e.target; if (!el || !el.classList || !el.classList.contains('ns') || !el.querySelector('[data-topbar]')) return;
+const el = e.target; if (!el || !el.classList || !el.classList.contains('ns')) return;
+const bar = el.querySelector('[data-topbar]'); if (!bar) return;
 const y = el.scrollTop; if (el !== tbEl) { tbEl = el; tbY = y; tbReset(); }
 const dy = y - tbY; tbY = y;
 if (y <= 2) { tbReset(); return; }
+if (tbMode === 'top' || tbMode === 'nat') {
+const top = parseFloat(getComputedStyle(bar).top) || 12;
+const off = -(bar.offsetHeight + top + 30);
+const pos = -Math.max(0, y - 4);
+d.classList.add('tb-nat');
+if (pos <= off) { tbMode = 'hidden'; tbAcc = 0; d.classList.add('tb-compact'); tbY0(0); void bar.offsetHeight; d.classList.remove('tb-nat'); }
+else { tbMode = 'nat'; tbY0(pos); }
+return;
+}
 if (y >= el.scrollHeight - el.clientHeight - 2) return;
-if (dy > 0) { tbAcc = Math.max(0, tbAcc) + dy; if (tbAcc > 12 && y > 20) tbCompact(true); }
-else if (dy < 0) { tbAcc = Math.min(0, tbAcc) + dy; if (tbAcc < -3) { tbCompact(false); d.classList.add('tb-scrolled'); } }
+if (dy > 0) { tbAcc = Math.max(0, tbAcc) + dy; if (tbMode === 'float' && tbAcc > 12) { tbMode = 'hidden'; d.classList.add('tb-compact'); d.classList.remove('tb-scrolled'); } }
+else if (dy < 0) { tbAcc = Math.min(0, tbAcc) + dy; if (tbMode === 'hidden' && tbAcc < -3) { tbMode = 'float'; d.classList.remove('tb-compact'); d.classList.add('tb-scrolled'); } }
 }, true);
 document.addEventListener('click', () => { setTimeout(() => {
 let any = false; const l = document.querySelectorAll('[data-sk-root] .ns'); for (let i = 0; i < l.length; i++) if (l[i].scrollTop > 2 && l[i].querySelector('[data-topbar]') && l[i].offsetParent !== null) any = true;
@@ -2244,17 +2256,27 @@ this.setState({ calSel: n, calMove: 'swipe', calSlide: { dir: dir, n: ((st.calSl
 componentDidMount() {
 if (typeof document === 'undefined') return;
 const d = document.documentElement;
-let tbEl = null, tbY = 0, tbAcc = 0;
-const tbCompact = (on) => { if (on) { d.classList.add('tb-compact'); d.classList.remove('tb-scrolled'); } else d.classList.remove('tb-compact'); };
-const tbReset = () => { tbAcc = 0; d.classList.remove('tb-compact'); d.classList.remove('tb-scrolled'); };
+let tbEl = null, tbY = 0, tbAcc = 0, tbMode = 'top';
+const tbY0 = (v) => d.style.setProperty('--tb-y', v + 'px');
+const tbReset = () => { tbAcc = 0; tbMode = 'top'; tbY0(0); d.classList.remove('tb-compact'); d.classList.remove('tb-scrolled'); d.classList.remove('tb-nat'); };
 document.addEventListener('scroll', (e) => {
-const el = e.target; if (!el || !el.classList || !el.classList.contains('ns') || !el.querySelector('[data-topbar]')) return;
+const el = e.target; if (!el || !el.classList || !el.classList.contains('ns')) return;
+const bar = el.querySelector('[data-topbar]'); if (!bar) return;
 const y = el.scrollTop; if (el !== tbEl) { tbEl = el; tbY = y; tbReset(); }
 const dy = y - tbY; tbY = y;
 if (y <= 2) { tbReset(); return; }
+if (tbMode === 'top' || tbMode === 'nat') {
+const top = parseFloat(getComputedStyle(bar).top) || 12;
+const off = -(bar.offsetHeight + top + 30);
+const pos = -Math.max(0, y - 4);
+d.classList.add('tb-nat');
+if (pos <= off) { tbMode = 'hidden'; tbAcc = 0; d.classList.add('tb-compact'); tbY0(0); void bar.offsetHeight; d.classList.remove('tb-nat'); }
+else { tbMode = 'nat'; tbY0(pos); }
+return;
+}
 if (y >= el.scrollHeight - el.clientHeight - 2) return;
-if (dy > 0) { tbAcc = Math.max(0, tbAcc) + dy; if (tbAcc > 12 && y > 20) tbCompact(true); }
-else if (dy < 0) { tbAcc = Math.min(0, tbAcc) + dy; if (tbAcc < -3) { tbCompact(false); d.classList.add('tb-scrolled'); } }
+if (dy > 0) { tbAcc = Math.max(0, tbAcc) + dy; if (tbMode === 'float' && tbAcc > 12) { tbMode = 'hidden'; d.classList.add('tb-compact'); d.classList.remove('tb-scrolled'); } }
+else if (dy < 0) { tbAcc = Math.min(0, tbAcc) + dy; if (tbMode === 'hidden' && tbAcc < -3) { tbMode = 'float'; d.classList.remove('tb-compact'); d.classList.add('tb-scrolled'); } }
 }, true);
 document.addEventListener('click', () => { setTimeout(() => {
 let any = false; const l = document.querySelectorAll('[data-sk-root] .ns'); for (let i = 0; i < l.length; i++) if (l[i].scrollTop > 2 && l[i].querySelector('[data-topbar]') && l[i].offsetParent !== null) any = true;
